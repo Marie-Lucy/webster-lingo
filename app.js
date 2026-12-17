@@ -139,9 +139,10 @@ function renderMap() {
     section.style.setProperty("--unit-color", unit.color || "var(--borgona)");
 
     const header = el("header", "unit-header");
-    header.append(el("p", "unit-kicker", `Unidad ${unitIndex + 1}`));
+    header.append(el("p", "unit-kicker", `Unidad ${roman(unitIndex + 1)}`));
     const title = el("h2", "unit-title title-gothic", unit.title);
-    header.append(title);
+    const count = unit.lessons.length;
+    header.append(title, el("p", "unit-meta", `${count} ${count === 1 ? "lección" : "lecciones"} · repaso al final`));
     decorateTitle(title);
     section.append(header);
 
@@ -150,7 +151,7 @@ function renderMap() {
       const status = lessonStatus(lesson.id, completed);
       path.append(
         makeNode({
-          number: String(lessonIndex + 1),
+          number: roman(lessonIndex + 1),
           label: lesson.title,
           status,
           offset: ZIGZAG[step++ % ZIGZAG.length],
@@ -177,24 +178,34 @@ function renderMap() {
   });
 }
 
-// Cenefas de la carpeta del proyecto (assets/cenefas/*.webp), decorativas.
+// Cenefas de la carpeta del proyecto: un módulo (assets/cenefas/*-tile.webp)
+// que se repite en horizontal sin corte, de borde a borde de la pantalla.
 const UNIT_CENEFAS = ["botica", "balanza"];
 
 function cenefa(name) {
-  const img = el("img", "cenefa");
-  img.src = `assets/cenefas/${name}.webp`;
-  img.alt = "";
-  img.width = 1200;
-  img.height = 270;
-  img.loading = "lazy";
-  return img;
+  const strip = el("div", `cenefa cenefa--${name}`);
+  strip.setAttribute("aria-hidden", "true");
+  return strip;
+}
+
+const ROMAN = [["X", 10], ["IX", 9], ["V", 5], ["IV", 4], ["I", 1]];
+function roman(n) {
+  let out = "";
+  for (const [glyph, value] of ROMAN) {
+    while (n >= value) {
+      out += glyph;
+      n -= value;
+    }
+  }
+  return out;
 }
 
 function makeNode({ number, label, status, offset, review = false, onOpen }) {
   const item = el("li", "node-row");
   item.style.setProperty("--offset", offset);
 
-  const button = el("button", `node node--${status}${review ? " node--review" : ""}`, number);
+  const button = el("button", `node node--${status}${review ? " node--review" : ""}`);
+  button.append(el("span", "node-mark", number));
   button.type = "button";
   button.setAttribute("aria-label", `${label}: ${STATUS_LABEL[status]}`);
   if (status === "locked") {
@@ -460,8 +471,12 @@ function finishSession() {
   back.type = "button";
   back.addEventListener("click", backToMap);
   const summary = el("div", "summary");
-  if (session.review) summary.append(cenefa("nocturna"));
-  summary.append(title, score, percent, el("p", "summary-message", message));
+  const card = el("div", "summary-card");
+  card.append(
+    el("p", "summary-kicker", session.review ? "Ronda terminada" : passed ? "Lección superada" : "Resultado"),
+    title, score, percent, el("p", "summary-message", message)
+  );
+  summary.append(cenefa(session.review ? "nocturna" : "caduceo"), card);
 
   if (session.review) {
     // Qué releer: conceptos que siguen con errores, agrupados.

@@ -1,6 +1,7 @@
 {
   "title": "Webster Lingo",
   "units": [
-    { "id": "u1", "file": "unit-01.json", "title": "Conceptos básicos", "color": "#4E0D14" }
+    { "id": "u1", "file": "unit-01.json", "title": "Conceptos básicos", "color": "#4E0D14" },
+    { "id": "u2", "file": "unit-02.json", "title": "Amplificadores y procesamiento de señales", "color": "#395B7A" }
   ]
 }

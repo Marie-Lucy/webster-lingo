@@ -1,37 +1,45 @@
 /* =========================================================
-   Webster Lingo — estilos base
-   Paleta neomedieval editorial (ver README para los roles)
+   Webster Lingo — estilos
+   Dirección: cartel de museo renacentista / rococó.
+   Crema de papel, borgoña y bermellón, celeste empolvado;
+   tarjetas con filete interior y esquinas recortadas, botones
+   con rombos, y cenefas infinitas como divisiones.
    ========================================================= */
 
 :root {
   /* Paleta */
-  --crema:      #F4EDE1; /* fondo principal (60 %) */
-  --borgona:    #4E0D14; /* texto y botones primarios (20 %) */
-  --terracota:  #7E2F20; /* tarjetas, sombra inferior de botones */
-  --bermellon:  #C63324; /* error, capitulares, acento focal */
-  --azul-polvo: #9EB8C9; /* fondo de acierto, tarjetas secundarias (solo relleno) */
-  --pizarra:    #395B7A; /* acierto, nodo disponible, contornos */
-  --dorado:     #C8A97E; /* filetes y ornamento (nunca para texto) */
+  --crema:      #F4EDE1; /* papel (60 %) */
+  --crema-osc:  #EAE0CF; /* papel en sombra, bloqueados */
+  --borgona:    #4E0D14; /* texto, tarjetas profundas, botón primario */
+  --terracota:  #7E2F20; /* versalitas, sombras cálidas */
+  --bermellon:  #C63324; /* error, foco, acento */
+  --azul-polvo: #9EB8C9; /* celeste: tarjetas y aciertos (solo relleno) */
+  --pizarra:    #395B7A; /* contornos azules, texto sobre celeste */
+  --dorado:     #C8A97E; /* filetes; texto solo sobre fondos oscuros */
   --carbon:     #161312; /* claroscuro, repaso */
 
   /* Roles */
   --bg: var(--crema);
   --text: var(--borgona);
-  --accent: var(--bermellon);
-  --correct: var(--pizarra);
-  --correct-bg: var(--azul-polvo);
-  --wrong: var(--bermellon);
-  --rule: var(--dorado);
 
   /* Tipografía */
-  --font-display: "UnifrakturCook", serif;   /* solo títulos góticos */
-  --font-heading: "Cinzel", "Times New Roman", serif;
+  --font-display: "UnifrakturCook", serif;              /* títulos góticos */
+  --font-heading: "Cinzel", "Times New Roman", serif;    /* versalitas */
   --font-body: "EB Garamond", Georgia, serif;
 
   /* Medidas */
   --max-width: 480px;
-  --radius: 14px;
+  --radius: 6px;          /* esquinas casi rectas, como los carteles */
+  --notch: 12px;          /* recorte cóncavo de las esquinas */
   --space: 16px;
+  --strip-h: 58px;        /* alto de las cenefas */
+
+  /* Textura de papel (ruido SVG muy tenue) */
+  --paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .1 0 0 0 0 .08 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (min-width: 640px) {
+  :root { --strip-h: 72px; }
 }
 
 *,
@@ -47,11 +55,17 @@ body {
 }
 
 body {
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image:
+    var(--paper),
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.55), transparent 60%),
+    radial-gradient(ellipse at 50% 120%, rgba(126, 47, 32, 0.10), transparent 60%);
+  background-attachment: fixed;
   color: var(--text);
   font-family: var(--font-body);
   font-size: 1.125rem;
   line-height: 1.5;
+  overflow-x: clip;
 }
 
 .app-header,
@@ -61,21 +75,31 @@ body {
   padding: var(--space);
 }
 
+/* ---------- Encabezado ---------- */
+
 .app-header {
+  padding-top: 22px;
+  padding-bottom: 10px;
   text-align: center;
-  padding-bottom: 4px;
+}
+
+.app-kicker {
+  margin: 0 0 2px;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--terracota);
 }
 
 .app-title {
   margin: 0;
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 1.75rem;
-  letter-spacing: 0.04em;
+  font-size: 2.1rem;
+  line-height: 1.3;
 }
 
-/* Títulos góticos: capitular de "The Old Master" (imagen) + resto en UnifrakturCook.
-   Añade data-capitular a cualquier título; app.js pone la imagen de la primera letra. */
+/* Títulos góticos: capitular de "The Old Master" (imagen) + resto en UnifrakturCook. */
 .title-gothic {
   font-family: var(--font-display);
   font-weight: 700;
@@ -92,7 +116,80 @@ body {
   margin-bottom: -0.2em;
 }
 
-/* Vistas: solo una visible a la vez (atributo hidden) */
+/* ---------- Cenefas infinitas ---------- */
+/* Un módulo sin costura repetido en horizontal, de borde a borde. */
+
+.cenefa {
+  width: 100vw;
+  height: var(--strip-h);
+  margin-left: calc(50% - 50vw);
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  background-position: center;
+  mix-blend-mode: multiply; /* el blanco del módulo se funde con el papel */
+  pointer-events: none;
+}
+
+.cenefa--caduceo  { background-image: url("assets/cenefas/caduceo-tile.webp"); }
+.cenefa--botica   { background-image: url("assets/cenefas/botica-tile.webp"); }
+.cenefa--balanza  { background-image: url("assets/cenefas/balanza-tile.webp"); }
+.cenefa--nocturna {
+  background-image: url("assets/cenefas/nocturna-tile.webp");
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* La cenefa del encabezado avanza muy despacio, como un friso */
+  .cenefa--header {
+    animation: frieze 90s linear infinite;
+  }
+}
+
+@keyframes frieze {
+  to { background-position-x: calc(var(--strip-h) * 2.165 * -1); }
+}
+
+/* Durante una lección o un repaso, la cenefa del encabezado se oculta para dar espacio. */
+body:not([data-view="map-view"]) .cenefa--header,
+body:not([data-view="map-view"]) .app-kicker {
+  display: none;
+}
+
+/* ---------- Tarjetas: esquinas recortadas + filete interior ---------- */
+
+.unit-header,
+.summary-card,
+.pending,
+.review-button {
+  --n: var(--notch);
+  position: relative;
+  -webkit-mask:
+    radial-gradient(var(--n) at 0 0, #0000 98%, #000) 0 0 / 51% 51% no-repeat,
+    radial-gradient(var(--n) at 100% 0, #0000 98%, #000) 100% 0 / 51% 51% no-repeat,
+    radial-gradient(var(--n) at 0 100%, #0000 98%, #000) 0 100% / 51% 51% no-repeat,
+    radial-gradient(var(--n) at 100% 100%, #0000 98%, #000) 100% 100% / 51% 51% no-repeat;
+  mask:
+    radial-gradient(var(--n) at 0 0, #0000 98%, #000) 0 0 / 51% 51% no-repeat,
+    radial-gradient(var(--n) at 100% 0, #0000 98%, #000) 100% 0 / 51% 51% no-repeat,
+    radial-gradient(var(--n) at 0 100%, #0000 98%, #000) 0 100% / 51% 51% no-repeat,
+    radial-gradient(var(--n) at 100% 100%, #0000 98%, #000) 100% 100% / 51% 51% no-repeat;
+}
+
+/* Filete interior fino, como el marco de las tarjetas del cartel */
+.unit-header::before,
+.summary-card::before,
+.pending::before,
+.review-button::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid var(--frame, var(--dorado));
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+/* ---------- Vistas y mensajes ---------- */
+
 .view[hidden] {
   display: none;
 }
@@ -109,68 +206,139 @@ body {
   color: var(--bermellon);
 }
 
-/* ---------- Botones ---------- */
+/* ---------- Botones: rectángulo con filete y rombos ---------- */
 
 .button {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
   width: 100%;
-  margin: 24px 0 0;
-  padding: 14px 20px;
-  border: 2px solid var(--borgona);
+  margin: 22px 0 0;
+  padding: 15px 20px;
+  border: none;
   border-radius: var(--radius);
   font-family: var(--font-heading);
-  font-size: 1rem;
+  font-size: 0.98rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   cursor: pointer;
 }
 
+.button::before,
+.button::after {
+  content: "◆";
+  font-size: 0.55em;
+  color: var(--diamond, var(--dorado));
+}
+
+.button--primary {
+  background: var(--borgona);
+  color: var(--crema);
+  box-shadow:
+    inset 0 0 0 4px var(--borgona),
+    inset 0 0 0 5px var(--dorado),
+    0 5px 0 var(--carbon);
+}
+
+.button--primary:disabled {
+  --diamond: rgba(78, 13, 20, 0.25);
+  background: var(--crema-osc);
+  color: rgba(78, 13, 20, 0.4);
+  box-shadow:
+    inset 0 0 0 4px var(--crema-osc),
+    inset 0 0 0 5px rgba(78, 13, 20, 0.15),
+    0 5px 0 #D3C6B0;
+  cursor: not-allowed;
+}
+
+/* Secundario: el "Book tickets" celeste del cartel */
 .button--secondary {
-  background: transparent;
+  --diamond: var(--borgona);
+  background: var(--azul-polvo);
   color: var(--borgona);
-  box-shadow: 0 4px 0 var(--dorado);
+  box-shadow:
+    inset 0 0 0 4px var(--azul-polvo),
+    inset 0 0 0 5px var(--borgona),
+    0 5px 0 var(--pizarra);
+}
+
+.button:not(:disabled):active {
+  transform: translateY(4px);
+  box-shadow: inset 0 0 0 4px currentColor, inset 0 0 0 5px var(--dorado);
+}
+
+.button--primary:not(:disabled):active {
+  box-shadow: inset 0 0 0 4px var(--borgona), inset 0 0 0 5px var(--dorado), 0 1px 0 var(--carbon);
+}
+
+.button--secondary:not(:disabled):active {
+  box-shadow: inset 0 0 0 4px var(--azul-polvo), inset 0 0 0 5px var(--borgona), 0 1px 0 var(--pizarra);
+}
+
+.icon-button:focus-visible,
+.option:focus-visible,
+.button:focus-visible,
+.node:focus-visible,
+.review-button:focus-visible {
+  outline: 3px solid var(--bermellon);
+  outline-offset: 4px;
 }
 
 /* ---------- Mapa de unidades ---------- */
 
 .unit {
-  margin: 8px 0 40px;
+  margin: 14px 0 0;
 }
 
+/* Tarjeta de unidad: celeste con texto borgoña, como "The Medici Era" */
 .unit-header {
-  padding: 14px 18px 16px;
-  border: 1px solid var(--dorado);
-  border-left: 10px solid var(--unit-color);
-  border-radius: var(--radius);
-  background: rgba(255, 255, 255, 0.45);
-  box-shadow: 0 4px 0 var(--dorado);
+  --frame: var(--unit-color, var(--borgona));
+  padding: 22px 26px 22px;
+  background: var(--azul-polvo);
+  text-align: center;
 }
 
 .unit-kicker {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--terracota);
+  color: var(--borgona);
+}
+
+.unit-kicker::before,
+.unit-kicker::after {
+  content: "✦";
+  margin: 0 0.6em;
+  font-size: 0.8em;
 }
 
 .unit-title {
-  margin: 4px 0 0;
-  font-size: 1.6rem;
-  line-height: 1.2;
+  margin: 6px 0 2px;
+  font-size: 1.75rem;
+  line-height: 1.25;
+  color: var(--borgona);
+}
+
+.unit-meta {
+  margin: 0;
+  font-style: italic;
+  font-size: 0.98rem;
+  color: var(--pizarra);
 }
 
 .path {
   list-style: none;
   margin: 0;
-  padding: 28px 0 0;
+  padding: 34px 0 30px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 26px;
+  gap: 28px;
 }
 
 /* Zigzag: cada nodo se desplaza --offset pasos de 56 px */
@@ -182,66 +350,89 @@ body {
   transform: translateX(calc(var(--offset) * 56px));
 }
 
+/* Nodos: medallones con aro interior, como los retratos circulares */
 .node {
-  width: 76px;
-  height: 76px;
+  display: grid;
+  place-items: center;
+  width: 78px;
+  height: 78px;
+  padding: 0;
+  border: none;
   border-radius: 50%;
   font-family: var(--font-heading);
-  font-size: 1.6rem;
+  font-size: 1.35rem;
   font-weight: 700;
+  letter-spacing: 0.04em;
   cursor: pointer;
   transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
 
-.node:focus-visible {
-  outline: 3px solid var(--bermellon);
-  outline-offset: 4px;
-}
-
-/* Completada: dorado con sombra terracota */
+/* Completada: celeste con aro pizarra */
 .node--completed {
-  border: 3px solid var(--terracota);
-  background: var(--dorado);
+  background: var(--azul-polvo);
   color: var(--borgona);
-  box-shadow: 0 6px 0 var(--terracota);
+  box-shadow:
+    inset 0 0 0 3px var(--pizarra),
+    inset 0 0 0 7px var(--azul-polvo),
+    inset 0 0 0 8px var(--pizarra),
+    0 6px 0 var(--pizarra);
 }
 
-/* Disponible: azul pizarra con anillo, la única que llama la atención */
+/* Disponible: borgoña con aro dorado; la única que llama la atención */
 .node--available {
-  border: 3px solid var(--crema);
-  background: var(--pizarra);
+  background: var(--borgona);
   color: var(--crema);
-  box-shadow: 0 6px 0 #26405A, 0 0 0 5px var(--azul-polvo);
+  box-shadow:
+    inset 0 0 0 3px var(--borgona),
+    inset 0 0 0 7px var(--borgona),
+    inset 0 0 0 8px var(--dorado),
+    0 6px 0 var(--carbon),
+    0 0 0 6px var(--crema),
+    0 0 0 8px var(--bermellon);
 }
 
 .node--completed:active {
   transform: translateY(4px);
-  box-shadow: 0 2px 0 var(--terracota);
+  box-shadow: inset 0 0 0 3px var(--pizarra), inset 0 0 0 7px var(--azul-polvo), inset 0 0 0 8px var(--pizarra), 0 2px 0 var(--pizarra);
 }
 
 .node--available:active {
   transform: translateY(4px);
-  box-shadow: 0 2px 0 #26405A;
+  box-shadow: inset 0 0 0 8px var(--borgona), inset 0 0 0 9px var(--dorado), 0 2px 0 var(--carbon), 0 0 0 6px var(--crema), 0 0 0 8px var(--bermellon);
 }
 
-/* Bloqueada: apagada, borde punteado, sin sombra en relieve */
+/* Bloqueada: papel en sombra, aro punteado */
 .node--locked {
-  border: 3px dashed rgba(78, 13, 20, 0.25);
-  background: #EAE1D2;
-  color: rgba(78, 13, 20, 0.3);
+  background: var(--crema-osc);
+  color: rgba(78, 13, 20, 0.32);
+  outline: 2px dashed rgba(78, 13, 20, 0.25);
+  outline-offset: -8px;
   cursor: not-allowed;
 }
 
+/* Repaso de unidad: rombo */
 .node--review {
-  border-radius: 22px;
-  font-size: 1.8rem;
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+  rotate: 45deg;
+  font-size: 1.5rem;
+  margin: 8px 0;
+}
+
+.node--review .node-mark {
+  rotate: -45deg;
 }
 
 .node-label {
-  margin-top: 12px;
-  font-size: 0.98rem;
+  margin-top: 14px;
+  font-size: 1rem;
   line-height: 1.25;
   text-align: center;
+}
+
+.node-row:has(.node--available) .node-label {
+  font-weight: 600;
 }
 
 .node-row:has(.node--locked) .node-label {
@@ -256,37 +447,23 @@ body {
 
 @keyframes pulse {
   50% {
-    box-shadow: 0 6px 0 #26405A, 0 0 0 10px rgba(158, 184, 201, 0.35);
+    box-shadow:
+      inset 0 0 0 3px var(--borgona),
+      inset 0 0 0 7px var(--borgona),
+      inset 0 0 0 8px var(--dorado),
+      0 6px 0 var(--carbon),
+      0 0 0 9px var(--crema),
+      0 0 0 11px rgba(198, 51, 36, 0.45);
   }
 }
 
 /* ---------- Lección ---------- */
 
-.button--primary {
-  border-color: var(--borgona);
-  background: var(--borgona);
-  color: var(--crema);
-  box-shadow: 0 5px 0 var(--carbon);
-}
-
-.button--primary:disabled {
-  border-color: #D8CCBA;
-  background: #E6DCCB;
-  color: rgba(78, 13, 20, 0.4);
-  box-shadow: 0 5px 0 #D3C6B0;
-  cursor: not-allowed;
-}
-
-.button:not(:disabled):active {
-  transform: translateY(3px);
-  box-shadow: none;
-}
-
 .lesson-top {
   display: flex;
   align-items: center;
   gap: 14px;
-  margin-bottom: 24px;
+  margin-bottom: 26px;
 }
 
 .icon-button {
@@ -301,26 +478,23 @@ body {
   cursor: pointer;
 }
 
-.icon-button:focus-visible,
-.option:focus-visible,
-.button:focus-visible {
-  outline: 3px solid var(--bermellon);
-  outline-offset: 3px;
-}
-
+/* Barra de progreso: riel con filete, relleno borgoña */
 .progress {
   flex: 1;
-  height: 14px;
-  border: 1px solid var(--dorado);
-  border-radius: 999px;
-  background: #EAE1D2;
+  height: 16px;
+  padding: 3px;
+  border: 1px solid var(--borgona);
+  border-radius: 3px;
+  background: var(--crema);
   overflow: hidden;
 }
 
 .progress-fill {
   height: 100%;
-  border-radius: 999px;
-  background: var(--pizarra);
+  border-radius: 1px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 10px, rgba(200, 169, 126, 0.45) 10px 11px),
+    var(--borgona);
   transition: width 0.3s ease;
 }
 
@@ -329,18 +503,18 @@ body {
 }
 
 .prompt-kicker {
-  margin: 0 0 4px;
+  margin: 0 0 6px;
   font-family: var(--font-heading);
-  font-size: 0.8rem;
+  font-size: 0.76rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--terracota);
 }
 
 .prompt {
-  margin: 0 0 20px;
-  font-size: 1.3rem;
+  margin: 0 0 22px;
+  font-size: 1.32rem;
   line-height: 1.45;
 }
 
@@ -353,19 +527,24 @@ body {
   grid-template-columns: 1fr 1fr;
 }
 
+/* Opciones: fichas de papel con filete interior */
 .option {
   width: 100%;
-  min-height: 52px;
-  padding: 12px 16px;
-  border: 2px solid #D8CCBA;
+  min-height: 54px;
+  padding: 13px 18px;
+  border: none;
   border-radius: var(--radius);
-  background: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.6);
   color: var(--borgona);
   font-family: var(--font-body);
   font-size: 1.08rem;
   line-height: 1.3;
   text-align: left;
-  box-shadow: 0 4px 0 #D8CCBA;
+  box-shadow:
+    inset 0 0 0 1px rgba(78, 13, 20, 0.35),
+    inset 0 0 0 4px rgba(255, 255, 255, 0.6),
+    inset 0 0 0 5px rgba(200, 169, 126, 0.55),
+    0 4px 0 rgba(78, 13, 20, 0.18);
   cursor: pointer;
 }
 
@@ -373,25 +552,35 @@ body {
   text-align: center;
   font-family: var(--font-heading);
   font-weight: 700;
+  letter-spacing: 0.06em;
 }
 
 .option.is-selected {
-  border-color: var(--pizarra);
-  background: rgba(158, 184, 201, 0.35);
-  box-shadow: 0 4px 0 var(--pizarra);
+  background: rgba(158, 184, 201, 0.4);
+  box-shadow:
+    inset 0 0 0 2px var(--pizarra),
+    inset 0 0 0 5px rgba(158, 184, 201, 0.1),
+    inset 0 0 0 6px rgba(57, 91, 122, 0.5),
+    0 4px 0 var(--pizarra);
 }
 
 .option.is-correct {
-  border-color: var(--pizarra);
   background: var(--azul-polvo);
   color: var(--carbon);
-  box-shadow: 0 4px 0 var(--pizarra);
+  box-shadow:
+    inset 0 0 0 2px var(--pizarra),
+    inset 0 0 0 5px var(--azul-polvo),
+    inset 0 0 0 6px var(--pizarra),
+    0 4px 0 var(--pizarra);
 }
 
 .option.is-wrong {
-  border-color: var(--bermellon);
   background: #F6DCD6;
-  box-shadow: 0 4px 0 var(--bermellon);
+  box-shadow:
+    inset 0 0 0 2px var(--bermellon),
+    inset 0 0 0 5px #F6DCD6,
+    inset 0 0 0 6px rgba(198, 51, 36, 0.5),
+    0 4px 0 var(--bermellon);
 }
 
 .option:disabled {
@@ -404,7 +593,7 @@ body {
   margin: 0 0.25em;
   padding: 2px 6px;
   border: none;
-  border-bottom: 3px solid var(--pizarra);
+  border-bottom: 3px double var(--borgona);
   background: rgba(255, 255, 255, 0.6);
   color: var(--borgona);
   font: inherit;
@@ -413,7 +602,7 @@ body {
 
 .blank:focus {
   outline: none;
-  background: rgba(158, 184, 201, 0.3);
+  background: rgba(158, 184, 201, 0.35);
 }
 
 .blank.is-correct {
@@ -446,50 +635,67 @@ body {
 }
 
 .match .option.is-paired:not(.is-correct):not(.is-wrong) {
-  border-color: var(--terracota);
-  background: rgba(200, 169, 126, 0.25);
-  box-shadow: 0 4px 0 var(--terracota);
+  background: rgba(200, 169, 126, 0.3);
+  box-shadow:
+    inset 0 0 0 2px var(--terracota),
+    inset 0 0 0 5px rgba(255, 255, 255, 0.2),
+    inset 0 0 0 6px rgba(126, 47, 32, 0.45),
+    0 4px 0 var(--terracota);
 }
 
+/* Insignia: pequeño rombo con el número del par */
 .match .option[data-pair]:not([data-pair=""])::after {
   content: attr(data-pair);
   position: absolute;
-  top: -9px;
-  right: -7px;
+  top: -8px;
+  right: -6px;
   width: 22px;
   height: 22px;
-  border-radius: 50%;
-  background: var(--terracota);
+  border-radius: 3px;
+  rotate: 45deg;
+  background: var(--borgona);
   color: var(--crema);
   font-family: var(--font-heading);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 700;
   line-height: 22px;
   text-align: center;
+  box-shadow: 0 0 0 2px var(--crema);
 }
 
-/* Pie: panel de resultado + botón */
-/* El pie va después del ejercicio (no fijo) para que el panel no tape las marcas. */
+/* Pie: panel de resultado + botón (no fijo, para no tapar las marcas) */
 .lesson-footer {
-  padding: 20px 0 16px;
+  padding: 22px 0 16px;
 }
 
 .feedback {
+  position: relative;
   margin-bottom: 4px;
-  padding: 14px 16px;
+  padding: 18px 22px;
   border-radius: var(--radius);
 }
 
+.feedback:not([hidden])::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid var(--frame);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+/* Acierto: tarjeta celeste */
 .feedback--correct {
-  border: 2px solid var(--pizarra);
+  --frame: var(--pizarra);
   background: var(--azul-polvo);
   color: var(--carbon);
 }
 
+/* Error: tarjeta borgoña con texto crema, como las del cartel */
 .feedback--wrong {
-  border: 2px solid var(--bermellon);
-  background: #F6DCD6;
-  color: var(--borgona);
+  --frame: var(--dorado);
+  background: var(--borgona);
+  color: var(--crema);
 }
 
 .feedback p {
@@ -502,8 +708,14 @@ body {
 
 .feedback-title {
   font-family: var(--font-heading);
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.feedback--wrong .feedback-title {
+  color: var(--dorado);
 }
 
 .feedback-answer {
@@ -515,56 +727,98 @@ body {
   font-style: italic;
 }
 
-/* Resumen final */
+.feedback--wrong .feedback-source {
+  color: var(--dorado);
+}
+
+/* ---------- Resumen final ---------- */
+
 .summary {
-  padding-top: 24px;
   text-align: center;
 }
 
+.summary > .cenefa {
+  margin-top: -6px;
+  margin-bottom: 26px;
+}
+
+/* Tarjeta en arco, como la del retrato de Botticelli */
+.summary-card {
+  --n: 0px;
+  --frame: var(--borgona);
+  padding: 64px 30px 30px;
+  border-radius: 999px 999px var(--radius) var(--radius);
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 0 0 1px rgba(78, 13, 20, 0.35);
+  -webkit-mask: none;
+  mask: none;
+}
+
+.summary-card::before {
+  border-radius: 999px 999px 2px 2px;
+}
+
+.summary-kicker {
+  margin: 0 0 6px;
+  font-family: var(--font-heading);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--terracota);
+}
+
 .summary-title {
-  margin: 0 0 16px;
+  margin: 0 0 14px;
   font-size: 1.6rem;
+  line-height: 1.3;
 }
 
 .summary-score {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 3rem;
+  font-size: 3.4rem;
   font-weight: 700;
+  line-height: 1.1;
 }
 
 .summary-percent {
   margin: 0 0 12px;
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
   color: var(--terracota);
+}
+
+.summary-message {
+  margin: 0 auto;
+  max-width: 32ch;
+  font-style: italic;
 }
 
 /* ---------- Repaso de errores ---------- */
 
+/* Botón de repaso: tarjeta nocturna con el dragón */
 .review-button {
+  --frame: rgba(200, 169, 126, 0.6);
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
   width: 100%;
-  margin: 4px 0 28px;
-  padding: 12px 16px;
-  border: 2px solid var(--carbon);
-  border-radius: var(--radius);
+  margin: 18px 0 8px;
+  padding: 16px 22px;
+  border: none;
   background: var(--carbon);
   color: var(--crema);
   font-family: var(--font-body);
   text-align: left;
-  box-shadow: 0 5px 0 var(--borgona);
   cursor: pointer;
 }
 
 .review-button:active {
   transform: translateY(3px);
-  box-shadow: 0 2px 0 var(--borgona);
-}
-
-.review-button:focus-visible {
-  outline: 3px solid var(--bermellon);
-  outline-offset: 3px;
 }
 
 .review-icon {
@@ -581,30 +835,36 @@ body {
 
 .review-label {
   font-family: var(--font-heading);
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
 .review-hint {
   color: var(--dorado);
-  font-size: 0.95rem;
+  font-size: 0.98rem;
+  font-style: italic;
 }
 
+/* Conceptos para releer: tarjeta borgoña, texto crema */
 .pending {
-  margin: 20px 0 0;
-  padding: 14px 16px;
-  border: 1px solid var(--dorado);
-  border-radius: var(--radius);
-  background: rgba(255, 255, 255, 0.45);
+  --frame: var(--dorado);
+  margin: 22px 0 0;
+  padding: 22px 24px;
+  background: var(--borgona);
+  color: var(--crema);
   text-align: left;
 }
 
 .pending-title {
   margin: 0 0 8px;
   font-family: var(--font-heading);
+  font-size: 0.85rem;
   font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dorado);
 }
 
 .pending-list {
@@ -617,58 +877,17 @@ body {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  padding: 6px 0;
-  border-top: 1px solid rgba(200, 169, 126, 0.5);
+  padding: 7px 0;
+  border-top: 1px solid rgba(200, 169, 126, 0.35);
 }
 
 .pending-source {
   flex: none;
   font-style: italic;
-  color: var(--terracota);
+  color: var(--dorado);
 }
 
-
-/* ---------- Fase 5: cenefas y animaciones ---------- */
-
-/* Las cenefas tienen fondo blanco; multiply lo funde con el crema. */
-.cenefa {
-  display: block;
-  width: 100%;
-  height: auto;
-  mix-blend-mode: multiply;
-  pointer-events: none;
-  user-select: none;
-}
-
-.cenefa--header {
-  max-width: 480px;
-  margin: 6px auto 0;
-}
-
-/* Durante una lección o un repaso, la cenefa del encabezado se oculta para dar espacio. */
-body:not([data-view="map-view"]) .cenefa--header {
-  display: none;
-}
-
-.unit .cenefa {
-  margin-top: 36px;
-  opacity: 0.9;
-}
-
-.summary .cenefa {
-  margin-bottom: 18px;
-  border-radius: var(--radius);
-  mix-blend-mode: normal;
-}
-
-.app-title {
-  line-height: 1.3;
-}
-
-.summary-message {
-  margin: 0 auto;
-  max-width: 34ch;
-}
+/* ---------- Animaciones (solo si no se pide reducir el movimiento) ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
   /* Acierto: la opción correcta da un pequeño salto */
@@ -686,8 +905,12 @@ body:not([data-view="map-view"]) .cenefa--header {
     animation: rise 0.25s ease-out;
   }
 
+  .summary-card {
+    animation: rise 0.45s ease-out;
+  }
+
   .summary-score {
-    animation: pop 0.5s ease-out;
+    animation: pop 0.6s ease-out 0.2s backwards;
   }
 }
 

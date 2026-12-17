@@ -1,0 +1,94 @@
+/* =========================================================
+   Webster Lingo — estilos base
+   Paleta neomedieval editorial (ver README para los roles)
+   ========================================================= */
+
+:root {
+  /* Paleta */
+  --crema:      #F4EDE1; /* fondo principal (60 %) */
+  --borgona:    #4E0D14; /* texto y botones primarios (20 %) */
+  --terracota:  #7E2F20; /* tarjetas, sombra inferior de botones */
+  --bermellon:  #C63324; /* error, capitulares, acento focal */
+  --azul-polvo: #9EB8C9; /* fondo de acierto, tarjetas secundarias (solo relleno) */
+  --pizarra:    #395B7A; /* acierto, nodo disponible, contornos */
+  --dorado:     #C8A97E; /* filetes y ornamento (nunca para texto) */
+  --carbon:     #161312; /* claroscuro, repaso */
+
+  /* Roles */
+  --bg: var(--crema);
+  --text: var(--borgona);
+  --accent: var(--bermellon);
+  --correct: var(--pizarra);
+  --correct-bg: var(--azul-polvo);
+  --wrong: var(--bermellon);
+  --rule: var(--dorado);
+
+  /* Tipografía */
+  --font-display: "UnifrakturMaguntia", serif;   /* solo capitulares */
+  --font-heading: "Cinzel", "Times New Roman", serif;
+  --font-body: "EB Garamond", Georgia, serif;
+
+  /* Medidas */
+  --max-width: 480px;
+  --radius: 14px;
+  --space: 16px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+.app-header,
+.app {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space);
+}
+
+.app-header {
+  text-align: center;
+  border-bottom: 2px solid var(--rule);
+}
+
+.app-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.75rem;
+  letter-spacing: 0.04em;
+}
+
+/* Capitular rubricada */
+.initial {
+  font-family: var(--font-display);
+  color: var(--accent);
+  font-weight: 400;
+  font-size: 1.2em;
+}
+
+/* Vistas: solo una visible a la vez (atributo hidden) */
+.view[hidden] {
+  display: none;
+}
+
+.placeholder {
+  text-align: center;
+  font-style: italic;
+  opacity: 0.75;
+}

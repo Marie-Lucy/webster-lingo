@@ -1,0 +1,684 @@
+{
+  "id": "u2",
+  "lessons": [
+    {
+      "id": "u2-l1",
+      "title": "El op-amp ideal y los amplificadores básicos",
+      "source": "§2.1–2.3",
+      "exercises": [
+        {
+          "id": "u2-l1-e1",
+          "type": "match_pairs",
+          "concept": "opamp-ideal",
+          "source": "§2.1",
+          "prompt": "Une cada característica del op-amp ideal con su valor.",
+          "pairs": [
+            [
+              "Ganancia A",
+              "∞"
+            ],
+            [
+              "Impedancia de salida Ro",
+              "0 Ω"
+            ],
+            [
+              "Voltaje de offset",
+              "0 V cuando v1 = v2"
+            ],
+            [
+              "Ancho de banda",
+              "Ilimitado y sin desfase"
+            ]
+          ],
+          "explain": "El modelo ideal también supone impedancia de entrada infinita. Se diseña con él y después se revisa si lo no ideal importa."
+        },
+        {
+          "id": "u2-l1-e2",
+          "type": "multiple_choice",
+          "concept": "reglas-opamp",
+          "source": "§2.1",
+          "prompt": "Con la salida en su rango lineal, ¿qué dice la Regla 1 sobre las dos entradas del op-amp?",
+          "options": [
+            "Están al mismo voltaje",
+            "No conducen corriente",
+            "Están a 0 V siempre",
+            "Tienen la misma ganancia"
+          ],
+          "answer": 0,
+          "explain": "Si hubiera diferencia, la ganancia infinita daría una salida infinita, lo que es absurdo. La Regla 2 es la de la corriente."
+        },
+        {
+          "id": "u2-l1-e3",
+          "type": "fill_blank",
+          "concept": "reglas-opamp",
+          "source": "§2.1",
+          "prompt": "Regla 2: no entra ___ por ninguna de las dos entradas del op-amp.",
+          "answers": [
+            "corriente",
+            "ninguna corriente"
+          ],
+          "explain": "Se debe a la impedancia de entrada infinita; y aunque fuera finita, por la Regla 1 no hay caída de voltaje en Rd."
+        },
+        {
+          "id": "u2-l1-e4",
+          "type": "true_false",
+          "concept": "rango-lineal",
+          "source": "§2.1",
+          "statement": "Con fuentes de ±15 V, el fabricante garantiza una salida lineal de unos ±10 V, aunque muchos op-amps saturan cerca de ±13 V.",
+          "answer": true,
+          "explain": "La excursión lineal es unos 4 V menor que la diferencia entre las fuentes. Por eso hay que vigilar que la ganancia no lleve la salida a saturación."
+        },
+        {
+          "id": "u2-l1-e5",
+          "type": "multiple_choice",
+          "concept": "amplificador-inversor",
+          "source": "§2.2",
+          "prompt": "Un amplificador inversor tiene Ri = 10 kΩ y Rf = 100 kΩ. ¿Cuál es su ganancia?",
+          "options": [
+            "−10",
+            "+10",
+            "+11",
+            "−0,1"
+          ],
+          "answer": 0,
+          "explain": "vo/vi = −Rf/Ri = −100k/10k = −10. El signo menos indica que invierte."
+        },
+        {
+          "id": "u2-l1-e6",
+          "type": "fill_blank",
+          "concept": "amplificador-inversor",
+          "source": "§2.2",
+          "prompt": "En el amplificador inversor la entrada negativa queda a 0 V aunque no esté conectada a tierra: se llama tierra ___.",
+          "answers": [
+            "virtual"
+          ],
+          "explain": "La entrada positiva está a 0 V, y por la Regla 1 la negativa también. Toda la corriente de Ri sigue por Rf."
+        },
+        {
+          "id": "u2-l1-e7",
+          "type": "multiple_choice",
+          "concept": "amplificador-no-inversor",
+          "source": "§2.3",
+          "prompt": "Un amplificador no inversor tiene Ri = 10 kΩ y Rf = 90 kΩ. ¿Cuál es su ganancia?",
+          "options": [
+            "+10",
+            "+9",
+            "−9",
+            "+0,9"
+          ],
+          "answer": 0,
+          "explain": "vo/vi = (Rf + Ri)/Ri = 100k/10k = 10. La ganancia del no inversor siempre es ≥ 1 y positiva."
+        },
+        {
+          "id": "u2-l1-e8",
+          "type": "true_false",
+          "concept": "seguidor",
+          "source": "§2.3",
+          "statement": "El seguidor de ganancia unitaria es inútil porque su salida es igual a la entrada.",
+          "answer": false,
+          "explain": "Sirve de búfer: por la Regla 2 no toma corriente de la fuente, así una fuente de alta resistencia no se ve cargada por una carga baja."
+        },
+        {
+          "id": "u2-l1-e9",
+          "type": "multiple_choice",
+          "concept": "amplificador-inversor",
+          "source": "§2.2",
+          "prompt": "En un amplificador sumador inversor, ¿qué fija el peso de cada entrada?",
+          "options": [
+            "La conductancia 1/Rik de su resistor de entrada",
+            "El voltaje de la fuente",
+            "La resistencia de carga",
+            "El orden en que se conectan"
+          ],
+          "answer": 0,
+          "explain": "Cada entrada llega a la entrada negativa por su propio resistor; a menor resistencia, más peso tiene esa entrada en la suma."
+        }
+      ]
+    },
+    {
+      "id": "u2-l2",
+      "title": "Diferenciales e instrumentación",
+      "source": "§2.4–2.5",
+      "exercises": [
+        {
+          "id": "u2-l2-e1",
+          "type": "multiple_choice",
+          "concept": "amplificador-diferencial",
+          "source": "§2.4",
+          "prompt": "En el diferencial de un op-amp, vo = (v4 − v3)·R4/R3. Si v3 = v4 (señal en modo común), ¿qué salida ideal da?",
+          "options": [
+            "0 V",
+            "v4·R4/R3",
+            "−v3",
+            "La salida satura"
+          ],
+          "answer": 0,
+          "explain": "La ganancia de modo común ideal es 0: como unas tijeras cerradas, por mucho que se muevan las entradas, vo no cambia."
+        },
+        {
+          "id": "u2-l2-e2",
+          "type": "fill_blank",
+          "concept": "cmrr",
+          "source": "§2.4",
+          "prompt": "CMRR = ganancia diferencial dividida entre la ganancia en modo ___.",
+          "answers": [
+            "comun",
+            "común"
+          ],
+          "explain": "CMRR = Gd/Gc. Ningún diferencial real rechaza del todo el modo común; la CMRR mide qué tan bien lo hace."
+        },
+        {
+          "id": "u2-l2-e3",
+          "type": "multiple_choice",
+          "concept": "cmrr",
+          "source": "§2.4",
+          "prompt": "Un ECG tiene Gd = 1000 y el modo común de 100 V debe salir como máximo 0,01 V. ¿Qué CMRR mínima necesita?",
+          "options": [
+            "140 dB",
+            "100 dB",
+            "60 dB",
+            "40 dB"
+          ],
+          "answer": 0,
+          "explain": "Gc = 0,01/100 = 10⁻⁴. CMRR = 1000/10⁻⁴ = 10⁷, y 20·log(10⁷) = 140 dB. El ECG exige muy buena CMRR."
+        },
+        {
+          "id": "u2-l2-e4",
+          "type": "true_false",
+          "concept": "amplificador-diferencial",
+          "source": "§2.4",
+          "statement": "El diferencial de un solo op-amp va bien con fuentes de baja resistencia, como un puente de Wheatstone de galgas, pero no con fuentes de alta resistencia.",
+          "answer": true,
+          "explain": "Su impedancia de entrada es baja. Para fuentes de alta resistencia hace falta poner búferes delante."
+        },
+        {
+          "id": "u2-l2-e5",
+          "type": "true_false",
+          "concept": "amplificador-instrumentacion",
+          "source": "§2.4–2.5",
+          "statement": "Poner dos amplificadores no inversores con su Ri a tierra delante del diferencial mejora la CMRR.",
+          "answer": false,
+          "explain": "Así se amplifica el modo común igual que el diferencial, y la CMRR no mejora. La mejora llega al unir las dos Ri en un solo R1 sin tierra: el amplificador de instrumentación."
+        },
+        {
+          "id": "u2-l2-e6",
+          "type": "multiple_choice",
+          "concept": "amplificador-instrumentacion",
+          "source": "§2.5",
+          "prompt": "En la primera etapa del amplificador de instrumentación, ¿cuánto vale la ganancia en modo común?",
+          "options": [
+            "1",
+            "0",
+            "La misma que la diferencial",
+            "Infinita"
+          ],
+          "answer": 0,
+          "explain": "Con v1 = v2 no circula corriente por R1, así que ambas salidas copian la entrada: Gc = 1. Por eso la CMRR de esa etapa es igual a su Gd."
+        },
+        {
+          "id": "u2-l2-e7",
+          "type": "multiple_choice",
+          "concept": "amplificador-instrumentacion",
+          "source": "§2.5",
+          "prompt": "Primera etapa con R2 = 10 kΩ y R1 = 2 kΩ: Gd = (2R2 + R1)/R1. ¿Cuánto vale?",
+          "options": [
+            "11",
+            "10",
+            "5",
+            "21"
+          ],
+          "answer": 0,
+          "explain": "(2·10k + 2k)/2k = 22k/2k = 11. Basta cambiar R1 para ajustar la ganancia sin tocar nada más."
+        },
+        {
+          "id": "u2-l2-e8",
+          "type": "match_pairs",
+          "concept": "amplificador-instrumentacion",
+          "source": "§2.4–2.5",
+          "prompt": "Une cada circuito con su rasgo principal.",
+          "pairs": [
+            [
+              "Diferencial de un op-amp",
+              "Impedancia de entrada baja"
+            ],
+            [
+              "Amplificador de instrumentación",
+              "Alta impedancia de entrada y alta CMRR"
+            ],
+            [
+              "Seguidor",
+              "Búfer de ganancia 1"
+            ],
+            [
+              "Amplificador inversor",
+              "Impedancia de entrada igual a Ri"
+            ]
+          ],
+          "explain": "El de instrumentación se usa para biopotenciales: rechaza el gran voltaje de 60 Hz en modo común presente en el cuerpo."
+        }
+      ]
+    },
+    {
+      "id": "u2-l3",
+      "title": "Comparadores, rectificadores y aisladores",
+      "source": "§2.6–2.8, 2.11",
+      "exercises": [
+        {
+          "id": "u2-l3-e1",
+          "type": "multiple_choice",
+          "concept": "comparador",
+          "source": "§2.6",
+          "prompt": "¿Qué hace un comparador?",
+          "options": [
+            "Su salida salta de un límite de saturación al otro cuando la entrada cruza un nivel de referencia",
+            "Amplifica linealmente la diferencia de dos señales",
+            "Integra la señal en el tiempo",
+            "Rectifica la señal sin pérdida de 0,7 V"
+          ],
+          "answer": 0,
+          "explain": "Cumple la función de un disparador Schmitt: detecta un nivel analógico y entrega una salida tipo lógica."
+        },
+        {
+          "id": "u2-l3-e2",
+          "type": "true_false",
+          "concept": "histeresis",
+          "source": "§2.6",
+          "statement": "La histéresis en un comparador se logra con realimentación positiva y evita que el ruido haga oscilar la salida cerca del umbral.",
+          "answer": true,
+          "explain": "Al saltar la salida, el umbral cambia; el ruido ya no alcanza para devolverla. El ancho del lazo se puede ajustar con un potenciómetro en lugar de R3."
+        },
+        {
+          "id": "u2-l3-e3",
+          "type": "fill_blank",
+          "concept": "histeresis",
+          "source": "§2.6",
+          "prompt": "Sin ___, un comparador con ruido en la entrada cerca del umbral hace que la salida fluctúe sin control.",
+          "answers": [
+            "histeresis",
+            "histéresis"
+          ],
+          "explain": "La histéresis separa el umbral de subida del de bajada."
+        },
+        {
+          "id": "u2-l3-e4",
+          "type": "multiple_choice",
+          "concept": "rectificador-precision",
+          "source": "§2.7",
+          "prompt": "¿Por qué se pone el diodo dentro del lazo de realimentación de un op-amp para rectificar?",
+          "options": [
+            "Para rectificar señales menores de 0,7 V",
+            "Para aumentar la impedancia de salida",
+            "Para que la ganancia sea siempre 1",
+            "Para eliminar el ruido 1/f"
+          ],
+          "answer": 0,
+          "explain": "Un rectificador de resistor y diodo no funciona bajo 0,7 V. Dentro del lazo, ese límite se divide por la ganancia del op-amp."
+        },
+        {
+          "id": "u2-l3-e5",
+          "type": "true_false",
+          "concept": "rectificador-precision",
+          "source": "§2.7",
+          "statement": "El rectificador de precisión de onda completa entrega vo = |vi/x|, con la ganancia ajustable con un solo potenciómetro.",
+          "answer": true,
+          "explain": "Para vi > 0 trabaja la mitad no inversora, para vi < 0 la inversora. Suele combinarse con un integrador para cuantificar la amplitud del EMG."
+        },
+        {
+          "id": "u2-l3-e6",
+          "type": "multiple_choice",
+          "concept": "amplificador-logaritmico",
+          "source": "§2.8",
+          "prompt": "Según V_BE = 0,060·log(Ic/Is), si la corriente de entrada se multiplica por 10, ¿cuánto cambia la salida?",
+          "options": [
+            "60 mV",
+            "600 mV",
+            "0,6 mV",
+            "Se multiplica por 10"
+          ],
+          "answer": 0,
+          "explain": "log(10) = 1, así que V_BE sube 0,060 V por década. Por eso comprime rangos dinámicos grandes."
+        },
+        {
+          "id": "u2-l3-e7",
+          "type": "fill_blank",
+          "concept": "amplificador-logaritmico",
+          "source": "§2.8",
+          "prompt": "El amplificador logarítmico aprovecha la relación no lineal entre V_BE y la corriente de colector de un ___.",
+          "answers": [
+            "transistor"
+          ],
+          "explain": "Al ser semiconductores, necesitan compensación de temperatura. Intercambiando transistor y resistor se obtiene un antilogarítmico."
+        },
+        {
+          "id": "u2-l3-e8",
+          "type": "match_pairs",
+          "concept": "opto-aislador",
+          "source": "§2.11",
+          "prompt": "Une cada parte del optoaislador con lo que hace.",
+          "pairs": [
+            [
+              "Emisor (LED o IRED)",
+              "Convierte la señal eléctrica en luz"
+            ],
+            [
+              "Medio transparente",
+              "Separa físicamente emisor y receptor"
+            ],
+            [
+              "Receptor (fotodiodo o fototransistor)",
+              "Convierte la luz de nuevo en señal eléctrica"
+            ],
+            [
+              "Aislamiento óptico",
+              "Impide que un pico de voltaje pase de un circuito a otro"
+            ]
+          ],
+          "explain": "Un desfibrilador usa optoaisladores para separar la etapa de alto voltaje del microcontrolador."
+        },
+        {
+          "id": "u2-l3-e9",
+          "type": "true_false",
+          "concept": "opto-aislador",
+          "source": "§2.11",
+          "statement": "Los optoaisladores son muy inmunes a la interferencia electromagnética porque la señal viaja como luz.",
+          "answer": true,
+          "explain": "Además no emiten ondas electromagnéticas, y los bien diseñados cumplen la norma IEC 60601-1."
+        }
+      ]
+    },
+    {
+      "id": "u2-l4",
+      "title": "Integradores, diferenciadores y filtros",
+      "source": "§2.9–2.10, 2.12",
+      "exercises": [
+        {
+          "id": "u2-l4-e1",
+          "type": "multiple_choice",
+          "concept": "integrador",
+          "source": "§2.9",
+          "prompt": "En el integrador ideal, vo = −(1/RC)∫vi dt. Con vi constante y vo inicial 0, ¿cuándo llega vo a −vi?",
+          "options": [
+            "Tras un tiempo igual a RC",
+            "Al instante",
+            "Tras 2πRC",
+            "Nunca"
+          ],
+          "answer": 0,
+          "explain": "La salida crece en rampa con pendiente vi/RC; tarda τ = RC en igualar a vi."
+        },
+        {
+          "id": "u2-l4-e2",
+          "type": "true_false",
+          "concept": "integrador",
+          "source": "§2.9",
+          "statement": "Todo integrador real termina derivando hacia la saturación, por eso necesita una forma de restaurar la condición inicial.",
+          "answer": true,
+          "explain": "Las corrientes de polarización lo hacen derivar. En el integrador de tres modos, unos interruptores fijan la condición inicial, integran o mantienen el valor."
+        },
+        {
+          "id": "u2-l4-e3",
+          "type": "fill_blank",
+          "concept": "integrador",
+          "source": "§2.9",
+          "prompt": "La ganancia del integrador vale 1 cuando ωτ = ___.",
+          "answers": [
+            "1",
+            "uno"
+          ],
+          "explain": "|Vo/Vi| = 1/(ωτ). Por debajo de esa frecuencia la ganancia es mayor que 1, y por encima menor."
+        },
+        {
+          "id": "u2-l4-e4",
+          "type": "multiple_choice",
+          "concept": "diferenciador",
+          "source": "§2.10",
+          "prompt": "¿Cuál es el problema típico del diferenciador?",
+          "options": [
+            "Tiende a oscilar y su salida es ruidosa",
+            "Su ganancia baja con la frecuencia",
+            "Deriva a saturación con el tiempo",
+            "No funciona en continua"
+          ],
+          "answer": 0,
+          "explain": "Su ganancia crece con la frecuencia, así que realza el ruido de alta frecuencia. Se añade un condensador pequeño en paralelo con R."
+        },
+        {
+          "id": "u2-l4-e5",
+          "type": "true_false",
+          "concept": "diferenciador",
+          "source": "§2.10",
+          "statement": "Un diferenciador seguido de un comparador puede detectar la onda R del ECG por su pendiente.",
+          "answer": true,
+          "explain": "La onda R tiene una pendiente mucho mayor que el resto del ECG; el comparador detecta cuándo la derivada supera un umbral."
+        },
+        {
+          "id": "u2-l4-e6",
+          "type": "multiple_choice",
+          "concept": "filtro-pasa-bajas",
+          "source": "§2.12",
+          "prompt": "Un pasabajas activo tiene Rf = 100 kΩ y Cf = 10 nF. ¿Cuál es su frecuencia de corte fc = 1/(2πRfCf)?",
+          "options": [
+            "≈ 159 Hz",
+            "≈ 1 kHz",
+            "≈ 16 Hz",
+            "≈ 1,6 kHz"
+          ],
+          "answer": 0,
+          "explain": "τ = 100·10³ × 10·10⁻⁹ = 1 ms. fc = 1/(2π · 0,001) ≈ 159 Hz."
+        },
+        {
+          "id": "u2-l4-e7",
+          "type": "match_pairs",
+          "concept": "filtros-activos",
+          "source": "§2.12",
+          "prompt": "Une cada filtro activo con su uso.",
+          "pairs": [
+            [
+              "Pasabajas",
+              "Atenuar el ruido de alta frecuencia"
+            ],
+            [
+              "Pasaaltas",
+              "Amplificar una señal alterna pequeña sobre una continua grande"
+            ],
+            [
+              "Pasabanda",
+              "Registrar ECG o ruidos cardíacos"
+            ],
+            [
+              "Integrador",
+              "Calcular el área bajo una curva"
+            ]
+          ],
+          "explain": "El pasaaltas bloquea la continua con Ci. El pasabanda combina ambos cortes en un solo op-amp."
+        },
+        {
+          "id": "u2-l4-e8",
+          "type": "fill_blank",
+          "concept": "filtros-activos",
+          "source": "§2.12",
+          "prompt": "Por encima de su frecuencia de corte, el pasabajas activo se comporta como un ___.",
+          "answers": [
+            "integrador"
+          ],
+          "explain": "A frecuencias altas domina la impedancia de Cf en la realimentación; a frecuencias bajas se comporta como un amplificador inversor."
+        },
+        {
+          "id": "u2-l4-e9",
+          "type": "true_false",
+          "concept": "amplificador-carga",
+          "source": "§2.9",
+          "statement": "El amplificador de carga para un sensor piezoeléctrico permite usar cables largos sin cambiar la sensibilidad del sensor.",
+          "answer": true,
+          "explain": "La entrada negativa es tierra virtual: el cable queda sin voltaje y su capacitancia no roba carga. Aun así, necesita una R grande en paralelo que lo convierte en pasaaltas."
+        }
+      ]
+    },
+    {
+      "id": "u2-l5",
+      "title": "El op-amp real",
+      "source": "§2.13–2.18",
+      "exercises": [
+        {
+          "id": "u2-l5-e1",
+          "type": "true_false",
+          "concept": "compensacion",
+          "source": "§2.13",
+          "statement": "Un op-amp compensado internamente, como el 411, limita el desfase a −90° para ganancias mayores que 1 y no oscila en los circuitos del capítulo.",
+          "answer": true,
+          "explain": "La compensación deja una sola pendiente de −1 en el diagrama de Bode. Los antiguos 709 sin compensar oscilaban si no se compensaban por fuera."
+        },
+        {
+          "id": "u2-l5-e2",
+          "type": "multiple_choice",
+          "concept": "producto-ganancia-ancho-banda",
+          "source": "§2.13",
+          "prompt": "Un op-amp tiene producto ganancia–ancho de banda de 4 MHz. ¿Qué ancho de banda tiene un amplificador con ganancia 10?",
+          "options": [
+            "400 kHz",
+            "40 MHz",
+            "4 MHz",
+            "40 kHz"
+          ],
+          "answer": 0,
+          "explain": "Ancho de banda = GBW / ganancia del circuito = 4 MHz / 10 = 400 kHz."
+        },
+        {
+          "id": "u2-l5-e3",
+          "type": "fill_blank",
+          "concept": "producto-ganancia-ancho-banda",
+          "source": "§2.13",
+          "prompt": "Con el mismo op-amp de 4 MHz, un amplificador de ganancia 100 tiene un ancho de banda de ___ kHz.",
+          "answers": [
+            "40",
+            "40 khz"
+          ],
+          "explain": "4 MHz / 100 = 40 kHz. Más ganancia, menos ancho de banda."
+        },
+        {
+          "id": "u2-l5-e4",
+          "type": "multiple_choice",
+          "concept": "ganancia-de-lazo",
+          "source": "§2.13",
+          "prompt": "En un diagrama log–log, ¿cómo se obtiene la ganancia de lazo de un amplificador realimentado?",
+          "options": [
+            "La diferencia entre la ganancia del op-amp y la del circuito",
+            "La suma de ambas ganancias",
+            "La ganancia del circuito dividida entre 2",
+            "La pendiente de la curva del op-amp"
+          ],
+          "answer": 0,
+          "explain": "Una ganancia de lazo alta hace que el circuito lo determinen los resistores de realimentación, que son mucho más estables que el op-amp."
+        },
+        {
+          "id": "u2-l5-e5",
+          "type": "multiple_choice",
+          "concept": "slew-rate",
+          "source": "§2.13",
+          "prompt": "Un 411 tiene slew rate de 15 V/μs. ¿Hasta qué frecuencia da 10 V de salida sin distorsión? (fp = Sr / 2πVor)",
+          "options": [
+            "≈ 239 kHz",
+            "≈ 2,4 MHz",
+            "≈ 24 kHz",
+            "≈ 1,5 MHz"
+          ],
+          "answer": 0,
+          "explain": "fp = 15·10⁶ / (2π · 10) ≈ 2,39·10⁵ Hz ≈ 239 kHz. Por encima, una senoide grande se deforma."
+        },
+        {
+          "id": "u2-l5-e6",
+          "type": "true_false",
+          "concept": "offset-y-deriva",
+          "source": "§2.14",
+          "statement": "El voltaje de offset casi nunca importa al amplificar señales de pocos milivoltios, como las de termopares o galgas.",
+          "answer": false,
+          "explain": "Es al revés: con señales de milivoltios, unos pocos mV de offset sí importan. Se anula con un potenciómetro, pero deriva con la temperatura."
+        },
+        {
+          "id": "u2-l5-e7",
+          "type": "fill_blank",
+          "concept": "ruido-opamp",
+          "source": "§2.14",
+          "prompt": "A frecuencias bajas, la densidad de potencia de ruido crece como 1/f; se llama ruido de ___.",
+          "answers": [
+            "parpadeo",
+            "flicker",
+            "centelleo"
+          ],
+          "explain": "Por eso hay mucho ruido a bajas frecuencias. Algunos op-amps bipolares tienen además ruido «popcorn» en ráfagas."
+        },
+        {
+          "id": "u2-l5-e8",
+          "type": "multiple_choice",
+          "concept": "corriente-polarizacion",
+          "source": "§2.15",
+          "prompt": "Para compensar la corriente de polarización en un amplificador inversor, ¿qué resistor se añade en serie con la entrada positiva?",
+          "options": [
+            "Uno igual al paralelo de Ri y Rf",
+            "Uno igual a Ri + Rf",
+            "Uno igual a Rf",
+            "Uno de 10 MΩ"
+          ],
+          "answer": 0,
+          "explain": "Así cada corriente de polarización ve la misma resistencia equivalente; queda solo el error de su diferencia, que es mucho menor."
+        },
+        {
+          "id": "u2-l5-e9",
+          "type": "match_pairs",
+          "concept": "resistencia-entrada-salida",
+          "source": "§2.16",
+          "prompt": "Une cada magnitud con su valor aproximado gracias a la realimentación.",
+          "pairs": [
+            [
+              "Entrada del no inversor",
+              "Rd por la ganancia de lazo, muy alta"
+            ],
+            [
+              "Entrada del inversor",
+              "Igual a Ri"
+            ],
+            [
+              "Salida del amplificador",
+              "Ro dividida entre la ganancia de lazo"
+            ],
+            [
+              "Carga mínima práctica",
+              "Unos 500 Ω, por el límite de 20 mA"
+            ]
+          ],
+          "explain": "Con Ro = 40 Ω y A = 10⁵, la salida queda en 0,0004 Ω. Con cargas menores de 500 Ω el op-amp satura por corriente."
+        },
+        {
+          "id": "u2-l5-e10",
+          "type": "multiple_choice",
+          "concept": "demodulador-sensible-fase",
+          "source": "§2.17",
+          "prompt": "En un demodulador sensible a la fase, ¿qué sale con una señal desfasada 90° (en cuadratura) del portador?",
+          "options": [
+            "Un promedio de cero: se rechaza",
+            "Una señal rectificada positiva",
+            "Una señal rectificada negativa",
+            "La misma señal sin cambios"
+          ],
+          "answer": 0,
+          "explain": "En fase da salida positiva, a 180° negativa, y la cuadratura y la continua promedian cero. Por eso rechaza tan bien el ruido (LVDT, flujómetro electromagnético)."
+        },
+        {
+          "id": "u2-l5-e11",
+          "type": "multiple_choice",
+          "concept": "temporizador-555",
+          "source": "§2.18",
+          "prompt": "Una onda cuadrada está alta 3 ms y baja 1 ms. ¿Cuál es su ciclo de trabajo?",
+          "options": [
+            "75 %",
+            "33 %",
+            "25 %",
+            "300 %"
+          ],
+          "answer": 0,
+          "explain": "T = Th + Tl = 4 ms; ciclo = Th/T = 3/4 = 75 %. Con el circuito típico del 555 siempre sale más del 50 %."
+        }
+      ]
+    }
+  ]
+}

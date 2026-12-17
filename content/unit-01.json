@@ -1,0 +1,513 @@
+{
+  "id": "u1",
+  "lessons": [
+    {
+      "id": "u1-l1",
+      "title": "Sistema generalizado y modos de operación",
+      "source": "§1.1–1.3",
+      "exercises": [
+        {
+          "id": "u1-l1-e1",
+          "type": "match_pairs",
+          "concept": "sistema-generalizado",
+          "source": "§1.2",
+          "prompt": "Une cada bloque del sistema de instrumentación con su función.",
+          "pairs": [
+            ["Mensurando", "La magnitud, propiedad o condición que se quiere medir"],
+            ["Sensor", "Convierte el mensurando en una salida, casi siempre eléctrica"],
+            ["Acondicionamiento de señal", "Amplifica, filtra o digitaliza la salida del sensor"],
+            ["Pantalla de salida", "Presenta el resultado en una forma que una persona pueda percibir"]
+          ],
+          "explain": "La información fluye de izquierda a derecha: mensurando → sensor → acondicionamiento → salida. Calibración, control y almacenamiento son elementos auxiliares."
+        },
+        {
+          "id": "u1-l1-e2",
+          "type": "true_false",
+          "concept": "sistema-generalizado",
+          "source": "§1.2",
+          "statement": "Lo que distingue a la instrumentación médica de la convencional es que la fuente de la señal es tejido vivo o energía aplicada a tejido vivo.",
+          "answer": true,
+          "explain": "Los bloques son los mismos que en cualquier instrumento; cambia el origen de la señal, y eso impone restricciones de seguridad y acceso."
+        },
+        {
+          "id": "u1-l1-e3",
+          "type": "true_false",
+          "concept": "sensor-ideal",
+          "source": "§1.2",
+          "statement": "Un buen sensor responde a todas las formas de energía presentes para no perder información.",
+          "answer": false,
+          "explain": "El sensor debe responder solo a la forma de energía del mensurando, extraer la mínima energía posible del cuerpo y ser lo menos invasivo posible."
+        },
+        {
+          "id": "u1-l1-e4",
+          "type": "multiple_choice",
+          "concept": "generador-vs-modulador",
+          "source": "§1.3",
+          "prompt": "Una celda fotoconductiva cambia su resistencia con la luz, pero para medir ese cambio hay que aplicarle energía externa. ¿Qué tipo de sensor es?",
+          "options": ["Modulador", "Generador", "Digital", "De orden cero"],
+          "answer": 0,
+          "explain": "Un sensor modulador usa el mensurando para alterar el flujo de energía de una fuente externa. Uno generador saca la energía del propio mensurando."
+        },
+        {
+          "id": "u1-l1-e5",
+          "type": "fill_blank",
+          "concept": "generador-vs-modulador",
+          "source": "§1.3",
+          "prompt": "Una celda fotovoltaica es un sensor ___: produce voltaje con la energía de la luz que recibe, sin ninguna fuente externa.",
+          "answers": ["generador"],
+          "explain": "Generador = la energía de la salida viene del mensurando. Compárala con la fotoconductiva, que es moduladora."
+        },
+        {
+          "id": "u1-l1-e6",
+          "type": "multiple_choice",
+          "concept": "directo-vs-indirecto",
+          "source": "§1.3",
+          "prompt": "¿Cuál de estas es una medición indirecta (no invasiva)?",
+          "options": [
+            "Calcular el gasto cardíaco a partir de la respiración y la concentración de gases en sangre",
+            "Llevar un sensor de presión por catéter hasta una cámara del corazón",
+            "Insertar una aguja en una arteria para medir la presión",
+            "Colocar electrodos de profundidad dentro del cerebro"
+          ],
+          "answer": 0,
+          "explain": "En el modo indirecto se mide otra magnitud con relación conocida con la deseada. Las otras tres opciones perforan la piel: son directas o invasivas."
+        },
+        {
+          "id": "u1-l1-e7",
+          "type": "true_false",
+          "concept": "directo-vs-indirecto",
+          "source": "§1.3",
+          "statement": "En el modo directo, el mensurando se deduce de otra magnitud que guarda una relación conocida con él.",
+          "answer": false,
+          "explain": "Eso describe el modo indirecto. En el directo el sensor está en contacto con el mensurando, a menudo cortando o perforando la piel."
+        },
+        {
+          "id": "u1-l1-e8",
+          "type": "multiple_choice",
+          "concept": "analogico-vs-digital",
+          "source": "§1.3",
+          "prompt": "¿Cuál de estas NO es una ventaja del modo digital según el libro?",
+          "options": [
+            "No necesita convertidores analógico-digital ni digital-analógico",
+            "Mayor exactitud y repetibilidad",
+            "Inmunidad al ruido",
+            "Normalmente no requiere calibración periódica"
+          ],
+          "answer": 0,
+          "explain": "Al revés: como casi todos los sensores son analógicos, el procesamiento digital obliga a usar convertidores A/D y D/A."
+        }
+      ]
+    },
+    {
+      "id": "u1-l2",
+      "title": "Restricciones y entradas no deseadas",
+      "source": "§1.4–1.7",
+      "exercises": [
+        {
+          "id": "u1-l2-e1",
+          "type": "match_pairs",
+          "concept": "interferente-vs-modificadora",
+          "source": "§1.6",
+          "prompt": "Une cada tipo de entrada con su definición.",
+          "pairs": [
+            ["Entrada deseada", "El mensurando que el instrumento debe aislar"],
+            ["Entrada interferente", "Una magnitud que se suma a la salida por el propio principio de medida"],
+            ["Entrada modificadora", "Una magnitud que altera el desempeño del instrumento y así cambia la salida"]
+          ],
+          "explain": "La interferente entra junto a la señal; la modificadora cambia cómo responde el instrumento. Una misma magnitud puede ser de los dos tipos."
+        },
+        {
+          "id": "u1-l2-e2",
+          "type": "true_false",
+          "concept": "restricciones-medicas",
+          "source": "§1.4",
+          "statement": "Casi todas las señales fisiológicas están en el rango de audiofrecuencia o por debajo, y muchas incluyen DC y frecuencias muy bajas.",
+          "answer": true,
+          "explain": "Además sus amplitudes son pequeñas (muchos voltajes en microvoltios, presiones de unos 100 mm Hg ≈ 13.3 kPa). Eso condiciona todo el diseño."
+        },
+        {
+          "id": "u1-l2-e3",
+          "type": "multiple_choice",
+          "concept": "interferente-vs-modificadora",
+          "source": "§1.6",
+          "prompt": "En un registro de ECG, el ruido de 60 Hz que los campos magnéticos inducen en el lazo de los cables es una entrada…",
+          "options": ["Interferente", "Modificadora", "Deseada", "De compensación"],
+          "answer": 0,
+          "explain": "Ese voltaje queda en serie con el del ECG y llega directo al amplificador: se suma a la salida, por eso es interferente."
+        },
+        {
+          "id": "u1-l2-e4",
+          "type": "multiple_choice",
+          "concept": "interferente-vs-modificadora",
+          "source": "§1.6",
+          "prompt": "La orientación de los cables del paciente respecto al campo magnético cambia cuánto ruido entra en el ECG: nada si son paralelos, el máximo si son perpendiculares. ¿Qué tipo de entrada es la orientación?",
+          "options": ["Modificadora", "Interferente", "Deseada", "Ninguna, no afecta la salida"],
+          "answer": 0,
+          "explain": "La orientación no aporta señal por sí misma: cambia cuánto afecta la interferencia. Altera el comportamiento del sistema, así que es modificadora."
+        },
+        {
+          "id": "u1-l2-e5",
+          "type": "match_pairs",
+          "concept": "tecnicas-compensacion",
+          "source": "§1.7",
+          "prompt": "Une cada técnica de compensación con su ejemplo.",
+          "pairs": [
+            ["Insensibilidad inherente", "Trenzar los cables de los electrodos para reducir el área del lazo"],
+            ["Realimentación negativa", "Hacer que la salida dependa casi solo del elemento de realimentación"],
+            ["Filtrado", "Montar el instrumento sobre amortiguadores para bloquear vibraciones"],
+            ["Entradas opuestas", "Inducir a propósito una señal de 60 Hz, invertirla y restarla"]
+          ],
+          "explain": "Si es posible, se prefiere cambiar el diseño (insensibilidad inherente) antes que añadir componentes, porque el resultado suele ser más simple."
+        },
+        {
+          "id": "u1-l2-e6",
+          "type": "multiple_choice",
+          "concept": "realimentacion-negativa",
+          "source": "§1.7",
+          "prompt": "En un sistema con realimentación negativa, si HfGd ≫ 1, la salida y es aproximadamente…",
+          "options": ["xd / Hf", "Gd · xd", "Hf · xd", "xd / Gd"],
+          "answer": 0,
+          "explain": "y = Gd·xd / (1 + HfGd) ≈ xd / Hf. La salida ya no depende de Gd, que es lo que alteran las entradas modificadoras."
+        },
+        {
+          "id": "u1-l2-e7",
+          "type": "true_false",
+          "concept": "realimentacion-negativa",
+          "source": "§1.7",
+          "statement": "La principal desventaja de la realimentación negativa es que el sistema puede volverse inestable y oscilar, sobre todo si Gd tiene retardos.",
+          "answer": true,
+          "explain": "Es su gran riesgo. Además, la técnica falla si las entradas modificadoras también afectan a Hf."
+        },
+        {
+          "id": "u1-l2-e8",
+          "type": "multiple_choice",
+          "concept": "clasificacion-instrumentos",
+          "source": "§1.5",
+          "prompt": "Los instrumentos se pueden estudiar desde cuatro puntos de vista; uno es el principio de transducción. ¿Cuál de estos NO es uno de los otros tres?",
+          "options": [
+            "Si el sensor es generador o modulador",
+            "La magnitud medida (presión, flujo, temperatura…)",
+            "El sistema orgánico (cardiovascular, pulmonar…)",
+            "La especialidad clínica (cardiología, radiología…)"
+          ],
+          "answer": 0,
+          "explain": "Generador o modulador es un modo de operación (lección anterior), no una de las cuatro clasificaciones de §1.5."
+        }
+      ]
+    },
+    {
+      "id": "u1-l3",
+      "title": "Bioestadística y curvas ROC",
+      "source": "§1.8–1.9",
+      "exercises": [
+        {
+          "id": "u1-l3-e1",
+          "type": "match_pairs",
+          "concept": "tendencia-central",
+          "source": "§1.8",
+          "prompt": "Une cada medida de tendencia central con el tipo de datos donde mejor funciona.",
+          "pairs": [
+            ["Media", "Distribuciones simétricas"],
+            ["Mediana", "Datos sesgados u ordinales"],
+            ["Moda", "Distribuciones bimodales"],
+            ["Media geométrica", "Datos en escala logarítmica"]
+          ],
+          "explain": "La media se deja arrastrar por los valores extremos; por eso con datos sesgados se usa la mediana."
+        },
+        {
+          "id": "u1-l3-e2",
+          "type": "true_false",
+          "concept": "correlacion",
+          "source": "§1.8",
+          "statement": "Un coeficiente de correlación alto demuestra que una variable causa la otra.",
+          "answer": false,
+          "explain": "La correlación solo mide relación lineal, no causa y efecto. Además puede salir baja en una relación curva fuerte."
+        },
+        {
+          "id": "u1-l3-e3",
+          "type": "fill_blank",
+          "concept": "media-desviacion",
+          "source": "§1.8, ej. 1.1",
+          "prompt": "Para las muestras 1, 2, 3, 4 y 5, la desviación estándar s (dividiendo entre n − 1) es ___ (dos decimales).",
+          "answers": ["1.58", "1,58"],
+          "explain": "Media = 3. Suma de cuadrados = 4 + 1 + 0 + 1 + 4 = 10. s = √(10/4) = 1.58."
+        },
+        {
+          "id": "u1-l3-e4",
+          "type": "multiple_choice",
+          "concept": "sensibilidad-vs-especificidad",
+          "source": "§1.8",
+          "prompt": "La sensibilidad de una prueba diagnóstica se calcula como…",
+          "options": ["TP / (TP + FN)", "TN / (TN + FP)", "(TP + FN) / total", "TP / (TP + FP)"],
+          "answer": 0,
+          "explain": "Sensibilidad: de los que sí tienen la enfermedad, qué fracción da positivo. TN/(TN+FP) es la especificidad y (TP+FN)/total, la prevalencia."
+        },
+        {
+          "id": "u1-l3-e5",
+          "type": "multiple_choice",
+          "concept": "sensibilidad-vs-especificidad",
+          "source": "§1.8",
+          "prompt": "Una prueba casi nunca da positivo en personas sanas. ¿Qué característica tiene alta?",
+          "options": ["Especificidad", "Sensibilidad", "Prevalencia", "Precisión"],
+          "answer": 0,
+          "explain": "Pocos falsos positivos = alta especificidad. Alta sensibilidad sería pocos falsos negativos."
+        },
+        {
+          "id": "u1-l3-e6",
+          "type": "multiple_choice",
+          "concept": "curva-roc",
+          "source": "§1.9",
+          "prompt": "¿Qué representa una curva ROC?",
+          "options": [
+            "La tasa de verdaderos positivos (sensibilidad) frente a la de falsos positivos (1 − especificidad)",
+            "La sensibilidad frente a la prevalencia",
+            "La exactitud frente a la precisión",
+            "La especificidad frente al tiempo"
+          ],
+          "answer": 0,
+          "explain": "Nació con los operadores de radar. Cuanto más se acerca la curva a la esquina superior izquierda, mejor discrimina la prueba."
+        },
+        {
+          "id": "u1-l3-e7",
+          "type": "true_false",
+          "concept": "curva-roc",
+          "source": "§1.9",
+          "statement": "Una prueba cuya curva ROC tiene un área bajo la curva (AUC) de 0.5 no distingue mejor que el azar.",
+          "answer": true,
+          "explain": "AUC = 0.5 es la diagonal: acierta la mitad de las veces. La prueba ideal tiene AUC = 1."
+        },
+        {
+          "id": "u1-l3-e8",
+          "type": "multiple_choice",
+          "concept": "coeficiente-variacion",
+          "source": "§1.8",
+          "prompt": "Quieres comparar cuánto varía la presión arterial (en mm Hg) con cuánto varía la temperatura corporal (en °C). ¿Qué medida usas?",
+          "options": ["El coeficiente de variación", "La desviación estándar", "El rango", "El error estándar de la media"],
+          "answer": 0,
+          "explain": "CV = (s / media) × 100 %. Al quitar las unidades permite comparar distribuciones medidas en escalas distintas, como las de la Tabla 1.1."
+        }
+      ]
+    },
+    {
+      "id": "u1-l4",
+      "title": "Características estáticas y dinámicas",
+      "source": "§1.10–1.11",
+      "exercises": [
+        {
+          "id": "u1-l4-e1",
+          "type": "match_pairs",
+          "concept": "caracteristicas-estaticas",
+          "source": "§1.10",
+          "prompt": "Une cada característica estática con su definición en Webster.",
+          "pairs": [
+            ["Exactitud", "Diferencia entre el valor verdadero y el medido, dividida entre el verdadero"],
+            ["Precisión", "Número de alternativas distinguibles (cuántos dígitos da la lectura)"],
+            ["Resolución", "El menor incremento que se puede medir con certeza"],
+            ["Reproducibilidad", "Dar la misma salida para la misma entrada a lo largo del tiempo"]
+          ],
+          "explain": "Ojo: en Webster, precisión es cuántos dígitos distingue el instrumento; repetir la misma lectura es reproducibilidad."
+        },
+        {
+          "id": "u1-l4-e2",
+          "type": "true_false",
+          "concept": "exactitud-vs-precision",
+          "source": "§1.10",
+          "statement": "Un voltímetro que muestra 2.434 V es más preciso que uno que muestra 2.43 V, y por eso también es más exacto.",
+          "answer": false,
+          "explain": "Es más preciso (más dígitos), pero la precisión no compara con el valor verdadero, así que no implica exactitud."
+        },
+        {
+          "id": "u1-l4-e3",
+          "type": "match_pairs",
+          "concept": "orden-instrumento",
+          "source": "§1.11",
+          "prompt": "Une cada tipo de instrumento con su ejemplo del libro.",
+          "pairs": [
+            ["Orden cero", "Potenciómetro lineal"],
+            ["Primer orden", "Termopar o filtro RC paso bajo"],
+            ["Segundo orden", "Báscula de resorte (masa, resorte y amortiguador)"],
+            ["Retardo puro", "Línea de transmisión"]
+          ],
+          "explain": "El orden lo marca cuántos elementos almacenan energía. El potenciómetro no almacena ninguno: su salida sigue a la entrada sin distorsión."
+        },
+        {
+          "id": "u1-l4-e4",
+          "type": "multiple_choice",
+          "concept": "exactitud-vs-reproducibilidad",
+          "source": "§1.10",
+          "prompt": "Un termómetro da 37.8, 37.9 y 37.8 °C a un paciente con 37.0 °C reales. Con las definiciones de Webster, ¿qué describe mejor al instrumento?",
+          "options": ["Reproducible pero inexacto", "Exacto pero no reproducible", "Exacto y reproducible", "Ni exacto ni reproducible"],
+          "answer": 0,
+          "explain": "Las lecturas se repiten (reproducibilidad) pero están lejos del valor real (exactitud). Como el reloj parado del libro: muy reproducible, exacto solo una vez al día."
+        },
+        {
+          "id": "u1-l4-e5",
+          "type": "multiple_choice",
+          "concept": "deriva-cero-vs-sensibilidad",
+          "source": "§1.10",
+          "prompt": "Por un cambio de temperatura, todas las lecturas de un sensor de presión suben 2 mm Hg, sin importar el valor medido. ¿Qué ocurrió?",
+          "options": ["Deriva del cero", "Deriva de sensibilidad", "No linealidad", "Pérdida de resolución"],
+          "answer": 0,
+          "explain": "Deriva del cero: todas las salidas se desplazan lo mismo; la pendiente no cambia, solo la ordenada al origen."
+        },
+        {
+          "id": "u1-l4-e6",
+          "type": "true_false",
+          "concept": "deriva-cero-vs-sensibilidad",
+          "source": "§1.10",
+          "statement": "La deriva de sensibilidad produce un error proporcional a la magnitud de la entrada.",
+          "answer": true,
+          "explain": "Cambia la pendiente de la curva de calibración, así que el error crece con la entrada. Ejemplo: la ganancia del amplificador de ECG varía con la alimentación."
+        },
+        {
+          "id": "u1-l4-e7",
+          "type": "multiple_choice",
+          "concept": "impedancia-entrada",
+          "source": "§1.10",
+          "prompt": "Para medir una variable de esfuerzo (voltaje, presión, fuerza) extrayendo la menor energía posible, la impedancia de entrada generalizada debe ser…",
+          "options": ["Lo más alta posible", "Lo más baja posible", "Igual a la impedancia de la fuente", "Cero"],
+          "answer": 0,
+          "explain": "P = Xd1² / Zx: con Zx grande, la potencia extraída es pequeña. Para variables de flujo es al revés: se busca impedancia baja."
+        },
+        {
+          "id": "u1-l4-e8",
+          "type": "fill_blank",
+          "concept": "primer-orden",
+          "source": "§1.11",
+          "prompt": "En un instrumento de primer orden, cuando ω = 1/τ la magnitud cae a ___ veces su valor de baja frecuencia y la fase es −45°.",
+          "answers": ["0.707", "0,707", "1/√2", "1/raiz de 2"],
+          "explain": "Es la frecuencia de corte: |K / (1 + jωτ)| con ωτ = 1 da K/√2 ≈ 0.707K."
+        },
+        {
+          "id": "u1-l4-e9",
+          "type": "fill_blank",
+          "concept": "segundo-orden",
+          "source": "§1.11",
+          "prompt": "En un instrumento de segundo orden, una razón de amortiguamiento de aproximadamente ___ es el compromiso práctico entre subida rápida y poco sobreimpulso.",
+          "answers": ["0.7", "0,7", "0.707", "0,707"],
+          "explain": "Solo con ζ < 1 hay sobreimpulso. Con ζ ≈ 0.7 el sistema sube rápido sin oscilar demasiado."
+        },
+        {
+          "id": "u1-l4-e10",
+          "type": "multiple_choice",
+          "concept": "control-estadistico",
+          "source": "§1.10",
+          "prompt": "Las variaciones aleatorias hacen que un instrumento no sea reproducible. Según el libro, ¿cómo se mejora la estimación del valor verdadero?",
+          "options": [
+            "Haciendo varias mediciones y promediándolas",
+            "Calibrando el instrumento",
+            "Aumentando el número de dígitos de la pantalla",
+            "Usando la mediana en vez de la media"
+          ],
+          "answer": 0,
+          "explain": "La calibración corrige errores sistemáticos, no los aleatorios. Para estos se usa estadística: promediar varias mediciones (lección anterior)."
+        }
+      ]
+    },
+    {
+      "id": "u1-l5",
+      "title": "Diseño, calidad y regulación",
+      "source": "§1.12–1.15",
+      "exercises": [
+        {
+          "id": "u1-l5-e1",
+          "type": "match_pairs",
+          "concept": "clases-fda",
+          "source": "§1.15, tabla 1.2",
+          "prompt": "Une cada clase de la FDA con su descripción.",
+          "pairs": [
+            ["Clase I", "Riesgo bajo; solo controles generales (p. ej., guantes médicos)"],
+            ["Clase II", "Riesgo moderado; controles generales y especiales (p. ej., bomba de infusión)"],
+            ["Clase III", "Riesgo alto; requiere aprobación previa PMA (p. ej., marcapasos implantable)"]
+          ],
+          "explain": "A mayor riesgo potencial, más requisitos regulatorios. Los controles generales aplican a las tres clases."
+        },
+        {
+          "id": "u1-l5-e2",
+          "type": "fill_blank",
+          "concept": "clases-fda",
+          "source": "§1.15",
+          "prompt": "La FDA clasifica los dispositivos médicos en ___ clases según su riesgo.",
+          "answers": ["tres", "3"],
+          "explain": "Clases I, II y III. Los dispositivos nuevos sin equivalente pueden pedir una clasificación De Novo para bajar de la Clase III."
+        },
+        {
+          "id": "u1-l5-e3",
+          "type": "true_false",
+          "concept": "definicion-dispositivo",
+          "source": "§1.15",
+          "statement": "Según la ley de EE. UU., un dispositivo médico es un artículo con fin médico que no depende de una acción química para lograr su efecto.",
+          "answer": true,
+          "explain": "Esa es la definición legal. Lo que actúa por vía química se regula como fármaco."
+        },
+        {
+          "id": "u1-l5-e4",
+          "type": "multiple_choice",
+          "concept": "clases-fda",
+          "source": "§1.15, tabla 1.2",
+          "prompt": "Un desfibrilador implantable sostiene la vida y va dentro del cuerpo. ¿Qué le corresponde?",
+          "options": [
+            "Clase III, con aprobación previa (PMA)",
+            "Clase II, con notificación previa 510(k)",
+            "Clase I, exento de notificación",
+            "Clase II, solo con controles generales"
+          ],
+          "answer": 0,
+          "explain": "Los que sostienen la vida, se implantan o presentan riesgo alto son Clase III y necesitan PMA, con datos clínicos."
+        },
+        {
+          "id": "u1-l5-e5",
+          "type": "multiple_choice",
+          "concept": "evolutivo-vs-revolucionario",
+          "source": "Introducción y §1.13",
+          "prompt": "Un nuevo modelo de monitor añade funciones, mejora la tecnología y abarata la producción. Es un producto…",
+          "options": ["Evolutivo", "Revolucionario", "De Novo", "Humanitario"],
+          "answer": 0,
+          "explain": "Evolutivo = mejora uno existente. Revolucionario = resuelve un problema nuevo o uno viejo con un principio nuevo. Los estudios de mercado sirven para los evolutivos, no para los revolucionarios."
+        },
+        {
+          "id": "u1-l5-e6",
+          "type": "true_false",
+          "concept": "especificacion-producto",
+          "source": "§1.13",
+          "statement": "La especificación del producto debe describir qué se necesita y también cómo lograrlo.",
+          "answer": false,
+          "explain": "Dice todo sobre el «qué» y nada sobre el «cómo», para dar libertad a los ingenieros de diseño."
+        },
+        {
+          "id": "u1-l5-e7",
+          "type": "multiple_choice",
+          "concept": "qa-vs-qi",
+          "source": "§1.14",
+          "prompt": "¿Qué describe mejor la diferencia entre aseguramiento de la calidad (QA) y mejora de la calidad (QI)?",
+          "options": [
+            "QA mide el cumplimiento de estándares; QI es un proceso continuo centrado en procesos y sistemas",
+            "QI mide el cumplimiento de estándares; QA es un proceso continuo",
+            "QI es una auditoría puntual y QA, una mejora continua",
+            "Son sinónimos"
+          ],
+          "answer": 0,
+          "explain": "QA acepta lo «suficientemente bueno» y puede sentirse punitivo; QI busca mejorar siempre. QA es el primer paso hacia QI."
+        },
+        {
+          "id": "u1-l5-e8",
+          "type": "fill_blank",
+          "concept": "ciclo-pdsa",
+          "source": "§1.14",
+          "prompt": "El ciclo de Deming PDSA significa Plan, Do, ___, Act.",
+          "answers": ["Study", "estudiar", "estudio"],
+          "explain": "Planear, hacer, estudiar los resultados y actuar. Six Sigma (DMAIC) se basa en este ciclo."
+        },
+        {
+          "id": "u1-l5-e9",
+          "type": "true_false",
+          "concept": "linealidad-vs-exactitud",
+          "source": "§1.10",
+          "statement": "Un instrumento con exactitud alta es necesariamente lineal.",
+          "answer": false,
+          "explain": "El libro lo advierte: alta exactitud no implica linealidad. Solo en instrumentos casi lineales con otros errores mínimos la exactitud iguala la no linealidad."
+        }
+      ]
+    }
+  ]
+}

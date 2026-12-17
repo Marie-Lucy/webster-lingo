@@ -731,6 +731,40 @@ body:not([data-view="map-view"]) .app-kicker {
   color: var(--dorado);
 }
 
+/* ---------- Lámina ---------- */
+
+.plate-kicker {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--terracota);
+}
+
+.plate-title {
+  margin: 0 0 6px;
+  font-size: 1.7rem;
+  line-height: 1.3;
+}
+
+.plate-note {
+  margin: 0 0 14px;
+  font-style: italic;
+}
+
+/* La lámina usa el ancho completo de la pantalla en móvil */
+.plate-frame {
+  display: block;
+  width: min(680px, 100vw - 8px);
+  height: 560px;
+  margin-left: 50%;
+  translate: -50% 0;
+  border: 0;
+  background: transparent;
+}
+
 /* ---------- Resumen final ---------- */
 
 .summary {

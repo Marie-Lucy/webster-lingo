@@ -1,0 +1,6 @@
+{
+  "title": "Webster Lingo",
+  "units": [
+    { "id": "u1", "file": "unit-01.json", "title": "Conceptos básicos", "color": "#4E0D14" }
+  ]
+}

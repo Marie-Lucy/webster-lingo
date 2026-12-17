@@ -24,7 +24,7 @@
   --rule: var(--dorado);
 
   /* Tipografía */
-  --font-display: "UnifrakturMaguntia", serif;   /* solo capitulares */
+  --font-display: "UnifrakturCook", serif;   /* solo títulos góticos */
   --font-heading: "Cinzel", "Times New Roman", serif;
   --font-body: "EB Garamond", Georgia, serif;
 
@@ -74,12 +74,19 @@ body {
   letter-spacing: 0.04em;
 }
 
-/* Capitular rubricada */
-.initial {
+/* Títulos góticos: capitular de "The Old Master" (imagen) + resto en UnifrakturCook.
+   Añade data-capitular a cualquier título; app.js pone la imagen de la primera letra. */
+.title-gothic {
   font-family: var(--font-display);
-  color: var(--accent);
-  font-weight: 400;
-  font-size: 1.2em;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.capitular {
+  height: 1.9em;
+  width: auto;
+  vertical-align: -0.55em;
+  margin-right: 0.04em;
 }
 
 /* Vistas: solo una visible a la vez (atributo hidden) */

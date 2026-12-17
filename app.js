@@ -257,6 +257,7 @@ function openLesson(lessonId) {
     title: found.lesson.title,
     exercises: found.lesson.exercises.filter(isSupported),
     lessonId,
+    plate: found.lesson.plate,
     retry: () => openLesson(lessonId),
   });
 }
@@ -271,12 +272,51 @@ function openUnitReview(unitId) {
   });
 }
 
-function startSession({ title, exercises, credit = [], lessonId = null, review = false, retry }) {
+function startSession({ title, exercises, credit = [], lessonId = null, review = false, plate = null, retry }) {
   if (exercises.length === 0) return;
   const viewId = review ? "review-view" : "lesson-view";
   session = { title, exercises, credit, index: 0, correct: 0, lessonId, review, viewId, retry };
   showView(viewId);
-  renderStep();
+  if (plate) renderPlate(plate);
+  else renderStep();
+}
+
+/* ---------- Lámina: figura interactiva antes de los ejercicios ---------- */
+// La lámina es una página propia (assets/laminas/*.html) dentro de un iframe;
+// su alto se ajusta al contenido (mismo origen).
+function renderPlate(plate) {
+  const view = document.getElementById(session.viewId);
+  const top = el("div", "lesson-top");
+  const close = el("button", "icon-button", "✕");
+  close.type = "button";
+  close.setAttribute("aria-label", "Salir de la lección");
+  close.addEventListener("click", backToMap);
+  top.append(close, el("p", "plate-kicker", "Lámina · antes de practicar"));
+
+  const title = el("h2", "title-gothic plate-title", plate.title);
+  const frame = el("iframe", "plate-frame");
+  frame.src = plate.src;
+  frame.title = `Lámina: ${plate.title}`;
+  frame.loading = "eager";
+  const fit = () => {
+    try {
+      const doc = frame.contentDocument;
+      if (doc && doc.body) frame.style.height = `${doc.documentElement.scrollHeight}px`;
+    } catch {
+      /* otro origen: se queda con el alto por defecto */
+    }
+  };
+  frame.addEventListener("load", () => {
+    fit();
+    const doc = frame.contentDocument;
+    if (doc && "ResizeObserver" in window) new ResizeObserver(fit).observe(doc.body);
+  });
+
+  const start = el("button", "button button--primary", "Empezar ejercicios");
+  start.type = "button";
+  start.addEventListener("click", renderStep);
+  view.replaceChildren(top, title, el("p", "plate-note", plate.note || ""), frame, start);
+  decorateTitle(title);
 }
 
 /* ---------- Repaso de errores ---------- */

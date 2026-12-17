@@ -74,3 +74,19 @@ De 3 a 5 pares. Las dos columnas se barajan por separado.
 1. 2–3 de reconocimiento (`match_pairs`, `true_false`).
 2. Aplicación (`multiple_choice` de caso, `fill_blank`; luego `numeric`, `order_steps`).
 3. El último mezcla con la lección anterior.
+
+
+## Lámina (opcional, por lección)
+
+Una lección puede abrir con una figura interactiva antes de los ejercicios:
+
+```json
+"plate": {
+  "src": "assets/laminas/sistema-generalizado.html",
+  "title": "Sistema generalizado",
+  "note": "Texto breve que invita a explorar la figura."
+}
+```
+
+Las láminas se generan con el kit isométrico de `tools/anatomy/`
+(`node tools/anatomy/fig-1-1.mjs`) y son páginas HTML autónomas.

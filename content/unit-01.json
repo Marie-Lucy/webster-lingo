@@ -5,6 +5,11 @@
       "id": "u1-l1",
       "title": "Sistema generalizado y modos de operación",
       "source": "§1.1–1.3",
+      "plate": {
+        "src": "assets/laminas/sistema-generalizado.html",
+        "title": "Sistema generalizado",
+        "note": "Mira la lámina antes de los ejercicios: toca cada pieza del banco para ver qué bloque de Webster representa."
+      },
       "exercises": [
         {
           "id": "u1-l1-e1",

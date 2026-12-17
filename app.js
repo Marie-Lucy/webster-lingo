@@ -14,6 +14,7 @@ function showView(id) {
   for (const viewId of VIEWS) {
     document.getElementById(viewId).hidden = viewId !== id;
   }
+  document.body.dataset.view = id;
   window.scrollTo(0, 0);
 }
 
@@ -171,9 +172,22 @@ function renderMap() {
       })
     );
 
-    section.append(path);
+    section.append(path, cenefa(UNIT_CENEFAS[unitIndex % UNIT_CENEFAS.length]));
     view.append(section);
   });
+}
+
+// Cenefas de la carpeta del proyecto (assets/cenefas/*.webp), decorativas.
+const UNIT_CENEFAS = ["botica", "balanza"];
+
+function cenefa(name) {
+  const img = el("img", "cenefa");
+  img.src = `assets/cenefas/${name}.webp`;
+  img.alt = "";
+  img.width = 1200;
+  img.height = 270;
+  img.loading = "lazy";
+  return img;
 }
 
 function makeNode({ number, label, status, offset, review = false, onOpen }) {
@@ -388,6 +402,7 @@ function renderStep() {
       if (correct) session.correct += 1;
       recordAnswer(exercise.id, correct);
       if (creditId && creditId !== exercise.id) recordAnswer(creditId, correct);
+      body.classList.add(correct ? "anim-correct" : "anim-wrong");
       showFeedback(panel, exercise, correct);
       fill.style.width = `${((session.index + 1) / total) * 100}%`;
       action.textContent = "Continuar";
@@ -445,6 +460,7 @@ function finishSession() {
   back.type = "button";
   back.addEventListener("click", backToMap);
   const summary = el("div", "summary");
+  if (session.review) summary.append(cenefa("nocturna"));
   summary.append(title, score, percent, el("p", "summary-message", message));
 
   if (session.review) {

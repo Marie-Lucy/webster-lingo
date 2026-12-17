@@ -114,6 +114,24 @@ function renderMap() {
   const { completed } = loadProgress();
   view.replaceChildren();
 
+  // Botón "Repasar (N)": solo aparece si hay errores pendientes.
+  const pending = pendingMistakes().length;
+  if (pending > 0) {
+    const review = el("button", "review-button");
+    review.type = "button";
+    const icon = el("img", "review-icon");
+    icon.src = "assets/dragon.png";
+    icon.alt = "";
+    const text = el("span", "review-text");
+    text.append(
+      el("span", "review-label", `Repasar (${pending})`),
+      el("span", "review-hint", pending === 1 ? "1 error pendiente" : `${pending} errores pendientes`)
+    );
+    review.append(icon, text);
+    review.addEventListener("click", openMistakeReview);
+    view.append(review);
+  }
+
   let step = 0; // el zigzag sigue de una unidad a la siguiente
   course.units.forEach((unit, unitIndex) => {
     const section = el("section", "unit");
@@ -202,7 +220,9 @@ function recordAnswer(exerciseId, correct) {
 const PASS_RATE = 0.8; // 80 % de aciertos para completar una lección
 const UNIT_REVIEW_SIZE = 10;
 
-// Sesión en curso: { title, exercises, index, correct, lessonId, retry }
+// Sesión en curso: { title, exercises, credit, index, correct, lessonId, review, viewId, retry }
+// credit[i] es el error original al que cuenta la respuesta al ejercicio i
+// (en el repaso puede ser otro ejercicio del mismo concepto).
 let session = null;
 
 function openLesson(lessonId) {
@@ -226,11 +246,89 @@ function openUnitReview(unitId) {
   });
 }
 
-function startSession({ title, exercises, lessonId = null, retry }) {
+function startSession({ title, exercises, credit = [], lessonId = null, review = false, retry }) {
   if (exercises.length === 0) return;
-  session = { title, exercises, index: 0, correct: 0, lessonId, retry };
-  showView("lesson-view");
+  const viewId = review ? "review-view" : "lesson-view";
+  session = { title, exercises, credit, index: 0, correct: 0, lessonId, review, viewId, retry };
+  showView(viewId);
   renderStep();
+}
+
+/* ---------- Repaso de errores ---------- */
+
+const REVIEW_SIZE = 10;
+
+// Errores que siguen existiendo en el contenido, ordenados: más misses primero;
+// en empate, el visto hace más tiempo.
+function pendingMistakes() {
+  const { mistakes } = loadProgress();
+  return Object.entries(mistakes)
+    .filter(([id]) => findExercise(id))
+    .sort(([, a], [, b]) => b.misses - a.misses || a.lastSeen - b.lastSeen);
+}
+
+function findExercise(exerciseId) {
+  for (const unit of course.units) {
+    for (const lesson of unit.lessons) {
+      const exercise = lesson.exercises.find((e) => e.id === exerciseId);
+      if (exercise && isSupported(exercise)) return exercise;
+    }
+  }
+  return null;
+}
+
+// El error y los demás ejercicios de su mismo concepto, con el original primero.
+function variantsOf(exercise) {
+  const siblings = course.units
+    .flatMap((u) => u.lessons.flatMap((l) => l.exercises))
+    .filter((e) => e.concept === exercise.concept && e.id !== exercise.id && isSupported(e));
+  return [exercise, ...siblings];
+}
+
+// Hasta 10 errores. Cada uno se presenta con una variante distinta cada vez
+// que se responde (misses + streak cambia), para practicar la idea y no
+// memorizar la respuesta. No se repite un ejercicio dentro de la sesión.
+function openMistakeReview() {
+  const picked = pendingMistakes().slice(0, REVIEW_SIZE);
+  const exercises = [];
+  const credit = [];
+  const used = new Set();
+  for (const [id, entry] of picked) {
+    const variants = variantsOf(findExercise(id));
+    const start = (entry.misses + entry.streak) % variants.length;
+    const rotated = [...variants.slice(start), ...variants.slice(0, start)];
+    const chosen = rotated.find((v) => !used.has(v.id));
+    if (!chosen) continue;
+    used.add(chosen.id);
+    exercises.push(chosen);
+    credit.push(id);
+  }
+  startSession({
+    title: "Repaso de errores",
+    exercises,
+    credit,
+    review: true,
+    retry: openMistakeReview,
+  });
+}
+
+// Conceptos con errores pendientes, para saber qué releer.
+function pendingConcepts() {
+  const groups = new Map();
+  for (const [id] of pendingMistakes()) {
+    const exercise = findExercise(id);
+    const group = groups.get(exercise.concept) || { concept: exercise.concept, sources: new Set(), count: 0 };
+    group.count += 1;
+    if (exercise.source) group.sources.add(exercise.source);
+    groups.set(exercise.concept, group);
+  }
+  return [...groups.values()];
+}
+
+// "exactitud-vs-precision" → "Exactitud vs precision"
+function conceptLabel(concept) {
+  const text = concept.replace(/-/g, " ");
+  return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
 function backToMap() {
@@ -240,15 +338,16 @@ function backToMap() {
 }
 
 function renderStep() {
-  const view = document.getElementById("lesson-view");
+  const view = document.getElementById(session.viewId);
   const exercise = session.exercises[session.index];
+  const creditId = session.credit[session.index];
   const total = session.exercises.length;
 
   // Arriba: salir y barra de progreso.
   const top = el("div", "lesson-top");
   const close = el("button", "icon-button", "✕");
   close.type = "button";
-  close.setAttribute("aria-label", "Salir de la lección");
+  close.setAttribute("aria-label", session.review ? "Salir del repaso" : "Salir de la lección");
   close.addEventListener("click", backToMap);
   const bar = el("div", "progress");
   bar.setAttribute("role", "progressbar");
@@ -288,6 +387,7 @@ function renderStep() {
       const correct = renderer.check();
       if (correct) session.correct += 1;
       recordAnswer(exercise.id, correct);
+      if (creditId && creditId !== exercise.id) recordAnswer(creditId, correct);
       showFeedback(panel, exercise, correct);
       fill.style.width = `${((session.index + 1) / total) * 100}%`;
       action.textContent = "Continuar";
@@ -319,7 +419,7 @@ function showFeedback(panel, exercise, correct) {
 }
 
 function finishSession() {
-  const view = document.getElementById("lesson-view");
+  const view = document.getElementById(session.viewId);
   const total = session.exercises.length;
   const rate = session.correct / total;
   const passed = rate >= PASS_RATE;
@@ -336,19 +436,47 @@ function finishSession() {
   const score = el("p", "summary-score", `${session.correct} / ${total}`);
   const percent = el("p", "summary-percent", `${Math.round(rate * 100)} % de aciertos`);
   let message;
-  if (!session.lessonId) message = "Repaso terminado.";
+  if (session.review) message = "Cada error se borra tras 3 aciertos seguidos, en distintas sesiones.";
+  else if (!session.lessonId) message = "Repaso terminado.";
   else if (passed) message = "Lección completada. La siguiente ya está disponible.";
   else message = `Necesitas ${Math.round(PASS_RATE * 100)} % para completarla. Tus errores quedaron guardados para el repaso.`;
 
   const back = el("button", "button button--primary", "Volver al mapa");
   back.type = "button";
   back.addEventListener("click", backToMap);
-  const retryButton = el("button", "button button--secondary", passed ? "Repetir" : "Intentar de nuevo");
-  retryButton.type = "button";
-  retryButton.addEventListener("click", session.retry);
-
   const summary = el("div", "summary");
-  summary.append(title, score, percent, el("p", "summary-message", message), back, retryButton);
+  summary.append(title, score, percent, el("p", "summary-message", message));
+
+  if (session.review) {
+    // Qué releer: conceptos que siguen con errores, agrupados.
+    const concepts = pendingConcepts();
+    const box = el("div", "pending");
+    if (concepts.length === 0) {
+      box.append(el("p", "pending-title", "No quedan errores pendientes."));
+    } else {
+      box.append(el("p", "pending-title", "Conceptos para releer"));
+      const list = el("ul", "pending-list");
+      for (const group of concepts) {
+        const item = el("li", "pending-item");
+        item.append(
+          el("span", "pending-concept", conceptLabel(group.concept)),
+          el("span", "pending-source", `Webster ${[...group.sources].join(", ")}`)
+        );
+        list.append(item);
+      }
+      box.append(list);
+    }
+    summary.append(box);
+  }
+
+  summary.append(back);
+  if (!session.review || pendingMistakes().length > 0) {
+    const label = session.review ? "Otra ronda" : passed ? "Repetir" : "Intentar de nuevo";
+    const retryButton = el("button", "button button--secondary", label);
+    retryButton.type = "button";
+    retryButton.addEventListener("click", session.retry);
+    summary.append(retryButton);
+  }
   view.replaceChildren(summary);
   decorateTitle(title);
   back.focus();
@@ -356,8 +484,8 @@ function finishSession() {
 
 // Enter pulsa el botón principal (Comprobar / Continuar) si está activo.
 document.addEventListener("keydown", (event) => {
-  if (event.key !== "Enter" || document.getElementById("lesson-view").hidden) return;
-  const action = document.querySelector("#lesson-view .button--primary");
+  if (event.key !== "Enter" || !session) return;
+  const action = document.querySelector(`#${session.viewId} .button--primary`);
   if (action && !action.disabled && document.activeElement !== action) {
     event.preventDefault();
     action.click();

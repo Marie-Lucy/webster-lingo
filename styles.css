@@ -99,3 +99,160 @@ body {
   font-style: italic;
   opacity: 0.75;
 }
+
+.error {
+  text-align: center;
+  font-weight: 600;
+  color: var(--bermellon);
+}
+
+/* ---------- Botones ---------- */
+
+.button {
+  display: block;
+  width: 100%;
+  margin: 24px 0 0;
+  padding: 14px 20px;
+  border: 2px solid var(--borgona);
+  border-radius: var(--radius);
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.button--secondary {
+  background: transparent;
+  color: var(--borgona);
+  box-shadow: 0 4px 0 var(--dorado);
+}
+
+/* ---------- Mapa de unidades ---------- */
+
+.unit {
+  margin: 8px 0 40px;
+}
+
+.unit-header {
+  padding: 14px 18px 16px;
+  border: 1px solid var(--dorado);
+  border-left: 10px solid var(--unit-color);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.45);
+  box-shadow: 0 4px 0 var(--dorado);
+}
+
+.unit-kicker {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--terracota);
+}
+
+.unit-title {
+  margin: 4px 0 0;
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
+.path {
+  list-style: none;
+  margin: 0;
+  padding: 28px 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+}
+
+/* Zigzag: cada nodo se desplaza --offset pasos de 56 px */
+.node-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 220px;
+  transform: translateX(calc(var(--offset) * 56px));
+}
+
+.node {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.node:focus-visible {
+  outline: 3px solid var(--bermellon);
+  outline-offset: 4px;
+}
+
+/* Completada: dorado con sombra terracota */
+.node--completed {
+  border: 3px solid var(--terracota);
+  background: var(--dorado);
+  color: var(--borgona);
+  box-shadow: 0 6px 0 var(--terracota);
+}
+
+/* Disponible: azul pizarra con anillo, la única que llama la atención */
+.node--available {
+  border: 3px solid var(--crema);
+  background: var(--pizarra);
+  color: var(--crema);
+  box-shadow: 0 6px 0 #26405A, 0 0 0 5px var(--azul-polvo);
+}
+
+.node--completed:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 var(--terracota);
+}
+
+.node--available:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #26405A;
+}
+
+/* Bloqueada: apagada, borde punteado, sin sombra en relieve */
+.node--locked {
+  border: 3px dashed rgba(78, 13, 20, 0.25);
+  background: #EAE1D2;
+  color: rgba(78, 13, 20, 0.3);
+  cursor: not-allowed;
+}
+
+.node--review {
+  border-radius: 22px;
+  font-size: 1.8rem;
+}
+
+.node-label {
+  margin-top: 12px;
+  font-size: 0.98rem;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.node-row:has(.node--locked) .node-label {
+  opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .node--available {
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    box-shadow: 0 6px 0 #26405A, 0 0 0 10px rgba(158, 184, 201, 0.35);
+  }
+}

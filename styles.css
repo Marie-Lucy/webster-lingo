@@ -256,3 +256,281 @@ body {
     box-shadow: 0 6px 0 #26405A, 0 0 0 10px rgba(158, 184, 201, 0.35);
   }
 }
+
+/* ---------- Lección ---------- */
+
+.button--primary {
+  border-color: var(--borgona);
+  background: var(--borgona);
+  color: var(--crema);
+  box-shadow: 0 5px 0 var(--carbon);
+}
+
+.button--primary:disabled {
+  border-color: #D8CCBA;
+  background: #E6DCCB;
+  color: rgba(78, 13, 20, 0.4);
+  box-shadow: 0 5px 0 #D3C6B0;
+  cursor: not-allowed;
+}
+
+.button:not(:disabled):active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+.lesson-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.icon-button {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--borgona);
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.icon-button:focus-visible,
+.option:focus-visible,
+.button:focus-visible {
+  outline: 3px solid var(--bermellon);
+  outline-offset: 3px;
+}
+
+.progress {
+  flex: 1;
+  height: 14px;
+  border: 1px solid var(--dorado);
+  border-radius: 999px;
+  background: #EAE1D2;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--pizarra);
+  transition: width 0.3s ease;
+}
+
+.exercise {
+  min-height: 40vh;
+}
+
+.prompt-kicker {
+  margin: 0 0 4px;
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--terracota);
+}
+
+.prompt {
+  margin: 0 0 20px;
+  font-size: 1.3rem;
+  line-height: 1.45;
+}
+
+.options {
+  display: grid;
+  gap: 12px;
+}
+
+.options--row {
+  grid-template-columns: 1fr 1fr;
+}
+
+.option {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 16px;
+  border: 2px solid #D8CCBA;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--borgona);
+  font-family: var(--font-body);
+  font-size: 1.08rem;
+  line-height: 1.3;
+  text-align: left;
+  box-shadow: 0 4px 0 #D8CCBA;
+  cursor: pointer;
+}
+
+.options--row .option {
+  text-align: center;
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+
+.option.is-selected {
+  border-color: var(--pizarra);
+  background: rgba(158, 184, 201, 0.35);
+  box-shadow: 0 4px 0 var(--pizarra);
+}
+
+.option.is-correct {
+  border-color: var(--pizarra);
+  background: var(--azul-polvo);
+  color: var(--carbon);
+  box-shadow: 0 4px 0 var(--pizarra);
+}
+
+.option.is-wrong {
+  border-color: var(--bermellon);
+  background: #F6DCD6;
+  box-shadow: 0 4px 0 var(--bermellon);
+}
+
+.option:disabled {
+  cursor: default;
+}
+
+/* fill_blank: hueco dentro de la frase */
+.blank {
+  width: 9em;
+  margin: 0 0.25em;
+  padding: 2px 6px;
+  border: none;
+  border-bottom: 3px solid var(--pizarra);
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--borgona);
+  font: inherit;
+  text-align: center;
+}
+
+.blank:focus {
+  outline: none;
+  background: rgba(158, 184, 201, 0.3);
+}
+
+.blank.is-correct {
+  border-bottom-color: var(--pizarra);
+  background: var(--azul-polvo);
+}
+
+.blank.is-wrong {
+  border-bottom-color: var(--bermellon);
+  background: #F6DCD6;
+}
+
+/* match_pairs: dos columnas; los pares llevan el mismo número */
+.match {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 10px;
+}
+
+.match-col {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.match .option {
+  position: relative;
+  min-height: 64px;
+  font-size: 0.98rem;
+}
+
+.match .option.is-paired:not(.is-correct):not(.is-wrong) {
+  border-color: var(--terracota);
+  background: rgba(200, 169, 126, 0.25);
+  box-shadow: 0 4px 0 var(--terracota);
+}
+
+.match .option[data-pair]:not([data-pair=""])::after {
+  content: attr(data-pair);
+  position: absolute;
+  top: -9px;
+  right: -7px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--terracota);
+  color: var(--crema);
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 22px;
+  text-align: center;
+}
+
+/* Pie: panel de resultado + botón */
+/* El pie va después del ejercicio (no fijo) para que el panel no tape las marcas. */
+.lesson-footer {
+  padding: 20px 0 16px;
+}
+
+.feedback {
+  margin-bottom: 4px;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+}
+
+.feedback--correct {
+  border: 2px solid var(--pizarra);
+  background: var(--azul-polvo);
+  color: var(--carbon);
+}
+
+.feedback--wrong {
+  border: 2px solid var(--bermellon);
+  background: #F6DCD6;
+  color: var(--borgona);
+}
+
+.feedback p {
+  margin: 0 0 6px;
+}
+
+.feedback p:last-child {
+  margin-bottom: 0;
+}
+
+.feedback-title {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.feedback-answer {
+  font-weight: 600;
+  white-space: pre-line;
+}
+
+.feedback-source {
+  font-style: italic;
+}
+
+/* Resumen final */
+.summary {
+  padding-top: 24px;
+  text-align: center;
+}
+
+.summary-title {
+  margin: 0 0 16px;
+  font-size: 1.6rem;
+}
+
+.summary-score {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  font-weight: 700;
+}
+
+.summary-percent {
+  margin: 0 0 12px;
+  color: var(--terracota);
+}

@@ -63,7 +63,7 @@ body {
 
 .app-header {
   text-align: center;
-  border-bottom: 2px solid var(--rule);
+  padding-bottom: 4px;
 }
 
 .app-title {
@@ -87,6 +87,9 @@ body {
   width: auto;
   vertical-align: -0.55em;
   margin-right: 0.04em;
+  /* Márgenes negativos: la capitular sobresale sin abrir hueco entre líneas */
+  margin-top: -0.5em;
+  margin-bottom: -0.2em;
 }
 
 /* Vistas: solo una visible a la vez (atributo hidden) */
@@ -622,4 +625,87 @@ body {
   flex: none;
   font-style: italic;
   color: var(--terracota);
+}
+
+
+/* ---------- Fase 5: cenefas y animaciones ---------- */
+
+/* Las cenefas tienen fondo blanco; multiply lo funde con el crema. */
+.cenefa {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  user-select: none;
+}
+
+.cenefa--header {
+  max-width: 480px;
+  margin: 6px auto 0;
+}
+
+/* Durante una lección o un repaso, la cenefa del encabezado se oculta para dar espacio. */
+body:not([data-view="map-view"]) .cenefa--header {
+  display: none;
+}
+
+.unit .cenefa {
+  margin-top: 36px;
+  opacity: 0.9;
+}
+
+.summary .cenefa {
+  margin-bottom: 18px;
+  border-radius: var(--radius);
+  mix-blend-mode: normal;
+}
+
+.app-title {
+  line-height: 1.3;
+}
+
+.summary-message {
+  margin: 0 auto;
+  max-width: 34ch;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Acierto: la opción correcta da un pequeño salto */
+  .anim-correct .is-correct {
+    animation: pop 0.35s ease-out;
+  }
+
+  /* Error: el ejercicio se sacude */
+  .anim-wrong {
+    animation: shake 0.4s ease-in-out;
+  }
+
+  /* El panel de resultado sube al aparecer */
+  .feedback:not([hidden]) {
+    animation: rise 0.25s ease-out;
+  }
+
+  .summary-score {
+    animation: pop 0.5s ease-out;
+  }
+}
+
+@keyframes pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(7px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(3px); }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }

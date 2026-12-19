@@ -1,0 +1,589 @@
+{
+  "id": "u13",
+  "lessons": [
+    {
+      "id": "u13-l1",
+      "title": "Información y calidad de la imagen",
+      "source": "§13.1–13.6",
+      "exercises": [
+        {
+          "id": "u13-l1-e1",
+          "type": "true_false",
+          "concept": "ruido-poisson",
+          "source": "§13.1",
+          "statement": "Si en promedio llegan 100 fotones por píxel, la fluctuación típica entre píxeles es de unos 10 fotones.",
+          "answer": true,
+          "explain": "En la distribución de Poisson la varianza es igual a la media, así que la desviación es √100 = 10."
+        },
+        {
+          "id": "u13-l1-e2",
+          "type": "multiple_choice",
+          "concept": "ruido-poisson",
+          "source": "§13.1",
+          "prompt": "Promedio de 25 fotones por píxel. ¿A cuántas desviaciones típicas está un píxel con 17 fotones de más?",
+          "options": [
+            "3,4",
+            "17",
+            "0,68",
+            "5"
+          ],
+          "answer": 0,
+          "explain": "σ = √25 = 5, y 17/5 = 3,4. Para detectar con fiabilidad hace falta un margen de al menos 4 σ."
+        },
+        {
+          "id": "u13-l1-e3",
+          "type": "fill_blank",
+          "concept": "contraste-dosis",
+          "source": "§13.1",
+          "prompt": "Para ver un objeto con menor contraste o más pequeño hace falta detectar más ___.",
+          "answers": [
+            "fotones"
+          ],
+          "explain": "El número necesario crece con 1/C² y con 1/d²; por eso los detalles finos y sutiles exigen más dosis."
+        },
+        {
+          "id": "u13-l1-e4",
+          "type": "match_pairs",
+          "concept": "calidad-imagen",
+          "source": "§13.2",
+          "prompt": "Une cada medida de la calidad de imagen con su definición.",
+          "pairs": [
+            [
+              "Resolución en lp/mm",
+              "Pares de líneas que se distinguen por milímetro"
+            ],
+            [
+              "Función de transferencia de modulación (MTF)",
+              "Respuesta del sistema según la frecuencia espacial"
+            ],
+            [
+              "Ancho de banda equivalente de ruido (Ne)",
+              "Un solo número que resume la MTF"
+            ],
+            [
+              "Resolución límite",
+              "Frecuencia donde el contraste cae al 5 %"
+            ]
+          ],
+          "explain": "La MTF se mide con patrones de barras y se convierte a respuesta senoidal con series de Fourier."
+        },
+        {
+          "id": "u13-l1-e5",
+          "type": "true_false",
+          "concept": "calidad-imagen",
+          "source": "§13.3",
+          "statement": "La MTF de un sistema completo se obtiene multiplicando las MTF de sus elementos.",
+          "answer": true,
+          "explain": "Por eso cada eslabón débil, como la pantalla o el detector, limita toda la cadena."
+        },
+        {
+          "id": "u13-l1-e6",
+          "type": "multiple_choice",
+          "concept": "angiografia-sustraccion",
+          "source": "§13.4",
+          "prompt": "¿Cómo se obtiene una angiografía por sustracción digital?",
+          "options": [
+            "Restando la imagen previa de la tomada tras inyectar contraste yodado",
+            "Sumando muchas imágenes",
+            "Filtrando el ruido",
+            "Con un campo magnético"
+          ],
+          "answer": 0,
+          "explain": "Solo queda lo que cambió: los vasos llenos de contraste."
+        },
+        {
+          "id": "u13-l1-e7",
+          "type": "multiple_choice",
+          "concept": "ecualizacion-histograma",
+          "source": "§13.5",
+          "prompt": "¿Qué hace la ecualización del histograma?",
+          "options": [
+            "Reparte los niveles de gris por todo el rango y mejora el contraste",
+            "Elimina el ruido",
+            "Reduce la resolución",
+            "Cambia el color"
+          ],
+          "answer": 0,
+          "explain": "Una imagen con el histograma concentrado se ve oscura, clara o sin contraste."
+        },
+        {
+          "id": "u13-l1-e8",
+          "type": "true_false",
+          "concept": "correccion-gamma",
+          "source": "§13.5",
+          "statement": "Con la corrección gamma, un valor γ menor que 1 oscurece la imagen.",
+          "answer": false,
+          "explain": "La aclara. Con γ = 1 no cambia nada y con γ > 1 se oscurece."
+        },
+        {
+          "id": "u13-l1-e9",
+          "type": "match_pairs",
+          "concept": "filtros-imagen",
+          "source": "§13.6",
+          "prompt": "Une cada filtro con su efecto.",
+          "pairs": [
+            [
+              "Media",
+              "Lineal: suaviza pero borra bordes"
+            ],
+            [
+              "Mediana",
+              "No lineal: quita ruido impulsivo y respeta bordes"
+            ],
+            [
+              "Paso alto",
+              "Realza bordes y detalles"
+            ],
+            [
+              "Ondículas (wavelets)",
+              "Analiza cada escala con su propia resolución"
+            ]
+          ],
+          "explain": "El filtro bilateral también reduce ruido conservando los bordes."
+        }
+      ]
+    },
+    {
+      "id": "u13-l2",
+      "title": "Radiografía",
+      "source": "§13.7–13.8",
+      "exercises": [
+        {
+          "id": "u13-l2-e1",
+          "type": "multiple_choice",
+          "concept": "rayos-x",
+          "source": "§13.7",
+          "prompt": "¿Cuánta energía tienen los fotones de rayos X diagnósticos comparados con los de luz visible?",
+          "options": [
+            "Unos 20 a 150 keV, frente a 2 a 4 eV",
+            "Lo mismo",
+            "Menos que la luz",
+            "Unos pocos meV"
+          ],
+          "answer": 0,
+          "explain": "Son unas 10 000 veces más energéticos."
+        },
+        {
+          "id": "u13-l2-e2",
+          "type": "match_pairs",
+          "concept": "unidades-radiacion",
+          "source": "§13.7",
+          "prompt": "Une cada unidad de radiación con lo que mide.",
+          "pairs": [
+            [
+              "Roentgen",
+              "Exposición: carga generada en el aire"
+            ],
+            [
+              "Gray (Gy)",
+              "Dosis absorbida: 1 J/kg"
+            ],
+            [
+              "Sievert (Sv)",
+              "Dosis con el efecto biológico"
+            ],
+            [
+              "Curie (Ci)",
+              "Actividad radiactiva"
+            ]
+          ],
+          "explain": "El gray y el sievert son 100 veces mayores que el rad y el rem."
+        },
+        {
+          "id": "u13-l2-e3",
+          "type": "fill_blank",
+          "concept": "rayos-x",
+          "source": "§13.7",
+          "prompt": "Electrones acelerados con 80 kVp producen fotones de rayos X de hasta ___ keV.",
+          "answers": [
+            "80"
+          ],
+          "explain": "La energía máxima en keV es igual al voltaje pico en kV."
+        },
+        {
+          "id": "u13-l2-e4",
+          "type": "match_pairs",
+          "concept": "tubo-rayos-x",
+          "source": "§13.7",
+          "prompt": "Une cada elemento del sistema de rayos X con su función.",
+          "pairs": [
+            [
+              "Filamento calentado",
+              "Emite los electrones"
+            ],
+            [
+              "Ánodo",
+              "Produce rayos X al frenar los electrones"
+            ],
+            [
+              "Colimador",
+              "Limita el haz al área de interés"
+            ],
+            [
+              "Rejilla antidifusora",
+              "Absorbe la radiación dispersa"
+            ]
+          ],
+          "explain": "Los rayos X se producen por frenado (bremsstrahlung) y por radiación característica."
+        },
+        {
+          "id": "u13-l2-e5",
+          "type": "true_false",
+          "concept": "pantallas-intensificadoras",
+          "source": "§13.7",
+          "statement": "Una pantalla más gruesa es más sensible pero da menor resolución.",
+          "answer": true,
+          "explain": "Es un compromiso: pantallas finas de detalle frente a gruesas de alta sensibilidad. El yoduro de cesio crece en agujas y lo reduce."
+        },
+        {
+          "id": "u13-l2-e6",
+          "type": "multiple_choice",
+          "concept": "dosis",
+          "source": "§13.7",
+          "prompt": "Una radiografía de tórax típica equivale a cuánta radiación de fondo natural?",
+          "options": [
+            "Unos 25 días",
+            "Unos 10 años",
+            "Unos 5 minutos",
+            "Un año"
+          ],
+          "answer": 0,
+          "explain": "Unos 4 × 10⁻⁴ Sv, frente a un fondo de alrededor de 10⁻² Sv al año."
+        },
+        {
+          "id": "u13-l2-e7",
+          "type": "true_false",
+          "concept": "radiografia-computarizada",
+          "source": "§13.8",
+          "statement": "La radiografía computarizada usa una placa de fósforo que guarda la imagen y luego se lee con un láser.",
+          "answer": true,
+          "explain": "Los electrones quedan atrapados en el fósforo y el láser los libera como luz."
+        },
+        {
+          "id": "u13-l2-e8",
+          "type": "multiple_choice",
+          "concept": "pacs",
+          "source": "§13.8",
+          "prompt": "¿Qué norma define el encabezado y formato de las imágenes médicas en los PACS?",
+          "options": [
+            "DICOM",
+            "JPEG",
+            "HL7",
+            "USB"
+          ],
+          "answer": 0,
+          "explain": "Describe la imagen, la compresión y la identificación del paciente."
+        },
+        {
+          "id": "u13-l2-e9",
+          "type": "fill_blank",
+          "concept": "atenuacion",
+          "source": "§13.7",
+          "prompt": "El espesor que reduce el haz a la mitad se llama capa ___ (HVL).",
+          "answers": [
+            "hemirreductora",
+            "hemirreductor"
+          ],
+          "explain": "Depende de la energía del fotón e indica la calidad del haz."
+        }
+      ]
+    },
+    {
+      "id": "u13-l3",
+      "title": "Tomografía y resonancia",
+      "source": "§13.9–13.11",
+      "exercises": [
+        {
+          "id": "u13-l3-e1",
+          "type": "multiple_choice",
+          "concept": "tomografia",
+          "source": "§13.9",
+          "prompt": "¿Qué problema de la radiografía convencional resuelve la tomografía computarizada?",
+          "options": [
+            "La superposición de estructuras a lo largo del haz",
+            "El exceso de color",
+            "La falta de electricidad",
+            "El movimiento del paciente"
+          ],
+          "answer": 0,
+          "explain": "Reconstruye un corte a partir de proyecciones desde muchos ángulos."
+        },
+        {
+          "id": "u13-l3-e2",
+          "type": "match_pairs",
+          "concept": "reconstruccion-ct",
+          "source": "§13.9",
+          "prompt": "Une cada método de reconstrucción con su idea.",
+          "pairs": [
+            [
+              "Iterativo",
+              "Se parte de una suposición y se corrige comparando proyecciones"
+            ],
+            [
+              "Retroproyección simple",
+              "Suma de proyecciones; da una imagen borrosa"
+            ],
+            [
+              "Retroproyección filtrada",
+              "Se filtran las proyecciones antes de sumarlas"
+            ],
+            [
+              "Iterativo basado en modelos",
+              "Compara con estadística; permite dosis bajas"
+            ]
+          ],
+          "explain": "Una función bidimensional queda determinada por sus proyecciones en todas las direcciones."
+        },
+        {
+          "id": "u13-l3-e3",
+          "type": "true_false",
+          "concept": "generaciones-ct",
+          "source": "§13.9",
+          "statement": "En el escaneo helicoidal, la mesa avanza de forma continua mientras el tubo gira.",
+          "answer": true,
+          "explain": "Obtiene datos mucho más rápido que las primeras máquinas de traslación y rotación."
+        },
+        {
+          "id": "u13-l3-e4",
+          "type": "fill_blank",
+          "concept": "unidades-hounsfield",
+          "source": "§13.9",
+          "prompt": "En la escala de Hounsfield, el agua vale ___.",
+          "answers": [
+            "0",
+            "cero"
+          ],
+          "explain": "El aire es −1000; el hueso tiene valores positivos altos."
+        },
+        {
+          "id": "u13-l3-e5",
+          "type": "multiple_choice",
+          "concept": "espacio-k",
+          "source": "§13.10",
+          "prompt": "En resonancia magnética, ¿qué contiene el centro del espacio k?",
+          "options": [
+            "Las frecuencias espaciales bajas, que dan el contraste",
+            "Los bordes finos",
+            "El ruido",
+            "La posición del paciente"
+          ],
+          "answer": 0,
+          "explain": "La periferia del espacio k aporta los detalles finos. La imagen se obtiene con la transformada de Fourier inversa."
+        },
+        {
+          "id": "u13-l3-e6",
+          "type": "match_pairs",
+          "concept": "codificacion-rm",
+          "source": "§13.10",
+          "prompt": "Une cada paso de la resonancia magnética con su papel.",
+          "pairs": [
+            [
+              "Gradiente de selección de corte",
+              "Elige qué rebanada resuena"
+            ],
+            [
+              "Codificación de frecuencia",
+              "Gradiente activo durante la lectura"
+            ],
+            [
+              "Codificación de fase",
+              "Gradiente breve antes de la lectura"
+            ],
+            [
+              "Pulso de RF a la frecuencia de Larmor",
+              "Excita los protones"
+            ]
+          ],
+          "explain": "La simetría conjugada del espacio k permite acortar el escaneo."
+        },
+        {
+          "id": "u13-l3-e7",
+          "type": "true_false",
+          "concept": "resonancia-magnetica",
+          "source": "§13.11",
+          "statement": "La resonancia magnética usa radiación ionizante como la tomografía.",
+          "answer": false,
+          "explain": "No usa radiación ionizante; por eso se pueden repetir estudios sin preocupación por la dosis."
+        },
+        {
+          "id": "u13-l3-e8",
+          "type": "match_pairs",
+          "concept": "resonancia-funcional",
+          "source": "§13.11",
+          "prompt": "Une cada técnica de resonancia con lo que muestra.",
+          "pairs": [
+            [
+              "RM funcional (fMRI)",
+              "Cambios de oxigenación por actividad cerebral"
+            ],
+            [
+              "Difusión (DWI)",
+              "Difusión del agua, útil en el ictus"
+            ],
+            [
+              "Tensor de difusión (DTI)",
+              "Dirección de las fibras nerviosas"
+            ],
+            [
+              "Con contraste dinámico (DCE)",
+              "Captación de gadolinio en el tiempo"
+            ]
+          ],
+          "explain": "Los tiempos de relajación T1 y T2 dan el contraste entre tejidos."
+        },
+        {
+          "id": "u13-l3-e9",
+          "type": "true_false",
+          "concept": "resonancia-magnetica",
+          "source": "§13.11",
+          "statement": "Para campos muy intensos, de 2 T o más, se usan bobinas superconductoras.",
+          "answer": true,
+          "explain": "Casi todos los materiales ferromagnéticos se saturan cerca de ese nivel."
+        }
+      ]
+    },
+    {
+      "id": "u13-l4",
+      "title": "Medicina nuclear y ultrasonido",
+      "source": "§13.12–13.17",
+      "exercises": [
+        {
+          "id": "u13-l4-e1",
+          "type": "multiple_choice",
+          "concept": "medicina-nuclear",
+          "source": "§13.12",
+          "prompt": "¿En qué se diferencia la medicina nuclear de la radiografía?",
+          "options": [
+            "La fuente de rayos gamma está dentro del paciente",
+            "Usa luz visible",
+            "No usa detectores",
+            "Solo muestra huesos"
+          ],
+          "answer": 0,
+          "explain": "Muestra función y metabolismo, no solo anatomía."
+        },
+        {
+          "id": "u13-l4-e2",
+          "type": "fill_blank",
+          "concept": "medicina-nuclear",
+          "source": "§13.12",
+          "prompt": "El radioisótopo más usado en gammagrafías óseas es el tecnecio-___.",
+          "answers": [
+            "99m",
+            "99"
+          ],
+          "explain": "Se une a difosfonatos que se concentran en el hueso en 2 a 4 horas."
+        },
+        {
+          "id": "u13-l4-e3",
+          "type": "true_false",
+          "concept": "camara-gamma",
+          "source": "§13.13",
+          "statement": "La cámara gamma calcula la posición de cada fotón según la fracción de luz que ve cada fotomultiplicador.",
+          "answer": true,
+          "explain": "Es la cámara de Anger: estacionaria y sensible a todo su campo a la vez."
+        },
+        {
+          "id": "u13-l4-e4",
+          "type": "match_pairs",
+          "concept": "camara-gamma",
+          "source": "§13.13",
+          "prompt": "Une cada parte del detector de medicina nuclear con su función.",
+          "pairs": [
+            [
+              "Cristal de yoduro de sodio",
+              "Centellea con luz azul"
+            ],
+            [
+              "Fotomultiplicador",
+              "Convierte la luz en pulso eléctrico"
+            ],
+            [
+              "Colimador multiorificio",
+              "Deja pasar solo los rayos en una dirección"
+            ],
+            [
+              "Analizador de altura de pulso",
+              "Elige los fotones de la energía correcta"
+            ]
+          ],
+          "explain": "Las imágenes tienen solo 10⁵ a 10⁶ fotones, así que son ruidosas."
+        },
+        {
+          "id": "u13-l4-e5",
+          "type": "multiple_choice",
+          "concept": "pet",
+          "source": "§13.15",
+          "prompt": "¿Por qué la PET no necesita colimador?",
+          "options": [
+            "Detecta en coincidencia los dos fotones de 511 keV emitidos en sentidos opuestos",
+            "Porque no usa radiación",
+            "Porque gira muy rápido",
+            "Porque usa ultrasonido"
+          ],
+          "answer": 0,
+          "explain": "La línea entre los dos detectores marca dónde ocurrió la aniquilación del positrón."
+        },
+        {
+          "id": "u13-l4-e6",
+          "type": "true_false",
+          "concept": "pet",
+          "source": "§13.15",
+          "statement": "El positrón recorre unos milímetros antes de aniquilarse, lo que limita la resolución de la PET.",
+          "answer": true,
+          "explain": "Su ventaja es poder marcar metabolitos y mapear la actividad, por ejemplo, del cerebro."
+        },
+        {
+          "id": "u13-l4-e7",
+          "type": "multiple_choice",
+          "concept": "ultrasonografia",
+          "source": "§13.16",
+          "prompt": "Un eco vuelve desde 15,4 cm de profundidad justo antes del siguiente pulso. ¿Frecuencia de repetición? (c = 1540 m/s)",
+          "options": [
+            "5 kHz",
+            "10 kHz",
+            "2,5 kHz",
+            "1 MHz"
+          ],
+          "answer": 0,
+          "explain": "Ida y vuelta: 0,308 m / 1540 m/s = 200 μs, así que 1/200 μs = 5 kHz."
+        },
+        {
+          "id": "u13-l4-e8",
+          "type": "true_false",
+          "concept": "ultrasonografia",
+          "source": "§13.16",
+          "statement": "A mayor frecuencia de ultrasonido, mejor resolución pero menos penetración.",
+          "answer": true,
+          "explain": "Por eso se usan de 1 a 15 MHz según la profundidad del órgano."
+        },
+        {
+          "id": "u13-l4-e9",
+          "type": "match_pairs",
+          "concept": "contraste",
+          "source": "§13.17",
+          "prompt": "Une cada técnica de imagen con su medio de contraste.",
+          "pairs": [
+            [
+              "Rayos X y TC",
+              "Compuestos de yodo"
+            ],
+            [
+              "Resonancia magnética",
+              "Gadolinio"
+            ],
+            [
+              "Ultrasonido",
+              "Microburbujas"
+            ],
+            [
+              "Estudio digestivo",
+              "Sulfato de bario"
+            ]
+          ],
+          "explain": "Un buen contraste difiere mucho del tejido vecino y el cuerpo lo tolera bien."
+        }
+      ]
+    }
+  ]
+}

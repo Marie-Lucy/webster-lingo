@@ -12,6 +12,7 @@
     { "id": "u9", "file": "unit-09.json", "title": "Presión arterial y sonidos", "color": "#4E0D14" },
     { "id": "u10", "file": "unit-10.json", "title": "Flujo y volumen de sangre", "color": "#395B7A" },
     { "id": "u11", "file": "unit-11.json", "title": "Mediciones del sistema respiratorio", "color": "#7E2F20" },
-    { "id": "u12", "file": "unit-12.json", "title": "Instrumentación del laboratorio clínico", "color": "#395B7A" }
+    { "id": "u12", "file": "unit-12.json", "title": "Instrumentación del laboratorio clínico", "color": "#395B7A" },
+    { "id": "u13", "file": "unit-13.json", "title": "Sistemas de imagen médica", "color": "#4E0D14" }
   ]
 }

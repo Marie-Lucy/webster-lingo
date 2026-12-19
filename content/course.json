@@ -6,6 +6,7 @@
     { "id": "u3", "file": "unit-03.json", "title": "Sensores básicos y principios", "color": "#7E2F20" },
     { "id": "u4", "file": "unit-04.json", "title": "Microcontroladores en instrumentación médica", "color": "#395B7A" },
     { "id": "u5", "file": "unit-05.json", "title": "El origen de los biopotenciales", "color": "#4E0D14" },
-    { "id": "u6", "file": "unit-06.json", "title": "Electrodos para biopotenciales", "color": "#7E2F20" }
+    { "id": "u6", "file": "unit-06.json", "title": "Electrodos para biopotenciales", "color": "#7E2F20" },
+    { "id": "u7", "file": "unit-07.json", "title": "Amplificadores de biopotenciales", "color": "#395B7A" }
   ]
 }

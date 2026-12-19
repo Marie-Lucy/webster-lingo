@@ -1,0 +1,497 @@
+{
+  "id": "u6",
+  "lessons": [
+    {
+      "id": "u6-l1",
+      "title": "La interfaz electrodo–electrolito",
+      "source": "§6.1–6.2",
+      "exercises": [
+        {
+          "id": "u6-l1-e1",
+          "type": "true_false",
+          "concept": "interfaz-electrodo",
+          "source": "§6.1",
+          "statement": "En el electrolito no hay electrones libres, así que la carga cruza la interfaz electrodo–electrolito mediante reacciones de oxidación y reducción.",
+          "answer": true,
+          "explain": "En el metal la corriente son electrones; en el electrolito, cationes y aniones. Las reacciones en la interfaz los intercambian."
+        },
+        {
+          "id": "u6-l1-e2",
+          "type": "fill_blank",
+          "concept": "potencial-media-celda",
+          "source": "§6.1",
+          "prompt": "El voltaje que aparece entre un metal y la solución de sus iones en equilibrio se llama potencial de media ___.",
+          "answers": [
+            "celda"
+          ],
+          "explain": "No se puede medir solo; se mide frente a un electrodo de referencia, el de hidrógeno, al que se asigna 0 V."
+        },
+        {
+          "id": "u6-l1-e3",
+          "type": "multiple_choice",
+          "concept": "potencial-media-celda",
+          "source": "§6.1",
+          "prompt": "¿Qué electrodo se usa como referencia de 0 V para los potenciales de media celda?",
+          "options": [
+            "El de hidrógeno sobre platino",
+            "El de plata",
+            "El de cinc",
+            "El de acero inoxidable"
+          ],
+          "answer": 0,
+          "explain": "Se burbujea H₂ sobre platino, que actúa como catalizador y aceptor de electrones."
+        },
+        {
+          "id": "u6-l1-e4",
+          "type": "match_pairs",
+          "concept": "polarizacion",
+          "source": "§6.2",
+          "prompt": "Une cada sobrepotencial con su origen.",
+          "pairs": [
+            [
+              "Óhmico",
+              "Resistencia del electrolito"
+            ],
+            [
+              "De concentración",
+              "Cambio en la distribución de iones junto al electrodo"
+            ],
+            [
+              "De activación",
+              "Barrera de energía de la reacción de oxidación–reducción"
+            ],
+            [
+              "Polarización total",
+              "La suma de los tres"
+            ]
+          ],
+          "explain": "La polarización es la diferencia entre el potencial de media celda observado con corriente y el de equilibrio."
+        },
+        {
+          "id": "u6-l1-e5",
+          "type": "true_false",
+          "concept": "union-liquida",
+          "source": "§6.2",
+          "statement": "Dos soluciones con distinta concentración en contacto pueden generar decenas de milivoltios de potencial de unión líquida, sin ningún metal.",
+          "answer": true,
+          "explain": "Aparece cuando los iones tienen movilidades distintas y difunden a ritmos diferentes."
+        },
+        {
+          "id": "u6-l1-e6",
+          "type": "multiple_choice",
+          "concept": "celda-zn-agcl",
+          "source": "§6.2",
+          "prompt": "En una celda de Zn y Ag/AgCl, ¿qué electrodo queda negativo?",
+          "options": [
+            "El de cinc, porque se oxida con más facilidad",
+            "El de Ag/AgCl",
+            "Los dos quedan a 0 V",
+            "Depende de la luz"
+          ],
+          "answer": 0,
+          "explain": "El cinc es mucho más activo químicamente; sus electrones quedan a mayor energía. La diferencia ronda 0,99 V."
+        },
+        {
+          "id": "u6-l1-e7",
+          "type": "fill_blank",
+          "concept": "nernst-electrodo",
+          "source": "§6.2",
+          "prompt": "El potencial de media celda cambia con la actividad de los iones según la ecuación de ___.",
+          "answers": [
+            "nernst"
+          ],
+          "explain": "En soluciones diluidas, la actividad se parece a la concentración; en las concentradas es menor."
+        }
+      ]
+    },
+    {
+      "id": "u6-l2",
+      "title": "Ag/AgCl y el circuito equivalente",
+      "source": "§6.3–6.4",
+      "exercises": [
+        {
+          "id": "u6-l2-e1",
+          "type": "match_pairs",
+          "concept": "polarizable",
+          "source": "§6.3",
+          "prompt": "Une cada tipo de electrodo con su comportamiento.",
+          "pairs": [
+            [
+              "Perfectamente polarizable",
+              "Se comporta como un condensador: la carga no cruza la interfaz"
+            ],
+            [
+              "Perfectamente no polarizable",
+              "La corriente cruza libremente, como una resistencia"
+            ],
+            [
+              "Platino",
+              "El que más se acerca al polarizable"
+            ],
+            [
+              "Ag/AgCl",
+              "El que más se acerca al no polarizable"
+            ]
+          ],
+          "explain": "Ningún electrodo real es ideal, pero estos dos se acercan mucho."
+        },
+        {
+          "id": "u6-l2-e2",
+          "type": "true_false",
+          "concept": "ag-agcl",
+          "source": "§6.3",
+          "statement": "El potencial del electrodo de Ag/AgCl es muy estable porque depende sobre todo de la actividad del Cl⁻, que en los fluidos biológicos es alta.",
+          "answer": true,
+          "explain": "El AgCl es muy poco soluble (producto de solubilidad ≈ 10⁻¹⁰), así que el Ag⁺ disuelto es mínimo."
+        },
+        {
+          "id": "u6-l2-e3",
+          "type": "multiple_choice",
+          "concept": "ag-agcl",
+          "source": "§6.3",
+          "prompt": "¿Por qué los electrodos sinterizados de Ag/AgCl mezclan polvo de plata con el de AgCl?",
+          "options": [
+            "Porque el AgCl solo conduce mal la electricidad",
+            "Para hacerlos más baratos",
+            "Para que no sean polarizables",
+            "Para que brillen"
+          ],
+          "answer": 0,
+          "explain": "La plata forma caminos conductores entre el electrolito y el alambre central."
+        },
+        {
+          "id": "u6-l2-e4",
+          "type": "true_false",
+          "concept": "ag-agcl",
+          "source": "§6.3",
+          "statement": "Los electrodos de Ag/AgCl generan más ruido eléctrico que los de plata pura.",
+          "answer": false,
+          "explain": "Generan mucho menos; la mayor parte del ruido de la plata pura está en baja frecuencia."
+        },
+        {
+          "id": "u6-l2-e5",
+          "type": "fill_blank",
+          "concept": "calomel",
+          "source": "§6.3",
+          "prompt": "El electrodo de ___ (mercurio con cloruro de mercurio) se usa sobre todo como referencia al medir pH.",
+          "answers": [
+            "calomel",
+            "calomelanos"
+          ],
+          "explain": "Su potencial depende del Cl⁻ de una solución saturada de KCl, por eso es estable."
+        },
+        {
+          "id": "u6-l2-e6",
+          "type": "multiple_choice",
+          "concept": "circuito-electrodo",
+          "source": "§6.4",
+          "prompt": "En el circuito equivalente del electrodo (Ehc, Rd‖Cd y Rs en serie), ¿qué impedancia tiene a frecuencias muy altas?",
+          "options": [
+            "Rs",
+            "Rs + Rd",
+            "Infinita",
+            "Cero"
+          ],
+          "answer": 0,
+          "explain": "A alta frecuencia Cd cortocircuita a Rd. A baja frecuencia la impedancia sube a Rs + Rd."
+        },
+        {
+          "id": "u6-l2-e7",
+          "type": "multiple_choice",
+          "concept": "circuito-electrodo",
+          "source": "§6.4",
+          "prompt": "¿Qué representa Cd en el circuito equivalente del electrodo?",
+          "options": [
+            "La capacitancia de la doble capa de carga en la interfaz",
+            "La capacitancia del cable",
+            "La piel",
+            "El amplificador"
+          ],
+          "answer": 0,
+          "explain": "Rd representa la resistencia de fuga a través de esa doble capa."
+        },
+        {
+          "id": "u6-l2-e8",
+          "type": "true_false",
+          "concept": "circuito-electrodo",
+          "source": "§6.4",
+          "statement": "A 10 Hz y con 1 cm², un electrodo de Ag/AgCl tiene una impedancia de menos de 10 Ω, frente a unos 30 kΩ de uno de silicona con carbono.",
+          "answer": true,
+          "explain": "Por eso el material del electrodo importa tanto a baja frecuencia."
+        }
+      ]
+    },
+    {
+      "id": "u6-l3",
+      "title": "Piel, movimiento y electrodos",
+      "source": "§6.5–6.7",
+      "exercises": [
+        {
+          "id": "u6-l3-e1",
+          "type": "fill_blank",
+          "concept": "piel",
+          "source": "§6.5",
+          "prompt": "La capa externa de la piel, la más resistiva, es el estrato ___.",
+          "answers": [
+            "corneo",
+            "córneo"
+          ],
+          "explain": "Lijarla o frotarla con acetona reduce su efecto y da un electrodo más estable."
+        },
+        {
+          "id": "u6-l3-e2",
+          "type": "true_false",
+          "concept": "piel",
+          "source": "§6.5",
+          "statement": "El reflejo galvánico de la piel (GSR) se debe a las glándulas y conductos sudoríparos.",
+          "answer": true,
+          "explain": "El sudor tiene una composición iónica distinta del líquido extracelular; su secreción cambia el potencial y la resistencia de la piel."
+        },
+        {
+          "id": "u6-l3-e3",
+          "type": "multiple_choice",
+          "concept": "artefacto-movimiento",
+          "source": "§6.5",
+          "prompt": "¿Por qué los electrodos no polarizables tienen menos artefacto de movimiento?",
+          "options": [
+            "Porque el movimiento casi no altera su doble capa de carga",
+            "Porque son más pesados",
+            "Porque no tocan la piel",
+            "Porque filtran 60 Hz"
+          ],
+          "answer": 0,
+          "explain": "En un electrodo polarizable, mover el metal perturba la doble capa y cambia por un momento el potencial de media celda."
+        },
+        {
+          "id": "u6-l3-e4",
+          "type": "multiple_choice",
+          "concept": "artefacto-movimiento",
+          "source": "§6.5",
+          "prompt": "¿Qué señal sufre menos el artefacto de movimiento?",
+          "options": [
+            "El EMG",
+            "El ECG",
+            "El EEG",
+            "El EOG"
+          ],
+          "answer": 0,
+          "explain": "El artefacto es de baja frecuencia; el EMG ocupa frecuencias más altas y se puede filtrar."
+        },
+        {
+          "id": "u6-l3-e5",
+          "type": "true_false",
+          "concept": "electrodos-superficie",
+          "source": "§6.6",
+          "statement": "En la desfibrilación, los electrodos polarizables son mejores que los de Ag/AgCl para ver si la descarga tuvo éxito.",
+          "answer": false,
+          "explain": "Las grandes corrientes cambian mucho el sobrepotencial de los polarizables; los de Ag/AgCl se recuperan bien."
+        },
+        {
+          "id": "u6-l3-e6",
+          "type": "match_pairs",
+          "concept": "electrodos-superficie",
+          "source": "§6.6",
+          "prompt": "Une cada electrodo de superficie con su ventaja.",
+          "pairs": [
+            [
+              "Electrodo flotante",
+              "El metal queda separado de la piel por gel, con menos artefacto"
+            ],
+            [
+              "Electrodo flexible",
+              "Se adapta al pecho de un bebé prematuro"
+            ],
+            [
+              "Hidrogel adhesivo",
+              "Sirve a la vez de gel y de adhesivo"
+            ],
+            [
+              "Electrodo seco textil",
+              "Monitoreo continuo integrado en la ropa"
+            ]
+          ],
+          "explain": "Los electrodos flexibles de plata muy fina son casi transparentes a los rayos X: no hay que quitarlos para la radiografía."
+        },
+        {
+          "id": "u6-l3-e7",
+          "type": "multiple_choice",
+          "concept": "electrodos-superficie",
+          "source": "§6.6",
+          "prompt": "¿Por qué los hospitales usan cada vez más electrodos desechables con gel y adhesivo?",
+          "options": [
+            "Vienen listos para usar y salen más económicos en la práctica",
+            "Duran años",
+            "No necesitan cable",
+            "Miden sin contacto"
+          ],
+          "answer": 0,
+          "explain": "Muchos tienen una espuma con un disco plateado y un broche al que se engancha el cable."
+        },
+        {
+          "id": "u6-l3-e8",
+          "type": "true_false",
+          "concept": "electrodos-internos",
+          "source": "§6.7",
+          "statement": "Las agujas sirven para mediciones de larga duración porque son rígidas.",
+          "answer": false,
+          "explain": "Por su rigidez se usan en mediciones agudas. Para registros crónicos se usan alambres finos (25 a 125 μm) que atraviesan la piel."
+        },
+        {
+          "id": "u6-l3-e9",
+          "type": "fill_blank",
+          "concept": "electrodos-internos",
+          "source": "§6.7",
+          "prompt": "Para el ECG fetal durante el parto se usa un electrodo ___ de acero inoxidable que se fija a la cabeza del bebé.",
+          "answers": [
+            "helicoidal",
+            "en espiral",
+            "espiral"
+          ],
+          "explain": "Lo desarrolló Hon; en la parte trasera del soporte hay un electrodo de referencia que toca el líquido amniótico."
+        }
+      ]
+    },
+    {
+      "id": "u6-l4",
+      "title": "Microelectrodos y estimulación",
+      "source": "§6.7–6.11",
+      "exercises": [
+        {
+          "id": "u6-l4-e1",
+          "type": "multiple_choice",
+          "concept": "impedancia-entrada",
+          "source": "§6.7",
+          "prompt": "Si los electrodos tienen 20 kΩ de resistencia cada uno, ¿qué debe cumplir el amplificador?",
+          "options": [
+            "Una impedancia de entrada mucho mayor, de megaohmios",
+            "La misma impedancia que los electrodos",
+            "Impedancia de entrada baja",
+            "Ganancia unitaria"
+          ],
+          "answer": 0,
+          "explain": "Si no, el divisor de voltaje entre electrodo y amplificador atenúa y deforma la señal."
+        },
+        {
+          "id": "u6-l4-e2",
+          "type": "true_false",
+          "concept": "arreglos",
+          "source": "§6.8",
+          "statement": "La microfabricación permite hacer arreglos de electrodos idénticos entre sí, cosa difícil de lograr fabricándolos a mano uno por uno.",
+          "answer": true,
+          "explain": "Se hacen en silicio, cerámica o polímeros como la poliimida; sirven, por ejemplo, para mapear potenciales del corazón."
+        },
+        {
+          "id": "u6-l4-e3",
+          "type": "multiple_choice",
+          "concept": "microelectrodos",
+          "source": "§6.9",
+          "prompt": "¿Qué diámetro de punta tienen los microelectrodos?",
+          "options": [
+            "≈ 0,05 a 10 μm",
+            "≈ 1 a 5 mm",
+            "≈ 1 cm",
+            "≈ 100 a 500 μm"
+          ],
+          "answer": 0,
+          "explain": "Deben ser pequeños frente a la célula para no lesionarla al medir dentro de ella."
+        },
+        {
+          "id": "u6-l4-e4",
+          "type": "match_pairs",
+          "concept": "microelectrodos",
+          "source": "§6.9",
+          "prompt": "Une cada microelectrodo con su rasgo.",
+          "pairs": [
+            [
+              "Metálico",
+              "Impedancia de 10 a 100 MΩ, que baja con negro de platino"
+            ],
+            [
+              "Micropipeta de vidrio",
+              "Llena de electrolito; resistencia de 1 a 100 MΩ"
+            ],
+            [
+              "De película delgada en silicio",
+              "Se fabrica como un circuito integrado"
+            ],
+            [
+              "Metal soportado",
+              "Metal conductor sobre un soporte aislante afilado"
+            ]
+          ],
+          "explain": "La micropipeta se fabrica calentando y estirando un capilar de vidrio."
+        },
+        {
+          "id": "u6-l4-e5",
+          "type": "true_false",
+          "concept": "microelectrodos",
+          "source": "§6.9",
+          "statement": "La micropipeta actúa como filtro pasabajas, por su gran resistencia en serie y su capacitancia distribuida.",
+          "answer": true,
+          "explain": "Responde lento a cambios rápidos; se compensa con amplificadores de capacitancia negativa (realimentación positiva)."
+        },
+        {
+          "id": "u6-l4-e6",
+          "type": "fill_blank",
+          "concept": "microelectrodos",
+          "source": "§6.9",
+          "prompt": "Además del potencial de unión líquida, la micropipeta tiene un potencial de ___ debido a la pared de vidrio muy delgada.",
+          "answers": [
+            "punta"
+          ],
+          "explain": "Ambos aparecen en el extremo de la micropipeta y se suman al potencial medido."
+        },
+        {
+          "id": "u6-l4-e7",
+          "type": "multiple_choice",
+          "concept": "estimulacion",
+          "source": "§6.10",
+          "prompt": "¿En qué se diferencian los electrodos de estimulación de los de registro?",
+          "options": [
+            "Por ellos cruzan corrientes de miliamperios",
+            "No tocan el tejido",
+            "Son siempre de vidrio",
+            "Solo funcionan con continua"
+          ],
+          "answer": 0,
+          "explain": "Con pulsos bifásicos la corriente promedio es cero, pero en cada fase la interfaz se polariza."
+        },
+        {
+          "id": "u6-l4-e8",
+          "type": "true_false",
+          "concept": "estimulacion",
+          "source": "§6.10",
+          "statement": "Si la corriente de estimulación oxida el material del electrodo, este se consume y libera iones al tejido.",
+          "answer": true,
+          "explain": "Por eso se buscan materiales como iridio/óxido de iridio. Para el TENS contra el dolor se usa silicona con carbono."
+        },
+        {
+          "id": "u6-l4-e9",
+          "type": "match_pairs",
+          "concept": "consejos-electrodos",
+          "source": "§6.11",
+          "prompt": "Une cada consejo práctico con su motivo.",
+          "pairs": [
+            [
+              "Electrodo y cable del mismo material",
+              "Evitar pilas entre metales distintos"
+            ],
+            [
+              "No usar soldadura en contacto con el electrolito",
+              "Un tercer metal crea otra media celda"
+            ],
+            [
+              "Par diferencial del mismo material",
+              "Los potenciales de media celda se cancelan"
+            ],
+            [
+              "Alivio de tensión en la entrada del cable",
+              "Evitar que el alambre se rompa por flexión"
+            ]
+          ],
+          "explain": "Un bisturí eléctrico de ≈ 500 kHz puede hacer que los electrodos rectifiquen y produzcan saltos de continua en el ECG."
+        }
+      ]
+    }
+  ]
+}

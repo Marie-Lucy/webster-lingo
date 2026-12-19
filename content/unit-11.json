@@ -1,0 +1,529 @@
+{
+  "id": "u11",
+  "lessons": [
+    {
+      "id": "u11-l1",
+      "title": "Modelos, presión y flujo",
+      "source": "§11.1–11.3",
+      "exercises": [
+        {
+          "id": "u11-l1-e1",
+          "type": "match_pairs",
+          "concept": "mecanica-respiratoria",
+          "source": "§11.1",
+          "prompt": "Une cada propiedad mecánica del sistema respiratorio con su análogo eléctrico.",
+          "pairs": [
+            [
+              "Resistencia de las vías aéreas",
+              "Resistencia"
+            ],
+            [
+              "Compliancia pulmonar",
+              "Capacitancia"
+            ],
+            [
+              "Masa del aire y los tejidos",
+              "Inductancia"
+            ],
+            [
+              "Diferencia de presión",
+              "Voltaje"
+            ]
+          ],
+          "explain": "Con flujos pequeños, como en la respiración en reposo, las aproximaciones lineales funcionan bien."
+        },
+        {
+          "id": "u11-l1-e2",
+          "type": "fill_blank",
+          "concept": "compliancia",
+          "source": "§11.1",
+          "prompt": "La compliancia estática es el cambio de volumen dividido entre el cambio de ___ medido sin flujo.",
+          "answers": [
+            "presion",
+            "presión"
+          ],
+          "explain": "Se mide en instantes de reposo total, a dos volúmenes distintos."
+        },
+        {
+          "id": "u11-l1-e3",
+          "type": "true_false",
+          "concept": "compliancia",
+          "source": "§11.1",
+          "statement": "La compliancia de la pared torácica solo se puede medir con los músculos respiratorios totalmente relajados.",
+          "answer": true,
+          "explain": "La presión muscular no se puede medir directamente, así que hay que anularla."
+        },
+        {
+          "id": "u11-l1-e4",
+          "type": "multiple_choice",
+          "concept": "compliancia",
+          "source": "§11.1",
+          "prompt": "Pared torácica 0,31 L/cmH₂O y pulmón 0,19 L/cmH₂O. ¿Compliancia total, si se suman como en serie?",
+          "options": [
+            "≈ 0,12 L/cmH₂O",
+            "0,50 L/cmH₂O",
+            "0,06 L/cmH₂O",
+            "0,25 L/cmH₂O"
+          ],
+          "answer": 0,
+          "explain": "1/C = 1/0,31 + 1/0,19 ≈ 8,5, así que C ≈ 0,12 L/cmH₂O. Siempre es menor que la menor de las dos."
+        },
+        {
+          "id": "u11-l1-e5",
+          "type": "multiple_choice",
+          "concept": "balon-esofagico",
+          "source": "§11.2",
+          "prompt": "¿Cómo se estima clínicamente la presión pleural?",
+          "options": [
+            "Con un balón con aire en el esófago",
+            "Con una aguja en la pleura de cada paciente",
+            "Con un manguito en el brazo",
+            "Con un oxímetro"
+          ],
+          "answer": 0,
+          "explain": "El esófago, flácido, transmite la presión del espacio pleural. El mayor ruido viene del latido cardíaco."
+        },
+        {
+          "id": "u11-l1-e6",
+          "type": "match_pairs",
+          "concept": "flujometros-respiratorios",
+          "source": "§11.3",
+          "prompt": "Une cada flujómetro respiratorio con su principio.",
+          "pairs": [
+            [
+              "De paleta giratoria",
+              "Una pequeña turbina gira con el flujo"
+            ],
+            [
+              "Hilo caliente",
+              "El flujo enfría un elemento calentado"
+            ],
+            [
+              "Neumotacógrafo",
+              "Caída de presión casi lineal en una resistencia"
+            ],
+            [
+              "Tubo de Pitot",
+              "Diferencia entre presión de impacto y estática"
+            ]
+          ],
+          "explain": "Los métodos que añaden calor excesivo o sustancias tóxicas, como la anemometría iónica que genera ozono, no sirven."
+        },
+        {
+          "id": "u11-l1-e7",
+          "type": "true_false",
+          "concept": "neumotacografo",
+          "source": "§11.3",
+          "statement": "Un hilo caliente solo da la misma polaridad sin importar la dirección del flujo.",
+          "answer": true,
+          "explain": "Para saber la dirección se usan varios sensores en distintos puntos del conducto."
+        },
+        {
+          "id": "u11-l1-e8",
+          "type": "multiple_choice",
+          "concept": "neumotacografo",
+          "source": "§11.3",
+          "prompt": "¿Por qué se calienta el neumotacógrafo?",
+          "options": [
+            "Para que el vapor de agua espirado no se condense y tape sus canales",
+            "Para medir la temperatura",
+            "Para esterilizarlo",
+            "Para aumentar el flujo"
+          ],
+          "answer": 0,
+          "explain": "El agua líquida reduce el área efectiva y cambia la calibración."
+        },
+        {
+          "id": "u11-l1-e9",
+          "type": "true_false",
+          "concept": "neumotacografo",
+          "source": "§11.3",
+          "statement": "La resistencia de un neumotacógrafo depende de la viscosidad del gas, así que su calibración cambia con la composición de la mezcla.",
+          "answer": true,
+          "explain": "Por eso hay que corregirla, por ejemplo, entre aire y mezclas con helio u oxígeno."
+        }
+      ]
+    },
+    {
+      "id": "u11-l2",
+      "title": "Volúmenes pulmonares",
+      "source": "§11.4–11.5",
+      "exercises": [
+        {
+          "id": "u11-l2-e1",
+          "type": "multiple_choice",
+          "concept": "espirometro",
+          "source": "§11.4",
+          "prompt": "¿Qué mide un espirómetro de campana?",
+          "options": [
+            "Los cambios de volumen del gas que entra y sale por la boca",
+            "El volumen residual",
+            "La presión pleural",
+            "La saturación de O₂"
+          ],
+          "answer": 0,
+          "explain": "La campana, sellada con agua, sube y baja con el gas; el cambio de volumen pulmonar es casi proporcional al del espirómetro."
+        },
+        {
+          "id": "u11-l2-e2",
+          "type": "true_false",
+          "concept": "volumenes-pulmonares",
+          "source": "§11.4",
+          "statement": "El volumen residual se puede medir directamente con un espirómetro.",
+          "answer": false,
+          "explain": "Es el gas que queda tras espirar al máximo; nunca sale por la boca. Se mide por dilución de gases o pletismografía."
+        },
+        {
+          "id": "u11-l2-e3",
+          "type": "match_pairs",
+          "concept": "volumenes-pulmonares",
+          "source": "§11.4",
+          "prompt": "Une cada volumen o capacidad pulmonar con su definición.",
+          "pairs": [
+            [
+              "Capacidad pulmonar total (TLC)",
+              "Volumen en inspiración máxima"
+            ],
+            [
+              "Volumen residual (RV)",
+              "Lo que queda tras una espiración máxima"
+            ],
+            [
+              "Capacidad residual funcional (FRC)",
+              "Lo que queda al final de una espiración tranquila"
+            ],
+            [
+              "Capacidad vital (VC)",
+              "De TLC a RV"
+            ]
+          ],
+          "explain": "El volumen corriente es lo que entra y sale en cada respiración tranquila."
+        },
+        {
+          "id": "u11-l2-e4",
+          "type": "fill_blank",
+          "concept": "vapor-agua",
+          "source": "§11.4",
+          "prompt": "A 37 °C, la presión parcial del vapor de agua en el pulmón saturado es de unos ___ mmHg.",
+          "answers": [
+            "47"
+          ],
+          "explain": "Hay que tenerla en cuenta al pasar volúmenes del espirómetro a condiciones del pulmón."
+        },
+        {
+          "id": "u11-l2-e5",
+          "type": "multiple_choice",
+          "concept": "lavado-n2",
+          "source": "§11.4",
+          "prompt": "¿Cómo estima la FRC el lavado de nitrógeno?",
+          "options": [
+            "Respirando O₂ puro y recogiendo todo el N₂ espirado",
+            "Respirando helio y midiendo su dilución",
+            "Encerrando al sujeto en una caja",
+            "Midiendo la impedancia del tórax"
+          ],
+          "answer": 0,
+          "explain": "Un balance de masa del N₂ inicial en el pulmón da su volumen."
+        },
+        {
+          "id": "u11-l2-e6",
+          "type": "true_false",
+          "concept": "dilucion-helio",
+          "source": "§11.4",
+          "statement": "El helio sirve como gas trazador porque casi no se disuelve en los tejidos ni en la sangre.",
+          "answer": true,
+          "explain": "Se reinhala desde el espirómetro hasta que la concentración se iguala; con ella se calcula la FRC."
+        },
+        {
+          "id": "u11-l2-e7",
+          "type": "true_false",
+          "concept": "pletismografo-corporal",
+          "source": "§11.5",
+          "statement": "La dilución de helio y el lavado de N₂ miden también el gas atrapado en zonas del pulmón que no comunican con la boca.",
+          "answer": false,
+          "explain": "Solo miden el gas que comunica libremente. El pletismógrafo corporal mide todo el gas torácico, incluido el atrapado."
+        },
+        {
+          "id": "u11-l2-e8",
+          "type": "multiple_choice",
+          "concept": "pletismografo-corporal",
+          "source": "§11.5",
+          "prompt": "En el pletismógrafo corporal, ¿qué hace el sujeto para medir el volumen de gas torácico?",
+          "options": [
+            "Jadea contra la boca ocluida mientras se miden presión bucal y de la caja",
+            "Sopla lo más fuerte posible",
+            "Contiene la respiración 10 s",
+            "Respira O₂ puro"
+          ],
+          "answer": 0,
+          "explain": "Con la ley de Boyle, la relación entre cambios de presión bucal y de la caja da el volumen pulmonar."
+        },
+        {
+          "id": "u11-l2-e9",
+          "type": "multiple_choice",
+          "concept": "pletismografia-respiratoria",
+          "source": "§11.5",
+          "prompt": "¿Qué mide un tubo de silicona con mercurio alrededor del tórax?",
+          "options": [
+            "Cambios de perímetro durante la respiración",
+            "La presión alveolar",
+            "El CO₂ espirado",
+            "La resistencia de las vías aéreas"
+          ],
+          "answer": 0,
+          "explain": "Junto con imanes, impedancia o inductancia, estima cambios de volumen del tórax y del abdomen."
+        }
+      ]
+    },
+    {
+      "id": "u11-l3",
+      "title": "Pruebas de mecánica respiratoria",
+      "source": "§11.6",
+      "exercises": [
+        {
+          "id": "u11-l3-e1",
+          "type": "true_false",
+          "concept": "obstructivo-restrictivo",
+          "source": "§11.6",
+          "statement": "Un pulmón rígido (restrictivo) tiene menor compliancia de lo normal.",
+          "answer": true,
+          "explain": "La distinción obstructivo–restrictivo se basa en el deterioro funcional, no solo en dónde está la lesión."
+        },
+        {
+          "id": "u11-l3-e2",
+          "type": "multiple_choice",
+          "concept": "resistencia-via-aerea",
+          "source": "§11.6",
+          "prompt": "¿Qué técnica superpone pequeñas ondas de presión de varias frecuencias con un altavoz mientras el sujeto respira?",
+          "options": [
+            "Oscilación forzada",
+            "Interruptor",
+            "Lavado de N₂",
+            "Dilución de helio"
+          ],
+          "answer": 0,
+          "explain": "La impedancia resultante tiene una parte real (resistencia) y una imaginaria (reactancia)."
+        },
+        {
+          "id": "u11-l3-e3",
+          "type": "fill_blank",
+          "concept": "resistencia-via-aerea",
+          "source": "§11.6",
+          "prompt": "La resistencia específica de las vías aéreas (SRAW) es la resistencia normalizada por el volumen de gas ___.",
+          "answers": [
+            "toracico",
+            "torácico"
+          ],
+          "explain": "Las vías aéreas se ensanchan al inflar el pulmón, así que la resistencia baja con el volumen."
+        },
+        {
+          "id": "u11-l3-e4",
+          "type": "true_false",
+          "concept": "limitacion-flujo",
+          "source": "§11.6",
+          "statement": "En una espiración forzada a volúmenes medios y bajos, empujar más fuerte no aumenta el flujo.",
+          "answer": true,
+          "explain": "Es la limitación de flujo: esa parte de la curva es independiente del esfuerzo."
+        },
+        {
+          "id": "u11-l3-e5",
+          "type": "match_pairs",
+          "concept": "espirometria-forzada",
+          "source": "§11.6",
+          "prompt": "Une cada índice de la espiración forzada con su definición.",
+          "pairs": [
+            [
+              "FVC",
+              "Volumen total espirado con fuerza de TLC a RV"
+            ],
+            [
+              "FEV₁",
+              "Volumen espirado en el primer segundo"
+            ],
+            [
+              "FEF25–75 %",
+              "Flujo medio en la mitad central de la FVC"
+            ],
+            [
+              "PEF",
+              "Flujo instantáneo máximo"
+            ]
+          ],
+          "explain": "La ventilación voluntaria máxima (MVV) también informa sobre las vías aéreas grandes."
+        },
+        {
+          "id": "u11-l3-e6",
+          "type": "multiple_choice",
+          "concept": "espirometria-forzada",
+          "source": "§11.6",
+          "prompt": "¿Qué índice se considera más sensible a la enfermedad de las vías aéreas pequeñas?",
+          "options": [
+            "FEF25–75 %",
+            "FEV₁",
+            "PEF",
+            "Capacidad pulmonar total"
+          ],
+          "answer": 0,
+          "explain": "FEV₁ depende en parte de la zona dependiente del esfuerzo; el FEF25–75 % refleja la zona independiente."
+        },
+        {
+          "id": "u11-l3-e7",
+          "type": "true_false",
+          "concept": "espirometria-forzada",
+          "source": "§11.6",
+          "statement": "En la obstrucción avanzada, la capacidad vital forzada es menor que la que se espira lentamente.",
+          "answer": true,
+          "explain": "Las vías aéreas se cierran antes durante el esfuerzo y atrapan gas."
+        },
+        {
+          "id": "u11-l3-e8",
+          "type": "multiple_choice",
+          "concept": "curva-flujo-volumen",
+          "source": "§11.6",
+          "prompt": "¿Por qué se ha popularizado la curva flujo–volumen espiratoria máxima (MEFV)?",
+          "options": [
+            "Muestra de forma muy visual la reducción de flujos o la concavidad típica de la obstrucción",
+            "Mide la difusión de CO",
+            "No requiere esfuerzo",
+            "Mide el volumen residual"
+          ],
+          "answer": 0,
+          "explain": "Por debajo de cierto volumen, el flujo baja casi linealmente con el volumen."
+        }
+      ]
+    },
+    {
+      "id": "u11-l4",
+      "title": "Análisis de gases y transporte",
+      "source": "§11.7–11.8",
+      "exercises": [
+        {
+          "id": "u11-l4-e1",
+          "type": "match_pairs",
+          "concept": "analizadores-gas",
+          "source": "§11.7",
+          "prompt": "Une cada analizador de gases con su principio.",
+          "pairs": [
+            [
+              "Espectrómetro de masas",
+              "Separa iones por su relación masa–carga"
+            ],
+            [
+              "Conductividad térmica",
+              "Detecta gases ligeros como He o H₂"
+            ],
+            [
+              "Infrarrojo no dispersivo",
+              "Absorción de IR según la ley de Beer"
+            ],
+            [
+              "Fotoacústico",
+              "Mide el sonido que genera el gas al absorber IR"
+            ]
+          ],
+          "explain": "El espectrómetro de masas cubre de 4 (He) a 44 (CO₂) unidades de masa y responde en menos de 100 ms."
+        },
+        {
+          "id": "u11-l4-e2",
+          "type": "true_false",
+          "concept": "analizadores-gas",
+          "source": "§11.7",
+          "statement": "El oxígeno se puede medir por absorción infrarroja como el CO₂.",
+          "answer": false,
+          "explain": "El O₂ no absorbe en el IR. Se mide con espectrómetro de masas, sensores polarográficos, galvánicos, de zirconia o paramagnéticos."
+        },
+        {
+          "id": "u11-l4-e3",
+          "type": "fill_blank",
+          "concept": "oxigeno-paramagnetico",
+          "source": "§11.7",
+          "prompt": "El oxígeno es atraído por un campo magnético; a esta propiedad se le llama ___.",
+          "answers": [
+            "paramagnetismo"
+          ],
+          "explain": "Los analizadores paramagnéticos miden la fuerza sobre un cuerpo de prueba o la presión necesaria para mantener un flujo."
+        },
+        {
+          "id": "u11-l4-e4",
+          "type": "multiple_choice",
+          "concept": "fotoacustico",
+          "source": "§11.7",
+          "prompt": "¿Dónde se usan mucho los analizadores fotoacústicos?",
+          "options": [
+            "En la monitorización de anestesia: CO₂, N₂O y agentes volátiles",
+            "En la medida de la glucosa",
+            "En el ECG",
+            "En la presión intraocular"
+          ],
+          "answer": 0,
+          "explain": "Son muy estables: se calibran cada 1 a 3 meses."
+        },
+        {
+          "id": "u11-l4-e5",
+          "type": "multiple_choice",
+          "concept": "lavado-n2-respiracion-unica",
+          "source": "§11.8",
+          "prompt": "¿Qué estima la fase I–II del lavado de N₂ en una sola respiración?",
+          "options": [
+            "El espacio muerto anatómico",
+            "La capacidad de difusión",
+            "La presión pleural",
+            "El gasto cardíaco"
+          ],
+          "answer": 0,
+          "explain": "Tras inspirar O₂ puro, lo primero que sale es O₂ de las vías de conducción, sin N₂."
+        },
+        {
+          "id": "u11-l4-e6",
+          "type": "true_false",
+          "concept": "volumen-cierre",
+          "source": "§11.8",
+          "statement": "El volumen de cierre marca cuándo las zonas bajas del pulmón dejan de vaciarse al acercarse al volumen residual.",
+          "answer": true,
+          "explain": "La capacidad de cierre es RV + CV; aumenta con la edad y en las primeras fases de la enfermedad de vías pequeñas."
+        },
+        {
+          "id": "u11-l4-e7",
+          "type": "multiple_choice",
+          "concept": "espacio-muerto-fisiologico",
+          "source": "§11.8",
+          "prompt": "¿Con qué se estima el espacio muerto fisiológico VD/VT?",
+          "options": [
+            "Comparando la Pco₂ arterial con la Pco₂ media espirada",
+            "Midiendo la FRC",
+            "Con la presión esofágica",
+            "Con el FEV₁"
+          ],
+          "answer": 0,
+          "explain": "VD/VT = (PaCO₂ − PECO₂) / PaCO₂; incluye las zonas ventiladas pero mal perfundidas."
+        },
+        {
+          "id": "u11-l4-e8",
+          "type": "match_pairs",
+          "concept": "difusion-co",
+          "source": "§11.8",
+          "prompt": "Une cada elemento de la prueba de difusión de CO con su papel.",
+          "pairs": [
+            [
+              "CO al 0,3 %",
+              "Gas que se difunde a la sangre"
+            ],
+            [
+              "Helio al 10 %",
+              "Estima el volumen alveolar y la dilución"
+            ],
+            [
+              "Apnea de unos 10 s",
+              "Tiempo para la difusión"
+            ],
+            [
+              "Gas al final de la espiración",
+              "Muestra la fracción alveolar final"
+            ]
+          ],
+          "explain": "El CO₂ difunde mucho más fácil que el O₂, así que un defecto de difusión afecta primero al oxígeno."
+        }
+      ]
+    }
+  ]
+}

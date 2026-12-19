@@ -14,6 +14,7 @@
     { "id": "u11", "file": "unit-11.json", "title": "Mediciones del sistema respiratorio", "color": "#7E2F20" },
     { "id": "u12", "file": "unit-12.json", "title": "Instrumentación del laboratorio clínico", "color": "#395B7A" },
     { "id": "u13", "file": "unit-13.json", "title": "Sistemas de imagen médica", "color": "#4E0D14" },
-    { "id": "u14", "file": "unit-14.json", "title": "Dispositivos terapéuticos y prótesis", "color": "#7E2F20" }
+    { "id": "u14", "file": "unit-14.json", "title": "Dispositivos terapéuticos y prótesis", "color": "#7E2F20" },
+    { "id": "u15", "file": "unit-15.json", "title": "Seguridad eléctrica", "color": "#395B7A" }
   ]
 }

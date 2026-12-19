@@ -1,0 +1,416 @@
+{
+  "id": "u15",
+  "lessons": [
+    {
+      "id": "u15-l1",
+      "title": "Efectos de la electricidad",
+      "source": "§15.1–15.5",
+      "exercises": [
+        {
+          "id": "u15-l1-e1",
+          "type": "match_pairs",
+          "concept": "efectos-corriente",
+          "source": "§15.1",
+          "prompt": "Une cada nivel de corriente de 60 Hz, de mano a mano durante 1 a 3 s, con su efecto.",
+          "pairs": [
+            [
+              "Unos 0,5 mA",
+              "Umbral de percepción"
+            ],
+            [
+              "Unos 6 a 16 mA",
+              "Corriente de liberación: aún se puede soltar"
+            ],
+            [
+              "Unos 18 a 22 mA",
+              "Parálisis respiratoria"
+            ],
+            [
+              "Unos 75 a 400 mA",
+              "Fibrilación ventricular"
+            ]
+          ],
+          "explain": "Por encima de 1 a 6 A el corazón entero se contrae y puede recuperar el ritmo al cortar la corriente."
+        },
+        {
+          "id": "u15-l1-e2",
+          "type": "true_false",
+          "concept": "fibrilacion",
+          "source": "§15.1",
+          "statement": "La fibrilación ventricular se detiene sola cuando se interrumpe la corriente.",
+          "answer": false,
+          "explain": "No se detiene: hay que desfibrilar. Es la principal causa de muerte por descarga eléctrica."
+        },
+        {
+          "id": "u15-l1-e3",
+          "type": "multiple_choice",
+          "concept": "susceptibilidad",
+          "source": "§15.2",
+          "prompt": "¿Por qué las corrientes de 50 a 60 Hz son especialmente peligrosas?",
+          "options": [
+            "Los umbrales de percepción y fibrilación son mínimos cerca de esas frecuencias",
+            "Porque son de corriente continua",
+            "Porque no producen calor",
+            "Porque son de alta frecuencia"
+          ],
+          "answer": 0,
+          "explain": "A frecuencias más altas los umbrales suben; por eso la electrocirugía usa RF."
+        },
+        {
+          "id": "u15-l1-e4",
+          "type": "fill_blank",
+          "concept": "susceptibilidad",
+          "source": "§15.2",
+          "prompt": "La cronaxia es la duración de pulso para la que la corriente umbral es el ___ de la reobase.",
+          "answers": [
+            "doble"
+          ],
+          "explain": "La reobase es la corriente mínima para estimular con un pulso muy largo."
+        },
+        {
+          "id": "u15-l1-e5",
+          "type": "true_false",
+          "concept": "susceptibilidad",
+          "source": "§15.2",
+          "statement": "Un estímulo único puede provocar fibrilación si llega durante la onda T.",
+          "answer": true,
+          "explain": "Es el periodo vulnerable de la repolarización."
+        },
+        {
+          "id": "u15-l1-e6",
+          "type": "match_pairs",
+          "concept": "macro-microchoque",
+          "source": "§15.2",
+          "prompt": "Une cada concepto con su descripción.",
+          "pairs": [
+            [
+              "Macrochoque",
+              "Corriente grande aplicada sobre la piel"
+            ],
+            [
+              "Microchoque",
+              "Corriente pequeña que llega directo al corazón"
+            ],
+            [
+              "Piel seca",
+              "Limita la corriente por su alta resistencia"
+            ],
+            [
+              "Límite seguro de microchoque",
+              "Unos 10 μA"
+            ]
+          ],
+          "explain": "En el macrochoque solo una pequeña fracción de la corriente pasa por el corazón."
+        },
+        {
+          "id": "u15-l1-e7",
+          "type": "multiple_choice",
+          "concept": "piel",
+          "source": "§15.4",
+          "prompt": "¿Qué reduce mucho la resistencia de la piel?",
+          "options": [
+            "Heridas, quemaduras, agua o voltajes de 500 V o más",
+            "Que la piel esté seca",
+            "Que haga frío",
+            "El vello"
+          ],
+          "answer": 0,
+          "explain": "La mayor parte de la resistencia está en la capa córnea; los electrodos con gel también la anulan."
+        },
+        {
+          "id": "u15-l1-e8",
+          "type": "true_false",
+          "concept": "microchoque",
+          "source": "§15.5",
+          "statement": "Un paciente solo corre riesgo de microchoque si tiene alguna conexión eléctrica con el corazón.",
+          "answer": true,
+          "explain": "Por ejemplo, cables de marcapasos temporal o catéteres con líquido conductor."
+        },
+        {
+          "id": "u15-l1-e9",
+          "type": "multiple_choice",
+          "concept": "microchoque",
+          "source": "§15.5",
+          "prompt": "¿Qué produce la mayoría de los microchoques?",
+          "options": [
+            "Corrientes de fuga de equipos conectados a la red o diferencias de potencial entre superficies",
+            "Rayos",
+            "Baterías de 9 V",
+            "Corrientes de alta frecuencia"
+          ],
+          "answer": 0,
+          "explain": "Por eso se limita a 40 mV la diferencia de potencial entre superficies conductoras cerca del paciente."
+        }
+      ]
+    },
+    {
+      "id": "u15-l2",
+      "title": "Distribución y protección",
+      "source": "§15.3–15.9",
+      "exercises": [
+        {
+          "id": "u15-l2-e1",
+          "type": "multiple_choice",
+          "concept": "distribucion-energia",
+          "source": "§15.3",
+          "prompt": "En un circuito de 120 V, ¿por qué tocar el conductor vivo y cualquier objeto conectado a tierra es peligroso?",
+          "options": [
+            "El neutro está conectado a tierra, así que la corriente vuelve por la persona",
+            "Porque el neutro tiene 240 V",
+            "Porque la tierra está aislada",
+            "No es peligroso"
+          ],
+          "answer": 0,
+          "explain": "Las zonas de cuidados críticos exigen más precauciones que las generales."
+        },
+        {
+          "id": "u15-l2-e2",
+          "type": "true_false",
+          "concept": "transformador-aislamiento",
+          "source": "§15.3",
+          "statement": "Con un transformador de aislamiento, una primera falla de un conductor a tierra no produce una corriente peligrosa.",
+          "answer": true,
+          "explain": "El sistema pasa a ser un sistema conectado a tierra; el monitor de aislamiento avisa de esa primera falla."
+        },
+        {
+          "id": "u15-l2-e3",
+          "type": "fill_blank",
+          "concept": "monitor-aislamiento",
+          "source": "§15.3",
+          "prompt": "El monitor de aislamiento de línea (LIM) da la alarma si la corriente de riesgo supera unos ___ mA.",
+          "answers": [
+            "2",
+            "dos"
+          ],
+          "explain": "Equivale a menos de unos 60 kΩ entre un lado del sistema y tierra."
+        },
+        {
+          "id": "u15-l2-e4",
+          "type": "multiple_choice",
+          "concept": "transformador-aislamiento",
+          "source": "§15.3",
+          "prompt": "¿Para qué se introdujeron originalmente los sistemas aislados en los quirófanos?",
+          "options": [
+            "Para evitar chispas con anestésicos inflamables como el éter",
+            "Para ahorrar energía",
+            "Para reducir el ruido del ECG",
+            "Para cargar baterías"
+          ],
+          "answer": 0,
+          "explain": "Hoy el sistema eléctrico de emergencia debe restaurar la energía en unos 10 s."
+        },
+        {
+          "id": "u15-l2-e5",
+          "type": "true_false",
+          "concept": "tierra",
+          "source": "§15.4",
+          "statement": "Si el chasis de un equipo no está conectado a tierra, una falla interna puede dejarlo a voltaje de red.",
+          "answer": true,
+          "explain": "El tercer cable, verde, lleva la corriente de falla a tierra y dispara el interruptor."
+        },
+        {
+          "id": "u15-l2-e6",
+          "type": "multiple_choice",
+          "concept": "gfci",
+          "source": "§15.8",
+          "prompt": "¿Cómo detecta una falla el interruptor de falla a tierra (GFCI)?",
+          "options": [
+            "Compara la corriente del vivo con la del neutro con un transformador diferencial",
+            "Mide la temperatura",
+            "Cuenta las veces que se enchufa",
+            "Mide el voltaje de la batería"
+          ],
+          "answer": 0,
+          "explain": "Corta la energía cuando la diferencia supera unos 6 mA."
+        },
+        {
+          "id": "u15-l2-e7",
+          "type": "true_false",
+          "concept": "gfci",
+          "source": "§15.8",
+          "statement": "Conviene poner GFCI en los circuitos del equipo de soporte vital.",
+          "answer": false,
+          "explain": "Perder la energía del equipo de soporte vital suele ser más peligroso que una falla pequeña. Además, el GFCI no detecta niveles de microchoque."
+        },
+        {
+          "id": "u15-l2-e8",
+          "type": "match_pairs",
+          "concept": "proteccion",
+          "source": "§15.9",
+          "prompt": "Une cada medida de protección con su idea.",
+          "pairs": [
+            [
+              "Puesta a tierra equipotencial",
+              "Todas las superficies al mismo potencial"
+            ],
+            [
+              "Doble aislamiento",
+              "Una capa extra impide tocar partes vivas"
+            ],
+            [
+              "Amplificador de aislamiento",
+              "Rompe la continuidad eléctrica con el paciente"
+            ],
+            [
+              "Baja tensión (< 10 V)",
+              "Segura incluso aplicada al cuerpo"
+            ]
+          ],
+          "explain": "El aislamiento puede ser por transformador, óptico o capacitivo."
+        },
+        {
+          "id": "u15-l2-e9",
+          "type": "multiple_choice",
+          "concept": "amplificador-aislamiento",
+          "source": "§15.9",
+          "prompt": "Un amplificador de aislamiento tiene un rechazo de 120 dB y hay 1000 V de modo de aislamiento. ¿Error con 1 V de señal?",
+          "options": [
+            "0,1 %",
+            "1 %",
+            "10 %",
+            "0,001 %"
+          ],
+          "answer": 0,
+          "explain": "120 dB = 10⁶. 1000 V / 10⁶ = 1 mV, que es el 0,1 % de 1 V."
+        }
+      ]
+    },
+    {
+      "id": "u15-l3",
+      "title": "Normas y pruebas",
+      "source": "§15.6–15.13",
+      "exercises": [
+        {
+          "id": "u15-l3-e1",
+          "type": "true_false",
+          "concept": "normas",
+          "source": "§15.6",
+          "statement": "Un código solo contiene requisitos obligatorios y usa la palabra «deberá».",
+          "answer": true,
+          "explain": "Las normas pueden incluir recomendaciones; la IEC 60601-1 fija los límites de fuga para equipos médicos."
+        },
+        {
+          "id": "u15-l3-e2",
+          "type": "match_pairs",
+          "concept": "normas",
+          "source": "§15.6",
+          "prompt": "Une cada documento con su alcance.",
+          "pairs": [
+            [
+              "NEC artículo 517",
+              "Instalaciones eléctricas de centros de salud"
+            ],
+            [
+              "NFPA 99",
+              "Norma de centros de salud: electricidad, gases y vacío"
+            ],
+            [
+              "IEC 60601-1",
+              "Seguridad de equipos electromédicos"
+            ],
+            [
+              "IEC 61000-4-2",
+              "Ensayo de descargas electrostáticas"
+            ]
+          ],
+          "explain": "La armonización internacional facilita fabricar equipos seguros para cualquier país."
+        },
+        {
+          "id": "u15-l3-e3",
+          "type": "true_false",
+          "concept": "pruebas-tomacorriente",
+          "source": "§15.11",
+          "statement": "Los probadores de tomacorriente de tres luces detectan todos los errores de cableado.",
+          "answer": false,
+          "explain": "Dan bien aunque estén intercambiados la tierra y el neutro."
+        },
+        {
+          "id": "u15-l3-e4",
+          "type": "fill_blank",
+          "concept": "pruebas-equipos",
+          "source": "§15.12",
+          "prompt": "La resistencia entre la clavija de tierra y el chasis no debe superar los ___ Ω.",
+          "answers": [
+            "0,15",
+            "0.15"
+          ],
+          "explain": "Se mide doblando el cable en la clavija y en la entrada al equipo."
+        },
+        {
+          "id": "u15-l3-e5",
+          "type": "multiple_choice",
+          "concept": "pruebas-equipos",
+          "source": "§15.12",
+          "prompt": "¿Cuál es el límite típico de corriente de fuga en los cables que van al paciente?",
+          "options": [
+            "50 μA",
+            "5 A",
+            "500 mA",
+            "50 mA"
+          ],
+          "answer": 0,
+          "explain": "Para cables aislados destinados al corazón el límite es mucho menor, de unos 10 μA."
+        },
+        {
+          "id": "u15-l3-e6",
+          "type": "true_false",
+          "concept": "pruebas-equipos",
+          "source": "§15.12",
+          "statement": "La corriente de aislamiento o de riesgo es la que pasaría por los cables del paciente si apareciera voltaje de red en él.",
+          "answer": true,
+          "explain": "Es la prueba más exigente para los equipos con partes aplicadas aisladas."
+        },
+        {
+          "id": "u15-l3-e7",
+          "type": "match_pairs",
+          "concept": "compatibilidad-electromagnetica",
+          "source": "§15.13",
+          "prompt": "Une cada ensayo de compatibilidad electromagnética con lo que hace.",
+          "pairs": [
+            [
+              "Emisión radiada",
+              "Mide el campo que emite el equipo con una antena"
+            ],
+            [
+              "Emisión conducida",
+              "Mide lo que el equipo inyecta en sus cables"
+            ],
+            [
+              "Inmunidad radiada",
+              "Expone el equipo a un campo intenso"
+            ],
+            [
+              "Descarga electrostática",
+              "Simula la chispa de una persona al tocarlo"
+            ]
+          ],
+          "explain": "Para la emisión conducida se usa una red de estabilización de impedancia (LISN) de 50 Ω."
+        },
+        {
+          "id": "u15-l3-e8",
+          "type": "multiple_choice",
+          "concept": "compatibilidad-electromagnetica",
+          "source": "§15.13",
+          "prompt": "¿Para qué sirve una cámara anecoica?",
+          "options": [
+            "Medir sin reflexiones ni radiación externa",
+            "Esterilizar equipos",
+            "Medir la temperatura",
+            "Probar baterías"
+          ],
+          "answer": 0,
+          "explain": "El sitio de prueba a campo abierto debe estar lejos de edificios y objetos que reflejen."
+        },
+        {
+          "id": "u15-l3-e9",
+          "type": "true_false",
+          "concept": "compatibilidad-electromagnetica",
+          "source": "§15.13",
+          "statement": "En el ensayo de emisión radiada, el equipo se gira para encontrar la dirección de máxima emisión.",
+          "answer": true,
+          "explain": "Las emisiones son muy direccionales; también se varía la altura de la antena."
+        }
+      ]
+    }
+  ]
+}

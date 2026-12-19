@@ -1,0 +1,485 @@
+{
+  "id": "u10",
+  "lessons": [
+    {
+      "id": "u10-l1",
+      "title": "Dilución de indicador",
+      "source": "§10.1–10.2",
+      "exercises": [
+        {
+          "id": "u10-l1-e1",
+          "type": "true_false",
+          "concept": "dilucion-indicador",
+          "source": "§10.1",
+          "statement": "Los métodos de dilución de indicador dan el flujo promediado en varios latidos, no el flujo pulsátil instantáneo.",
+          "answer": true,
+          "explain": "Los flujómetros comunes, de orificio o turbina, no sirven para sangre: habría que cortar el vaso y se forman coágulos."
+        },
+        {
+          "id": "u10-l1-e2",
+          "type": "multiple_choice",
+          "concept": "fick",
+          "source": "§10.1",
+          "prompt": "Según el método de Fick, ¿cómo se calcula el gasto cardíaco?",
+          "options": [
+            "Consumo de O₂ dividido entre la diferencia arteriovenosa de O₂",
+            "Consumo de O₂ por la frecuencia cardíaca",
+            "Presión media dividida entre resistencia",
+            "Volumen sistólico menos volumen residual"
+          ],
+          "answer": 0,
+          "explain": "F = (dm/dt) / (Ca − Cv). El indicador es el propio oxígeno que se respira."
+        },
+        {
+          "id": "u10-l1-e3",
+          "type": "multiple_choice",
+          "concept": "fick",
+          "source": "§10.1",
+          "prompt": "Volumen sistólico 75 ml, 60 lpm, O₂ arterial 0,20 ml/ml y venoso 0,15 ml/ml. ¿Cuál es el consumo de O₂?",
+          "options": [
+            "225 ml/min",
+            "4500 ml/min",
+            "75 ml/min",
+            "15 ml/min"
+          ],
+          "answer": 0,
+          "explain": "Gasto = 75 × 60 = 4500 ml/min; consumo = 4500 × (0,20 − 0,15) = 225 ml/min."
+        },
+        {
+          "id": "u10-l1-e4",
+          "type": "true_false",
+          "concept": "fick",
+          "source": "§10.1",
+          "statement": "El método de Fick no es tóxico, pero exige que el gasto cardíaco se mantenga constante durante varios minutos.",
+          "answer": true,
+          "explain": "Hace falta tiempo para obtener la pendiente del consumo de O₂ en el espirómetro."
+        },
+        {
+          "id": "u10-l1-e5",
+          "type": "fill_blank",
+          "concept": "inyeccion-rapida",
+          "source": "§10.2",
+          "prompt": "En la inyección rápida, el flujo es la cantidad de indicador dividida entre el ___ de la curva de concentración frente al tiempo.",
+          "answers": [
+            "area",
+            "área",
+            "integral"
+          ],
+          "explain": "La recirculación deforma la cola de la curva; se extrapola su caída exponencial."
+        },
+        {
+          "id": "u10-l1-e6",
+          "type": "multiple_choice",
+          "concept": "verde-indocianina",
+          "source": "§10.2",
+          "prompt": "¿Por qué el verde de indocianina es un buen indicador para medir el gasto cardíaco?",
+          "options": [
+            "Es inerte, inofensivo, medible y se queda en los vasos",
+            "Es radiactivo",
+            "Se metaboliza en segundos",
+            "Cambia la temperatura de la sangre"
+          ],
+          "answer": 0,
+          "explain": "Su absorción máxima está en 805 nm, el punto isosbéstico, así que la saturación de O₂ no afecta la lectura."
+        },
+        {
+          "id": "u10-l1-e7",
+          "type": "true_false",
+          "concept": "verde-indocianina",
+          "source": "§10.2",
+          "statement": "Con un cortocircuito de izquierda a derecha, el pico de recirculación del indicador llega antes de lo normal.",
+          "answer": true,
+          "explain": "La sangre recircula más rápido. La forma de la curva aporta información diagnóstica."
+        },
+        {
+          "id": "u10-l1-e8",
+          "type": "match_pairs",
+          "concept": "termodilucion",
+          "source": "§10.2",
+          "prompt": "Une cada elemento de la termodilución con su papel.",
+          "pairs": [
+            [
+              "Suero frío",
+              "Indicador inyectado"
+            ],
+            [
+              "Catéter de cuatro luces",
+              "Llega flotando a la arteria pulmonar"
+            ],
+            [
+              "Termistor",
+              "Mide el cambio de temperatura aguas abajo"
+            ],
+            [
+              "Intercambio de calor con las paredes",
+              "Fuente de error"
+            ]
+          ],
+          "explain": "Es el método clínico más común para medir el gasto cardíaco."
+        }
+      ]
+    },
+    {
+      "id": "u10-l2",
+      "title": "Electromagnéticos y ultrasonido",
+      "source": "§10.3–10.4",
+      "exercises": [
+        {
+          "id": "u10-l2-e1",
+          "type": "multiple_choice",
+          "concept": "flujometro-electromagnetico",
+          "source": "§10.3",
+          "prompt": "¿En qué principio se basa el flujómetro electromagnético?",
+          "options": [
+            "La sangre, conductora, cruza un campo magnético e induce una fem",
+            "El efecto Doppler",
+            "El enfriamiento de un termistor",
+            "La absorción de luz"
+          ],
+          "answer": 0,
+          "explain": "e = B·L·u: como en un generador, pero el conductor es la sangre en movimiento."
+        },
+        {
+          "id": "u10-l2-e2",
+          "type": "true_false",
+          "concept": "flujometro-electromagnetico",
+          "source": "§10.3",
+          "statement": "A diferencia de la dilución de indicador, el flujómetro electromagnético mide el flujo pulsátil instantáneo.",
+          "answer": true,
+          "explain": "Funciona con cualquier líquido conductor, como sangre o suero."
+        },
+        {
+          "id": "u10-l2-e3",
+          "type": "multiple_choice",
+          "concept": "flujometro-electromagnetico",
+          "source": "§10.3",
+          "prompt": "¿Por qué los flujómetros electromagnéticos usan un campo alterno de unos 400 Hz en lugar de uno continuo?",
+          "options": [
+            "Para evitar la polarización de electrodos, la interferencia del ECG y el ruido 1/f",
+            "Para gastar menos energía",
+            "Para medir temperatura",
+            "Porque la sangre no conduce en continua"
+          ],
+          "answer": 0,
+          "explain": "Frecuencias más bajas piden sensores voluminosos; más altas causan problemas de capacitancia parásita."
+        },
+        {
+          "id": "u10-l2-e4",
+          "type": "fill_blank",
+          "concept": "voltaje-transformador",
+          "source": "§10.3",
+          "prompt": "Con campo alterno aparece un voltaje de ___, proporcional a dB/dt y desfasado 90° de la señal de flujo.",
+          "answers": [
+            "transformador"
+          ],
+          "explain": "Se elimina con un electrodo fantasma, con demodulación sensible a la fase o muestreando cuando B es constante."
+        },
+        {
+          "id": "u10-l2-e5",
+          "type": "true_false",
+          "concept": "flujometro-electromagnetico",
+          "source": "§10.3",
+          "statement": "La sonda perivascular puede quedar holgada sobre el vaso, porque el campo magnético no necesita contacto.",
+          "answer": false,
+          "explain": "Debe ajustar bien en diástole para que los electrodos toquen el vaso, aunque eso lo constriña un poco."
+        },
+        {
+          "id": "u10-l2-e6",
+          "type": "multiple_choice",
+          "concept": "ultrasonido",
+          "source": "§10.4",
+          "prompt": "¿Qué material piezoeléctrico tiene la mayor eficiencia de conversión para transductores de ultrasonido?",
+          "options": [
+            "Titanato zirconato de plomo (PZT)",
+            "Cuarzo",
+            "PVDF",
+            "Silicio"
+          ],
+          "answer": 0,
+          "explain": "Se puede moldear en cualquier forma y polarizar al enfriarlo dentro de un campo eléctrico."
+        },
+        {
+          "id": "u10-l2-e7",
+          "type": "true_false",
+          "concept": "ultrasonido",
+          "source": "§10.4",
+          "statement": "La absorción del ultrasonido en el tejido crece aproximadamente con la frecuencia.",
+          "answer": true,
+          "explain": "Eso favorece frecuencias bajas; pero la dispersión en las células y la resolución favorecen frecuencias altas."
+        },
+        {
+          "id": "u10-l2-e8",
+          "type": "multiple_choice",
+          "concept": "tiempo-transito",
+          "source": "§10.4",
+          "prompt": "¿Qué dificultad tiene el flujómetro ultrasónico de tiempo de tránsito?",
+          "options": [
+            "La diferencia de tiempos es de nanosegundos y exige electrónica muy estable",
+            "No puede medir a través de la pared",
+            "Solo mide flujo venoso",
+            "Necesita un tinte"
+          ],
+          "answer": 0,
+          "explain": "Envía pulsos alternos aguas arriba y aguas abajo; la diferencia es proporcional a la velocidad media."
+        }
+      ]
+    },
+    {
+      "id": "u10-l3",
+      "title": "Doppler y sensores térmicos",
+      "source": "§10.4–10.5",
+      "exercises": [
+        {
+          "id": "u10-l3-e1",
+          "type": "multiple_choice",
+          "concept": "doppler",
+          "source": "§10.4",
+          "prompt": "En un flujómetro Doppler, ¿cómo depende el desplazamiento de frecuencia de la velocidad de la sangre?",
+          "options": [
+            "fd = 2·f0·u·cos θ / c",
+            "fd = f0·c / u",
+            "fd = u / (2·f0)",
+            "fd = f0 / cos θ"
+          ],
+          "answer": 0,
+          "explain": "La frecuencia se desplaza dos veces: al llegar a la célula y al reflejarse de vuelta."
+        },
+        {
+          "id": "u10-l3-e2",
+          "type": "multiple_choice",
+          "concept": "doppler",
+          "source": "§10.4",
+          "prompt": "Portadora de 7,5 MHz, ángulo de 30°, c = 1500 m/s y desplazamiento de 12,6 kHz. ¿Velocidad de la sangre?",
+          "options": [
+            "≈ 1,45 m/s",
+            "≈ 0,15 m/s",
+            "≈ 14,5 m/s",
+            "≈ 2,9 m/s"
+          ],
+          "answer": 0,
+          "explain": "u = fd·c / (2·f0·cos θ) = 12 600 × 1500 / (2 × 7,5·10⁶ × 0,866) ≈ 1,45 m/s."
+        },
+        {
+          "id": "u10-l3-e3",
+          "type": "true_false",
+          "concept": "doppler",
+          "source": "§10.4",
+          "statement": "La señal Doppler de la sangre es una sola frecuencia pura.",
+          "answer": false,
+          "explain": "Es una banda parecida a ruido: las células van a distintas velocidades, pasan poco tiempo por el haz y hay turbulencia y lóbulos laterales."
+        },
+        {
+          "id": "u10-l3-e4",
+          "type": "fill_blank",
+          "concept": "doppler",
+          "source": "§10.4",
+          "prompt": "El filtro pasaaltas de unos 100 Hz elimina la señal de las ___ del vaso, pero impide medir velocidades muy lentas.",
+          "answers": [
+            "paredes",
+            "pared"
+          ],
+          "explain": "Las paredes se mueven despacio pero reflejan mucho. Se pierden velocidades menores de 1,5 cm/s."
+        },
+        {
+          "id": "u10-l3-e5",
+          "type": "multiple_choice",
+          "concept": "doppler-direccional",
+          "source": "§10.4",
+          "prompt": "¿Cómo distingue un Doppler la dirección del flujo?",
+          "options": [
+            "Con un detector de fase en cuadratura, como en un radar",
+            "Con un filtro de 100 Hz",
+            "Con un detector de cruce por cero simple",
+            "Midiendo la temperatura"
+          ],
+          "answer": 0,
+          "explain": "Si la sangre se aleja, la fase de la señal se retrasa; si se acerca, se adelanta. El cruce por cero simple pierde el sentido."
+        },
+        {
+          "id": "u10-l3-e6",
+          "type": "match_pairs",
+          "concept": "doppler-pulsado",
+          "source": "§10.4",
+          "prompt": "Une cada aspecto del Doppler pulsado con su rasgo.",
+          "pairs": [
+            [
+              "Pulso corto",
+              "Buena resolución en profundidad"
+            ],
+            [
+              "Pulso largo",
+              "Mejor SNR y discriminación de velocidad"
+            ],
+            [
+              "Compromiso típico",
+              "8 MHz durante 1 μs, un paquete de 1,5 mm"
+            ],
+            [
+              "Frecuencia de repetición",
+              "Limita a la vez el alcance y la velocidad máxima"
+            ]
+          ],
+          "explain": "Para no confundir ecos, hay que analizar un pulso antes de enviar el siguiente; para Nyquist, hay que muestrear rápido."
+        },
+        {
+          "id": "u10-l3-e7",
+          "type": "true_false",
+          "concept": "laser-doppler",
+          "source": "§10.4",
+          "statement": "El flujómetro láser Doppler usa un láser de He–Ne para medir el flujo en la piel.",
+          "answer": true,
+          "explain": "Los glóbulos rojos en movimiento desplazan la frecuencia de la luz y ensanchan su espectro."
+        },
+        {
+          "id": "u10-l3-e8",
+          "type": "multiple_choice",
+          "concept": "conveccion-termica",
+          "source": "§10.5",
+          "prompt": "¿Qué mide un sensor de velocidad por convección térmica?",
+          "options": [
+            "La velocidad local, por cuánto se enfría un sensor calentado",
+            "El flujo total del vaso",
+            "La presión",
+            "El volumen de un miembro"
+          ],
+          "answer": 0,
+          "explain": "Es no lineal: muy sensible a velocidades bajas y poco a velocidades altas."
+        },
+        {
+          "id": "u10-l3-e9",
+          "type": "true_false",
+          "concept": "conveccion-termica",
+          "source": "§10.5",
+          "statement": "El sensor térmico usa un circuito de temperatura constante porque el de corriente constante es demasiado lento.",
+          "answer": true,
+          "explain": "La constante de tiempo del sensor en la sonda es de décimas de segundo; la realimentación la acelera hasta 0–25 Hz."
+        }
+      ]
+    },
+    {
+      "id": "u10-l4",
+      "title": "Pletismografía",
+      "source": "§10.6–10.8",
+      "exercises": [
+        {
+          "id": "u10-l4-e1",
+          "type": "true_false",
+          "concept": "pletismografia-camara",
+          "source": "§10.6",
+          "statement": "El pletismógrafo de cámara con oclusión venosa es la única forma precisa y no invasiva de medir cambios de volumen de sangre en un miembro.",
+          "answer": true,
+          "explain": "Un manguito impide salir a la sangre venosa; el flujo es la pendiente F = dV/dt."
+        },
+        {
+          "id": "u10-l4-e2",
+          "type": "multiple_choice",
+          "concept": "impedancia-pletismografia",
+          "source": "§10.7",
+          "prompt": "¿Por qué la pletismografía de impedancia trabaja hacia los 100 kHz?",
+          "options": [
+            "Por encima de 20 kHz no se percibe la corriente y baja la impedancia de la piel",
+            "Porque la sangre solo conduce a esa frecuencia",
+            "Para medir la temperatura",
+            "Porque es más barato"
+          ],
+          "answer": 0,
+          "explain": "Más allá de 100 kHz, las capacitancias parásitas complican el diseño."
+        },
+        {
+          "id": "u10-l4-e3",
+          "type": "match_pairs",
+          "concept": "impedancia-pletismografia",
+          "source": "§10.7",
+          "prompt": "Une cada configuración o detalle con su efecto.",
+          "pairs": [
+            [
+              "Dos electrodos",
+              "La impedancia piel–electrodo queda en serie y contamina la medida"
+            ],
+            [
+              "Cuatro electrodos",
+              "Corriente por los externos y voltaje por los internos"
+            ],
+            [
+              "ΔZ",
+              "Puede ser solo una milésima de Z"
+            ],
+            [
+              "Demodulador sensible a la fase",
+              "Rechaza ruido y 60 Hz"
+            ]
+          ],
+          "explain": "Con cuatro electrodos, la piel solo causa un error de segundo orden."
+        },
+        {
+          "id": "u10-l4-e4",
+          "type": "true_false",
+          "concept": "impedancia-pletismografia",
+          "source": "§10.7",
+          "statement": "La impedancia transtorácica mide bien la frecuencia respiratoria, aunque peor el volumen; se usa para monitorear apneas en lactantes.",
+          "answer": true,
+          "explain": "Los algoritmos deben distinguir la respiración del artefacto cardíaco."
+        },
+        {
+          "id": "u10-l4-e5",
+          "type": "multiple_choice",
+          "concept": "tomografia-impedancia",
+          "source": "§10.7",
+          "prompt": "¿Cuántas medidas independientes dan 16 electrodos alrededor del tórax? (N(N − 1)/2)",
+          "options": [
+            "120",
+            "16",
+            "240",
+            "32"
+          ],
+          "answer": 0,
+          "explain": "16 × 15 / 2 = 120. Con ellas se reconstruye una imagen 2D de resistividad."
+        },
+        {
+          "id": "u10-l4-e6",
+          "type": "true_false",
+          "concept": "composicion-corporal",
+          "source": "§10.7",
+          "statement": "La impedancia de muñeca a tobillo refleja sobre todo el tronco, que tiene la mitad de la masa corporal.",
+          "answer": false,
+          "explain": "Es al revés: el tronco aporta menos del 5 % de la impedancia total; dominan el brazo y la pierna."
+        },
+        {
+          "id": "u10-l4-e7",
+          "type": "fill_blank",
+          "concept": "impedancia-pletismografia",
+          "source": "§10.7",
+          "prompt": "La cardiografía de ___ estima los cambios de gasto cardíaco latido a latido con electrodos en el cuello y la cintura.",
+          "answers": [
+            "impedancia"
+          ],
+          "explain": "Da una estimación aproximada, útil para tendencias."
+        },
+        {
+          "id": "u10-l4-e8",
+          "type": "multiple_choice",
+          "concept": "fotopletismografia",
+          "source": "§10.8",
+          "prompt": "¿Para qué sirve bien la fotopletismografía?",
+          "options": [
+            "Medir la frecuencia cardíaca y el momento de cada pulso",
+            "Medir el volumen exacto de sangre",
+            "Medir la presión arterial absoluta",
+            "Medir el gasto cardíaco"
+          ],
+          "answer": 0,
+          "explain": "Da una mala medida del volumen, pero responde al bombeo real del corazón."
+        },
+        {
+          "id": "u10-l4-e9",
+          "type": "true_false",
+          "concept": "fotopletismografia",
+          "source": "§10.8",
+          "statement": "Bien blindado, el fotopletismógrafo sigue funcionando durante la electrocirugía, que suele inutilizar el ECG.",
+          "answer": true,
+          "explain": "Su punto débil es el movimiento del paciente, que produce grandes artefactos."
+        }
+      ]
+    }
+  ]
+}

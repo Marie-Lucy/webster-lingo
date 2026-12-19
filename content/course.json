@@ -9,6 +9,7 @@
     { "id": "u6", "file": "unit-06.json", "title": "Electrodos para biopotenciales", "color": "#7E2F20" },
     { "id": "u7", "file": "unit-07.json", "title": "Amplificadores de biopotenciales", "color": "#395B7A" },
     { "id": "u8", "file": "unit-08.json", "title": "Biosensores químicos", "color": "#7E2F20" },
-    { "id": "u9", "file": "unit-09.json", "title": "Presión arterial y sonidos", "color": "#4E0D14" }
+    { "id": "u9", "file": "unit-09.json", "title": "Presión arterial y sonidos", "color": "#4E0D14" },
+    { "id": "u10", "file": "unit-10.json", "title": "Flujo y volumen de sangre", "color": "#395B7A" }
   ]
 }

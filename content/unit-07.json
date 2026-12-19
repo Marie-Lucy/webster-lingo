@@ -1,0 +1,532 @@
+{
+  "id": "u7",
+  "lessons": [
+    {
+      "id": "u7-l1",
+      "title": "Requisitos y derivaciones del ECG",
+      "source": "§7.1–7.2",
+      "exercises": [
+        {
+          "id": "u7-l1-e1",
+          "type": "match_pairs",
+          "concept": "requisitos-amplificador",
+          "source": "§7.1",
+          "prompt": "Une cada requisito del amplificador de biopotenciales con su motivo.",
+          "pairs": [
+            [
+              "Alta impedancia de entrada",
+              "No cargar los electrodos ni deformar la señal"
+            ],
+            [
+              "Baja impedancia de salida",
+              "Manejar bien el registrador"
+            ],
+            [
+              "Ancho de banda limitado",
+              "Mejor relación señal–ruido"
+            ],
+            [
+              "Entrada diferencial con alta CMRR",
+              "Rechazar el voltaje de modo común del cuerpo"
+            ]
+          ],
+          "explain": "Además debe proteger al paciente y permitir una calibración rápida."
+        },
+        {
+          "id": "u7-l1-e2",
+          "type": "multiple_choice",
+          "concept": "vector-derivacion",
+          "source": "§7.2",
+          "prompt": "Si el vector cardíaco es perpendicular al vector de una derivación, ¿qué voltaje registra esa derivación?",
+          "options": [
+            "Cero",
+            "El máximo",
+            "La mitad",
+            "Depende de la frecuencia"
+          ],
+          "answer": 0,
+          "explain": "El voltaje de la derivación es el producto punto entre el vector cardíaco y el vector de derivación."
+        },
+        {
+          "id": "u7-l1-e3",
+          "type": "match_pairs",
+          "concept": "einthoven",
+          "source": "§7.2",
+          "prompt": "Une cada derivación de Einthoven con los electrodos que compara.",
+          "pairs": [
+            [
+              "Derivación I",
+              "Brazo izquierdo menos brazo derecho"
+            ],
+            [
+              "Derivación II",
+              "Pierna izquierda menos brazo derecho"
+            ],
+            [
+              "Derivación III",
+              "Pierna izquierda menos brazo izquierdo"
+            ],
+            [
+              "Pierna derecha",
+              "Tierra o circuito de pierna derecha"
+            ]
+          ],
+          "explain": "Forman el triángulo de Einthoven; por la ley de Kirchhoff, I + III = II."
+        },
+        {
+          "id": "u7-l1-e4",
+          "type": "fill_blank",
+          "concept": "wilson",
+          "source": "§7.2",
+          "prompt": "La terminal central de ___ une los tres electrodos de las extremidades con resistencias iguales y da su promedio como referencia.",
+          "answers": [
+            "wilson"
+          ],
+          "explain": "Las derivaciones precordiales (V1 a V6) miden cada electrodo del pecho respecto a esa terminal."
+        },
+        {
+          "id": "u7-l1-e5",
+          "type": "true_false",
+          "concept": "derivaciones-aumentadas",
+          "source": "§7.2",
+          "statement": "La derivación aumentada aVR da un voltaje un 50 % mayor que VR en el mismo instante.",
+          "answer": true,
+          "explain": "Se quita la resistencia del electrodo explorador de la terminal de Wilson; por eso se llaman aumentadas."
+        },
+        {
+          "id": "u7-l1-e6",
+          "type": "multiple_choice",
+          "concept": "derivaciones-aumentadas",
+          "source": "§7.2",
+          "prompt": "Las seis derivaciones del plano frontal (I, II, III, aVR, aVL, aVF), con −aVR, quedan separadas cada…",
+          "options": [
+            "30°",
+            "45°",
+            "60°",
+            "90°"
+          ],
+          "answer": 0,
+          "explain": "Así el cardiólogo puede estimar la dirección del vector cardíaco en el plano frontal."
+        },
+        {
+          "id": "u7-l1-e7",
+          "type": "true_false",
+          "concept": "derivaciones-precordiales",
+          "source": "§7.2",
+          "statement": "Las derivaciones precordiales miran el corazón en el plano transversal.",
+          "answer": true,
+          "explain": "Se colocan en posiciones anatómicas definidas sobre la pared del tórax."
+        },
+        {
+          "id": "u7-l1-e8",
+          "type": "fill_blank",
+          "concept": "electrocardiografo",
+          "source": "§7.2",
+          "prompt": "El electrocardiógrafo introduce por un momento una señal de calibración de ___ mV en cada canal.",
+          "answers": [
+            "1"
+          ],
+          "explain": "Así se puede leer la amplitud además de la forma de onda."
+        },
+        {
+          "id": "u7-l1-e9",
+          "type": "match_pairs",
+          "concept": "electrocardiografo",
+          "source": "§7.2",
+          "prompt": "Une cada bloque del electrocardiógrafo con su función.",
+          "pairs": [
+            [
+              "Circuito de protección",
+              "Evita que los altos voltajes dañen la entrada"
+            ],
+            [
+              "Selector de derivaciones",
+              "Elige qué electrodos forman cada derivación"
+            ],
+            [
+              "Circuito de aislamiento",
+              "Bloquea corrientes peligrosas desde la red"
+            ],
+            [
+              "Amplificador de salida acoplado en alterna",
+              "Evita que el offset del preamplificador lo sature"
+            ]
+          ],
+          "explain": "El microcontrolador puede generar el ECG de 12 derivaciones y su análisis automático."
+        }
+      ]
+    },
+    {
+      "id": "u7-l2",
+      "title": "Problemas e interferencias",
+      "source": "§7.3",
+      "exercises": [
+        {
+          "id": "u7-l2-e1",
+          "type": "true_false",
+          "concept": "distorsion-frecuencia",
+          "source": "§7.3",
+          "statement": "Un electrocardiógrafo con respuesta de 1 a 150 Hz muestra distorsión de baja frecuencia: la línea base deja de ser horizontal.",
+          "answer": true,
+          "explain": "Las ondas monofásicas parecen bifásicas. La distorsión de alta frecuencia, en cambio, redondea esquinas y achica el QRS."
+        },
+        {
+          "id": "u7-l2-e2",
+          "type": "multiple_choice",
+          "concept": "saturacion",
+          "source": "§7.3",
+          "prompt": "¿Qué produce un offset alto en los electrodos combinado con un QRS grande?",
+          "options": [
+            "Saturación que recorta parte del QRS",
+            "Más resolución",
+            "Una onda P más grande",
+            "Nada, el amplificador lo ignora"
+          ],
+          "answer": 0,
+          "explain": "En casos extremos solo se ve la onda R, o al revés, se recorta la parte baja."
+        },
+        {
+          "id": "u7-l2-e3",
+          "type": "multiple_choice",
+          "concept": "lazo-tierra",
+          "source": "§7.3",
+          "prompt": "¿Cómo se forma un lazo de tierra?",
+          "options": [
+            "Dos equipos conectados al paciente, cada uno a tierra por un enchufe distinto",
+            "Un solo electrodo suelto",
+            "Usar electrodos de Ag/AgCl",
+            "Apagar el electrocardiógrafo"
+          ],
+          "answer": 0,
+          "explain": "Las tierras de distintos enchufes pueden diferir unos milivoltios y hacer circular corriente por el paciente."
+        },
+        {
+          "id": "u7-l2-e4",
+          "type": "true_false",
+          "concept": "interferencia-red",
+          "source": "§7.3",
+          "statement": "Un cable de electrodo suelto o roto puede captar mucha interferencia de 60 Hz.",
+          "answer": true,
+          "explain": "El cable abierto queda sin conexión de baja impedancia y se carga por acoplamiento con la red."
+        },
+        {
+          "id": "u7-l2-e5",
+          "type": "multiple_choice",
+          "concept": "interferencia-red",
+          "source": "§7.3",
+          "prompt": "Con 6 nA de corriente de desplazamiento en un cable y 20 kΩ de diferencia entre electrodos, ¿qué interferencia aparece?",
+          "options": [
+            "120 μV",
+            "1,2 μV",
+            "12 mV",
+            "1,2 V"
+          ],
+          "answer": 0,
+          "explain": "6 nA × 20 kΩ = 120 μV, una interferencia molesta. Se reduce blindando los cables y bajando la impedancia piel–electrodo."
+        },
+        {
+          "id": "u7-l2-e6",
+          "type": "true_false",
+          "concept": "desbalance-impedancia",
+          "source": "§7.3",
+          "statement": "Con un amplificador ideal de CMRR infinita, la diferencia entre las impedancias de los electrodos no importa.",
+          "answer": false,
+          "explain": "Esa diferencia, junto con la impedancia de entrada finita, convierte parte del modo común en señal diferencial."
+        },
+        {
+          "id": "u7-l2-e7",
+          "type": "fill_blank",
+          "concept": "induccion-magnetica",
+          "source": "§7.3",
+          "prompt": "La interferencia magnética se reduce disminuyendo el área del lazo, por ejemplo ___ los cables de los electrodos.",
+          "answers": [
+            "trenzando",
+            "entrelazando",
+            "torciendo"
+          ],
+          "explain": "El campo de la red induce un voltaje proporcional al área que encierra el circuito."
+        },
+        {
+          "id": "u7-l2-e8",
+          "type": "multiple_choice",
+          "concept": "interferencia-em",
+          "source": "§7.3",
+          "prompt": "¿Qué se pone en la entrada del electrocardiógrafo para reducir la interferencia de radio?",
+          "options": [
+            "Un condensador pequeño, de unos 200 pF",
+            "Una resistencia de 1 Ω",
+            "Un fusible",
+            "Un inductor de 1 H"
+          ],
+          "answer": 0,
+          "explain": "Su reactancia es muy alta a las frecuencias del ECG, pero cortocircuita la radiofrecuencia."
+        },
+        {
+          "id": "u7-l2-e9",
+          "type": "true_false",
+          "concept": "interferencia-emg",
+          "source": "§7.3",
+          "statement": "El músculo esquelético entre los electrodos puede contaminar el ECG con su propia señal.",
+          "answer": true,
+          "explain": "Por eso se pide al paciente que se relaje; es un ruido de origen interno."
+        }
+      ]
+    },
+    {
+      "id": "u7-l3",
+      "title": "Protección, pierna derecha y otros amplificadores",
+      "source": "§7.4–7.7",
+      "exercises": [
+        {
+          "id": "u7-l3-e1",
+          "type": "match_pairs",
+          "concept": "proteccion-transitorios",
+          "source": "§7.4",
+          "prompt": "Une cada limitador de voltaje con su rasgo.",
+          "pairs": [
+            [
+              "Diodos de silicio en paralelo",
+              "Rompen a unos 600 mV"
+            ],
+            [
+              "Zener espalda con espalda",
+              "Mayor voltaje de ruptura"
+            ],
+            [
+              "Tubo de descarga de gas",
+              "Circuito abierto hasta su ruptura, de voltaje alto"
+            ],
+            [
+              "Lámpara de neón",
+              "Barata, simétrica y sin carga en reposo"
+            ]
+          ],
+          "explain": "Se ponen en la entrada para proteger contra la desfibrilación y otros transitorios."
+        },
+        {
+          "id": "u7-l3-e2",
+          "type": "true_false",
+          "concept": "blindaje",
+          "source": "§7.5",
+          "statement": "Un blindaje electrostático conectado a tierra también protege bien contra los campos magnéticos de baja frecuencia.",
+          "answer": false,
+          "explain": "Para campos magnéticos hacen falta materiales de alta permeabilidad como el mu-metal; es más fácil reducir el área del lazo."
+        },
+        {
+          "id": "u7-l3-e3",
+          "type": "multiple_choice",
+          "concept": "pierna-derecha",
+          "source": "§7.5",
+          "prompt": "¿Qué hace el circuito de pierna derecha activa (driven right leg)?",
+          "options": [
+            "Mide el modo común, lo invierte y lo devuelve al cuerpo por la pierna derecha",
+            "Pone la pierna derecha directamente a tierra",
+            "Amplifica la señal diferencial",
+            "Aísla la batería"
+          ],
+          "answer": 0,
+          "explain": "Esa realimentación negativa reduce el voltaje de modo común del paciente."
+        },
+        {
+          "id": "u7-l3-e4",
+          "type": "true_false",
+          "concept": "pierna-derecha",
+          "source": "§7.5",
+          "statement": "Si aparece un voltaje anormal alto, el amplificador de pierna derecha se satura y deja al paciente prácticamente desconectado de tierra.",
+          "answer": true,
+          "explain": "Queda solo un camino de alta resistencia, lo que añade seguridad eléctrica."
+        },
+        {
+          "id": "u7-l3-e5",
+          "type": "fill_blank",
+          "concept": "pierna-derecha",
+          "source": "§7.5",
+          "prompt": "La resistencia efectiva entre la pierna derecha y tierra es la del electrodo dividida entre 1 más la ___ del amplificador auxiliar.",
+          "answers": [
+            "ganancia"
+          ],
+          "explain": "Por eso la pierna derecha queda casi a tierra para el modo común sin una conexión directa."
+        },
+        {
+          "id": "u7-l3-e6",
+          "type": "multiple_choice",
+          "concept": "amplificador-emg",
+          "source": "§7.6",
+          "prompt": "¿Qué amplitud tiene el EMG medido con electrodos de superficie?",
+          "options": [
+            "0,1 a 1 mV",
+            "10 a 100 V",
+            "1 a 10 μV",
+            "50 a 100 mV"
+          ],
+          "answer": 0,
+          "explain": "Los electrodos tienen impedancia baja, de 200 a 5000 Ω, y la señal ocupa frecuencias más altas que el ECG."
+        },
+        {
+          "id": "u7-l3-e7",
+          "type": "multiple_choice",
+          "concept": "capacitancia-negativa",
+          "source": "§7.6",
+          "prompt": "En el amplificador de capacitancia negativa, la capacitancia equivalente de entrada es (1 − Av)·Cf. ¿Qué pasa si Av > 1?",
+          "options": [
+            "Se vuelve negativa y cancela la capacitancia de la micropipeta",
+            "Se duplica",
+            "Se hace cero siempre",
+            "Se vuelve resistiva"
+          ],
+          "answer": 0,
+          "explain": "Así la micropipeta, de alta resistencia, puede seguir cambios rápidos de potencial."
+        },
+        {
+          "id": "u7-l3-e8",
+          "type": "true_false",
+          "concept": "preamplificador",
+          "source": "§7.7",
+          "statement": "En el preamplificador de ECG de ejemplo, un condensador de 1 μF con 3,3 MΩ forma un pasaaltas que deja pasar desde 0,05 Hz.",
+          "answer": true,
+          "explain": "τ = 3,3 s. Un interruptor reduce esa constante para recuperarse rápido tras una saturación por desfibrilación."
+        }
+      ]
+    },
+    {
+      "id": "u7-l4",
+      "title": "Procesado, monitores y telemetría",
+      "source": "§7.8–7.11",
+      "exercises": [
+        {
+          "id": "u7-l4-e1",
+          "type": "multiple_choice",
+          "concept": "cardiotacometro",
+          "source": "§7.8",
+          "prompt": "¿Qué calcula un cardiotacómetro latido a latido?",
+          "options": [
+            "El inverso del intervalo entre dos latidos",
+            "El promedio de un minuto",
+            "La amplitud del QRS",
+            "La duración de la onda T"
+          ],
+          "answer": 0,
+          "explain": "Por eso cualquier variación del intervalo R–R se ve como cambio de la frecuencia instantánea."
+        },
+        {
+          "id": "u7-l4-e2",
+          "type": "true_false",
+          "concept": "integrador-emg",
+          "source": "§7.8",
+          "statement": "Para cuantificar el EMG se toma su valor absoluto y luego se integra.",
+          "answer": true,
+          "explain": "El integrador se reinicia al llegar a un umbral; contar los reinicios da la actividad total."
+        },
+        {
+          "id": "u7-l4-e3",
+          "type": "multiple_choice",
+          "concept": "promediado",
+          "source": "§7.8",
+          "prompt": "Si una respuesta tiene SNR 1:1, ¿cuántas repeticiones hay que promediar para llegar a 5:1?",
+          "options": [
+            "25",
+            "5",
+            "10",
+            "125"
+          ],
+          "answer": 0,
+          "explain": "El promediado mejora la SNR en √n. Para 5 veces se necesita n = 25; para 25:1, n = 625."
+        },
+        {
+          "id": "u7-l4-e4",
+          "type": "fill_blank",
+          "concept": "promediado",
+          "source": "§7.8",
+          "prompt": "El promediado funciona porque el ruido es ___ respecto al estímulo, mientras la respuesta se repite igual.",
+          "answers": [
+            "aleatorio"
+          ],
+          "explain": "Los picos de ruido positivos y negativos se cancelan; la señal sincronizada se suma."
+        },
+        {
+          "id": "u7-l4-e5",
+          "type": "true_false",
+          "concept": "ecg-fetal",
+          "source": "§7.8",
+          "statement": "En el ECG fetal tomado del abdomen materno, los QRS de la madre son mucho más débiles que los del feto.",
+          "answer": false,
+          "explain": "Son mucho más fuertes; por eso se usan detectores de anticoincidencia o se resta el ECG materno medido en el pecho."
+        },
+        {
+          "id": "u7-l4-e6",
+          "type": "multiple_choice",
+          "concept": "vectorcardiograma",
+          "source": "§7.8",
+          "prompt": "¿Qué muestra un vectorcardiograma?",
+          "options": [
+            "La trayectoria del vector cardíaco usando dos componentes ortogonales",
+            "Solo la derivación II",
+            "La presión arterial",
+            "El ruido de la red"
+          ],
+          "answer": 0,
+          "explain": "Su interpretación es compleja, por eso se usa sobre todo en investigación; en la clínica se usa el ECG de 12 derivaciones."
+        },
+        {
+          "id": "u7-l4-e7",
+          "type": "match_pairs",
+          "concept": "monitores-cardiacos",
+          "source": "§7.9",
+          "prompt": "Une cada función del monitor cardíaco con su utilidad.",
+          "pairs": [
+            [
+              "Memoria en lazo de ≈ 15 s",
+              "Imprimir lo que pasó antes de una arritmia"
+            ],
+            [
+              "Alarma de frecuencia",
+              "Avisar de frecuencia muy alta o muy baja"
+            ],
+            [
+              "Estación central",
+              "Vigilar a varios pacientes de la UCI"
+            ],
+            [
+              "Monitor Holter",
+              "Registrar arritmias poco frecuentes en la vida diaria"
+            ]
+          ],
+          "explain": "Algunos registradores son tan pequeños que se implantan bajo la piel."
+        },
+        {
+          "id": "u7-l4-e8",
+          "type": "true_false",
+          "concept": "monitores-cardiacos",
+          "source": "§7.9",
+          "statement": "Un monitor puede detectar un electrodo suelto inyectando una pequeña corriente constante y vigilando el voltaje entre electrodos.",
+          "answer": true,
+          "explain": "Si el gel se seca o el electrodo se cae, la resistencia sube y el voltaje lleva al amplificador a saturación."
+        },
+        {
+          "id": "u7-l4-e9",
+          "type": "multiple_choice",
+          "concept": "biotelemetria",
+          "source": "§7.10",
+          "prompt": "En la práctica, ¿a qué ritmo se muestrea una señal para transmitirla por telemetría?",
+          "options": [
+            "Al menos 5 veces su frecuencia más alta",
+            "Exactamente igual a su frecuencia más alta",
+            "La mitad de su frecuencia más alta",
+            "Una vez por segundo"
+          ],
+          "answer": 0,
+          "explain": "La teoría pide 2 veces (Nyquist); en la práctica se usan 5 o más."
+        },
+        {
+          "id": "u7-l4-e10",
+          "type": "true_false",
+          "concept": "biotelemetria",
+          "source": "§7.10",
+          "statement": "La radiotelemetría da un aislamiento ideal del paciente y es totalmente inmune al ruido.",
+          "answer": false,
+          "explain": "Aísla al paciente, pero otras señales de frecuencia parecida pueden interferir, y una mala orientación de antenas corta la señal."
+        }
+      ]
+    }
+  ]
+}

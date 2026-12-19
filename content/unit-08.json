@@ -1,0 +1,533 @@
+{
+  "id": "u8",
+  "lessons": [
+    {
+      "id": "u8-l1",
+      "title": "Gases en sangre y equilibrio ácido–base",
+      "source": "§8.1–8.2",
+      "exercises": [
+        {
+          "id": "u8-l1-e1",
+          "type": "true_false",
+          "concept": "punto-de-atencion",
+          "source": "§8",
+          "statement": "Analizar la sangre en un laboratorio central da valores con retraso: pasan 30 minutos o más entre la toma y el resultado.",
+          "answer": true,
+          "explain": "Por eso se descentraliza el análisis hacia el quirófano, la UCI o la diálisis."
+        },
+        {
+          "id": "u8-l1-e2",
+          "type": "multiple_choice",
+          "concept": "oxigeno-sangre",
+          "source": "§8.1",
+          "prompt": "¿Qué parte del oxígeno de la sangre va unida a la hemoglobina?",
+          "options": [
+            "≈ 98 %",
+            "≈ 50 %",
+            "≈ 2 %",
+            "≈ 75 %"
+          ],
+          "answer": 0,
+          "explain": "El 2 % restante va disuelto en el plasma; la saturación So₂ es la fracción de Hb que lleva O₂."
+        },
+        {
+          "id": "u8-l1-e3",
+          "type": "match_pairs",
+          "concept": "valores-gases",
+          "source": "§8.1",
+          "prompt": "Une cada variable con su rango normal en sangre arterial de adulto joven.",
+          "pairs": [
+            [
+              "Po₂",
+              "90 a 100 mmHg"
+            ],
+            [
+              "Pco₂",
+              "35 a 40 mmHg"
+            ],
+            [
+              "pH",
+              "7,38 a 7,44"
+            ],
+            [
+              "Glucosa en ayunas",
+              "80 a 90 mg/100 ml"
+            ]
+          ],
+          "explain": "Por la forma sigmoide de la curva de disociación, con Po₂ de 60 mmHg la saturación aún es de un 85 %."
+        },
+        {
+          "id": "u8-l1-e4",
+          "type": "match_pairs",
+          "concept": "acido-base",
+          "source": "§8.1–8.2",
+          "prompt": "Une cada trastorno ácido–base con su patrón.",
+          "pairs": [
+            [
+              "Acidosis respiratoria",
+              "pH bajo y Pco₂ alta"
+            ],
+            [
+              "Alcalosis respiratoria",
+              "pH alto y Pco₂ baja"
+            ],
+            [
+              "Acidosis metabólica",
+              "pH bajo y bicarbonato bajo"
+            ],
+            [
+              "Alcalosis metabólica",
+              "pH alto y bicarbonato alto"
+            ]
+          ],
+          "explain": "En los trastornos respiratorios lo primario es la Pco₂; en los metabólicos, el bicarbonato."
+        },
+        {
+          "id": "u8-l1-e5",
+          "type": "fill_blank",
+          "concept": "henderson-hasselbalch",
+          "source": "§8.2",
+          "prompt": "Según Henderson–Hasselbalch, si sube el bicarbonato el pH ___.",
+          "answers": [
+            "sube",
+            "aumenta"
+          ],
+          "explain": "pH = 6,1 + log([HCO₃⁻] / (0,03 · Pco₂)). Si sube la Pco₂, el pH baja."
+        },
+        {
+          "id": "u8-l1-e6",
+          "type": "multiple_choice",
+          "concept": "electrodo-ph",
+          "source": "§8.2",
+          "prompt": "¿Cuánto cambia el voltaje de un electrodo de vidrio para pH por cada unidad de pH?",
+          "options": [
+            "≈ 60 mV",
+            "≈ 1 mV",
+            "≈ 1 V",
+            "≈ 600 mV"
+          ],
+          "answer": 0,
+          "explain": "Lo dice la ecuación de Nernst: 59,13 mV a 25 °C, algo más a 37 °C. De pH 6 a 8 son unos 118 mV."
+        },
+        {
+          "id": "u8-l1-e7",
+          "type": "true_false",
+          "concept": "electrodo-ph",
+          "source": "§8.2",
+          "statement": "El electrodo de pH tiene impedancia interna baja, así que sirve cualquier amplificador.",
+          "answer": false,
+          "explain": "Su impedancia es de 10 a 100 MΩ; necesita un amplificador con entrada FET de corriente de polarización mínima."
+        },
+        {
+          "id": "u8-l1-e8",
+          "type": "multiple_choice",
+          "concept": "electrodo-pco2",
+          "source": "§8.2",
+          "prompt": "¿Cómo funciona el electrodo de Pco₂ de Severinghaus?",
+          "options": [
+            "Un electrodo de pH detrás de una membrana que solo deja pasar CO₂",
+            "Un cátodo de platino que consume CO₂",
+            "Una fibra óptica con fenol rojo",
+            "Un termistor calentado"
+          ],
+          "answer": 0,
+          "explain": "El CO₂ que cruza cambia el pH de una solución de bicarbonato; el pH es lineal con −log Pco₂ entre 10 y 90 mmHg."
+        },
+        {
+          "id": "u8-l1-e9",
+          "type": "true_false",
+          "concept": "electrodo-ph",
+          "source": "§8.2",
+          "statement": "Como el voltaje del electrodo de pH depende de la temperatura, los equipos la compensan y se calibran con soluciones de pH conocido.",
+          "answer": true,
+          "explain": "La temperatura aparece directamente en la ecuación de Nernst."
+        }
+      ]
+    },
+    {
+      "id": "u8-l2",
+      "title": "Electrodo de Clark y sensores ópticos",
+      "source": "§8.2–8.3",
+      "exercises": [
+        {
+          "id": "u8-l2-e1",
+          "type": "multiple_choice",
+          "concept": "electrodo-po2",
+          "source": "§8.2",
+          "prompt": "En el electrodo de Clark para Po₂, ¿qué es proporcional a la Po₂?",
+          "options": [
+            "La corriente entre el cátodo de platino y el ánodo de Ag/AgCl",
+            "El voltaje de circuito abierto",
+            "La temperatura",
+            "El pH"
+          ],
+          "answer": 0,
+          "explain": "Necesita una polarización de 600 a 800 mV; da unos 10 nA por mmHg a 37 °C."
+        },
+        {
+          "id": "u8-l2-e2",
+          "type": "true_false",
+          "concept": "electrodo-po2",
+          "source": "§8.2",
+          "statement": "El electrodo de Po₂ consume oxígeno, así que agitar la muestra hace que la lectura suba.",
+          "answer": true,
+          "explain": "Es el artefacto de agitación: llega solución no empobrecida a la membrana. Se espera a un equilibrio sin movimiento."
+        },
+        {
+          "id": "u8-l2-e3",
+          "type": "fill_blank",
+          "concept": "electrodo-po2",
+          "source": "§8.2",
+          "prompt": "Para que la relación entre Po₂ y corriente sea lineal, la temperatura del electrodo se controla a ±___ °C.",
+          "answers": [
+            "0,1",
+            "0.1"
+          ],
+          "explain": "La reacción es muy sensible a la temperatura; los analizadores usan calefacción electrónica de precisión."
+        },
+        {
+          "id": "u8-l2-e4",
+          "type": "multiple_choice",
+          "concept": "electrodo-po2",
+          "source": "§8.2",
+          "prompt": "¿Qué compromiso hay al elegir la membrana del electrodo de Po₂?",
+          "options": [
+            "Más permeable da respuesta más rápida pero consume más O₂",
+            "Más gruesa da más corriente",
+            "Más delgada es más lenta",
+            "No influye en nada"
+          ],
+          "answer": 0,
+          "explain": "El polipropileno es menos permeable que el teflón; las membranas gruesas alargan la respuesta y dan menos corriente."
+        },
+        {
+          "id": "u8-l2-e5",
+          "type": "match_pairs",
+          "concept": "optodos",
+          "source": "§8.3",
+          "prompt": "Une cada rasgo de los sensores de fibra óptica con su categoría.",
+          "pairs": [
+            [
+              "Sin riesgo eléctrico para el paciente",
+              "Ventaja"
+            ],
+            [
+              "Inmunes a la interferencia eléctrica",
+              "Ventaja de blindaje"
+            ],
+            [
+              "Sensibles a la luz ambiente",
+              "Limitación"
+            ],
+            [
+              "Necesitan transferencia de masa entre fases",
+              "Limitación de tiempo de respuesta"
+            ]
+          ],
+          "explain": "A estos sensores químicos ópticos se les llama optodos, por analogía con los electrodos."
+        },
+        {
+          "id": "u8-l2-e6",
+          "type": "multiple_choice",
+          "concept": "oximetria-fibra",
+          "source": "§8.3",
+          "prompt": "¿Por qué la oximetría con fibra usa 805 nm como segunda longitud de onda?",
+          "options": [
+            "Es el punto isosbéstico: Hb y HbO₂ absorben igual",
+            "Es la que más absorbe el agua",
+            "Es luz visible verde",
+            "Es la del láser de CO₂"
+          ],
+          "answer": 0,
+          "explain": "La primera, 660 nm, es donde más difieren Hb y HbO₂; la razón entre ambas da la saturación."
+        },
+        {
+          "id": "u8-l2-e7",
+          "type": "true_false",
+          "concept": "ph-optico",
+          "source": "§8.3",
+          "statement": "En el sensor óptico de pH con rojo fenol, la luz roja sirve de referencia porque no cambia con el pH.",
+          "answer": true,
+          "explain": "La verde sí varía. Dividir verde entre roja cancela cambios del sistema óptico, como curvaturas de la fibra: es el principio ratiométrico."
+        },
+        {
+          "id": "u8-l2-e8",
+          "type": "fill_blank",
+          "concept": "po2-optico",
+          "source": "§8.3",
+          "prompt": "El sensor óptico de Po₂ se basa en que el oxígeno ___ la fluorescencia de ciertos colorantes.",
+          "answers": [
+            "apaga",
+            "extingue",
+            "atenua",
+            "atenúa"
+          ],
+          "explain": "Es la extinción (quenching): a más O₂, menos fluorescencia."
+        },
+        {
+          "id": "u8-l2-e9",
+          "type": "true_false",
+          "concept": "sonda-intravascular",
+          "source": "§8.3",
+          "statement": "Los sensores de fluorescencia intravasculares son de equilibrio: un trombo sobre la sonda alarga la respuesta pero no cambia el valor final.",
+          "answer": true,
+          "explain": "Aun así se une heparina a la superficie para evitar coágulos que bloqueen el catéter."
+        }
+      ]
+    },
+    {
+      "id": "u8-l3",
+      "title": "ISFET y monitoreo no invasivo",
+      "source": "§8.4–8.6",
+      "exercises": [
+        {
+          "id": "u8-l3-e1",
+          "type": "multiple_choice",
+          "concept": "isfet",
+          "source": "§8.4",
+          "prompt": "¿Qué es un ISFET?",
+          "options": [
+            "Un MOSFET cuya compuerta metálica se reemplaza por una membrana selectiva a iones",
+            "Un termistor de silicio",
+            "Una fibra óptica con colorante",
+            "Un electrodo de Clark miniatura"
+          ],
+          "answer": 0,
+          "explain": "La concentración iónica de la solución modula la corriente del transistor."
+        },
+        {
+          "id": "u8-l3-e2",
+          "type": "true_false",
+          "concept": "isfet",
+          "source": "§8.4",
+          "statement": "El principal reto de los ISFET es encapsularlos bien, porque el vapor de agua deteriora sus características eléctricas.",
+          "answer": true,
+          "explain": "A cambio, se fabrican como circuitos integrados, son baratos y pueden llevar varios sensores en un solo chip."
+        },
+        {
+          "id": "u8-l3-e3",
+          "type": "multiple_choice",
+          "concept": "imfet",
+          "source": "§8.5",
+          "prompt": "¿En qué se diferencia un IMFET de un ISFET?",
+          "options": [
+            "Detecta una reacción antígeno–anticuerpo en una interfaz polarizada",
+            "Mide temperatura",
+            "No usa transistor",
+            "Mide luz"
+          ],
+          "answer": 0,
+          "explain": "En el IMFET las especies cargadas no cruzan la membrana; en el ISFET hay intercambio de iones."
+        },
+        {
+          "id": "u8-l3-e4",
+          "type": "multiple_choice",
+          "concept": "oximetria-pulso",
+          "source": "§8.6",
+          "prompt": "¿En qué parte de la señal se basa el oxímetro de pulso?",
+          "options": [
+            "En la componente alterna, pulsátil, de la luz transmitida",
+            "En la luz media constante",
+            "En la temperatura de la piel",
+            "En el voltaje de la piel"
+          ],
+          "answer": 0,
+          "explain": "Así separa la sangre arterial del tejido y la sangre venosa, que no pulsan."
+        },
+        {
+          "id": "u8-l3-e5",
+          "type": "match_pairs",
+          "concept": "oximetria-pulso",
+          "source": "§8.6",
+          "prompt": "Une cada elemento del oxímetro de pulso con su papel.",
+          "pairs": [
+            [
+              "Luz roja (≈ 660 nm)",
+              "La absorbe más la hemoglobina reducida"
+            ],
+            [
+              "Luz infrarroja (≈ 940 nm)",
+              "La absorbe más la oxihemoglobina"
+            ],
+            [
+              "Modo de transmisión",
+              "Fuente y detector enfrentados, con el dedo en medio"
+            ],
+            [
+              "Modo de reflectancia",
+              "Fuente y detector juntos; sirve en frente o pecho"
+            ]
+          ],
+          "explain": "La exactitud es de un 2,5 % para saturaciones de 50 a 100 %."
+        },
+        {
+          "id": "u8-l3-e6",
+          "type": "true_false",
+          "concept": "tcpo2",
+          "source": "§8.6",
+          "statement": "El sensor de Po₂ transcutáneo calienta la piel para que su Po₂ se acerque a la arterial.",
+          "answer": true,
+          "explain": "El calor aumenta la difusión por el estrato córneo y dilata los capilares. Funciona mejor en neonatos por su piel delgada."
+        },
+        {
+          "id": "u8-l3-e7",
+          "type": "fill_blank",
+          "concept": "tcpo2",
+          "source": "§8.6",
+          "prompt": "Si se rompe el sello del sensor transcutáneo, queda expuesto al aire y marca unos ___ mmHg.",
+          "answers": [
+            "155"
+          ],
+          "explain": "Es la Po₂ del aire, muy por encima de los valores fisiológicos."
+        },
+        {
+          "id": "u8-l3-e8",
+          "type": "true_false",
+          "concept": "tcpco2",
+          "source": "§8.6",
+          "statement": "En adultos, la Pco₂ transcutánea es más fiable que la Po₂ transcutánea porque depende menos del flujo de sangre en la piel.",
+          "answer": true,
+          "explain": "Usa el principio de Stow–Severinghaus y lee algo más alto que la Pco₂ de la sangre."
+        },
+        {
+          "id": "u8-l3-e9",
+          "type": "multiple_choice",
+          "concept": "tcpco2",
+          "source": "§8.6",
+          "prompt": "¿Por qué la Pco₂ transcutánea sale más alta que la arterial?",
+          "options": [
+            "El calor y el metabolismo de la piel añaden CO₂",
+            "El sensor genera CO₂",
+            "La piel absorbe CO₂ del aire",
+            "Por error de calibración"
+          ],
+          "answer": 0,
+          "explain": "Calentar baja la solubilidad del CO₂, acelera el metabolismo local y aumenta la difusión."
+        }
+      ]
+    },
+    {
+      "id": "u8-l4",
+      "title": "Glucosa, narices electrónicas y chips",
+      "source": "§8.7–8.9",
+      "exercises": [
+        {
+          "id": "u8-l4-e1",
+          "type": "multiple_choice",
+          "concept": "glucosa-tiras",
+          "source": "§8.7",
+          "prompt": "¿En qué enzima se basan la mayoría de las tiras de glucosa?",
+          "options": [
+            "Glucosa oxidasa",
+            "Anhidrasa carbónica",
+            "Ureasa",
+            "Lactasa"
+          ],
+          "answer": 0,
+          "explain": "La reacción consume O₂ y produce peróxido de hidrógeno; se lee por color o electroquímicamente."
+        },
+        {
+          "id": "u8-l4-e2",
+          "type": "true_false",
+          "concept": "electrodo-enzimatico",
+          "source": "§8.7",
+          "statement": "Un electrodo enzimático de glucosa con un solo electrodo de O₂ responde tanto a la glucosa como al oxígeno disponible.",
+          "answer": true,
+          "explain": "Por eso se propuso usar dos electrodos de O₂, uno con enzima y otro sin ella, y restar."
+        },
+        {
+          "id": "u8-l4-e3",
+          "type": "multiple_choice",
+          "concept": "electrodo-enzimatico",
+          "source": "§8.7",
+          "prompt": "¿Cuál es el principal problema de los sensores enzimáticos de glucosa implantables?",
+          "options": [
+            "La inestabilidad de la enzima y el ensuciamiento de la membrana",
+            "Que miden demasiado rápido",
+            "Que no usan corriente",
+            "Que solo miden en orina"
+          ],
+          "answer": 0,
+          "explain": "Por eso la mayoría funciona bien solo poco tiempo; hacen falta membranas más selectivas y biocompatibles."
+        },
+        {
+          "id": "u8-l4-e4",
+          "type": "fill_blank",
+          "concept": "electrodo-enzimatico",
+          "source": "§8.7",
+          "prompt": "Para evitar la polarización del sistema de dos electrodos se usa un sistema de ___ electrodos: de trabajo, de referencia y contraelectrodo.",
+          "answers": [
+            "tres",
+            "3"
+          ],
+          "explain": "Así la corriente no pasa por el electrodo de referencia y su potencial se mantiene estable."
+        },
+        {
+          "id": "u8-l4-e5",
+          "type": "multiple_choice",
+          "concept": "glucosa-infrarroja",
+          "source": "§8.7",
+          "prompt": "¿Qué dificulta medir glucosa en sangre con espectroscopia infrarroja?",
+          "options": [
+            "El agua absorbe mucho en el IR y la glucosa está en baja concentración",
+            "La glucosa no absorbe infrarrojo",
+            "La sangre es transparente",
+            "El láser destruye la glucosa"
+          ],
+          "answer": 0,
+          "explain": "Se usan fuentes potentes en la longitud de onda adecuada, como el láser de CO₂."
+        },
+        {
+          "id": "u8-l4-e6",
+          "type": "true_false",
+          "concept": "glucosa-afinidad",
+          "source": "§8.7",
+          "statement": "El sensor de afinidad para glucosa usa fluorescencia y un principio parecido al de los radioinmunoensayos.",
+          "answer": true,
+          "explain": "La glucosa compite con una molécula marcada por los sitios de unión; al subir la glucosa, cambia la fluorescencia detectada."
+        },
+        {
+          "id": "u8-l4-e7",
+          "type": "multiple_choice",
+          "concept": "nariz-electronica",
+          "source": "§8.8",
+          "prompt": "¿Cómo distingue olores una nariz electrónica?",
+          "options": [
+            "Con un arreglo de 10 a 50 sensores y reconocimiento de patrones",
+            "Con un solo sensor muy selectivo",
+            "Midiendo la temperatura del aliento",
+            "Con un espectrómetro de masas"
+          ],
+          "answer": 0,
+          "explain": "El aliento dulce puede delatar diabetes; un alcoholímetro, en cambio, detecta un solo compuesto."
+        },
+        {
+          "id": "u8-l4-e8",
+          "type": "match_pairs",
+          "concept": "lab-on-chip",
+          "source": "§8.9",
+          "prompt": "Une cada rasgo del laboratorio en un chip con su explicación.",
+          "pairs": [
+            [
+              "Volúmenes mínimos",
+              "Maneja menos de picolitros de fluido"
+            ],
+            [
+              "Respuesta rápida",
+              "Distancias de difusión cortas"
+            ],
+            [
+              "Fabricación",
+              "Fotolitografía y técnicas MEMS"
+            ],
+            [
+              "Flujo pasivo",
+              "Gotas de distinto tamaño mueven el fluido sin bomba"
+            ]
+          ],
+          "explain": "Se han demostrado PCR en tiempo real, inmunoensayos y detección de bacterias, virus y cáncer."
+        }
+      ]
+    }
+  ]
+}

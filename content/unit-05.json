@@ -1,0 +1,623 @@
+{
+  "id": "u5",
+  "lessons": [
+    {
+      "id": "u5-l1",
+      "title": "La célula excitable",
+      "source": "§5.1–5.2",
+      "exercises": [
+        {
+          "id": "u5-l1-e1",
+          "type": "multiple_choice",
+          "concept": "potencial-reposo",
+          "source": "§5.1",
+          "prompt": "¿En qué rango está el potencial de reposo de una célula excitable (interior respecto al exterior)?",
+          "options": [
+            "−40 a −90 mV",
+            "+40 a +90 mV",
+            "−1 a −5 V",
+            "0 mV"
+          ],
+          "answer": 0,
+          "explain": "El interior es negativo. La membrana mide apenas 7 a 15 nm de grosor."
+        },
+        {
+          "id": "u5-l1-e2",
+          "type": "true_false",
+          "concept": "potencial-reposo",
+          "source": "§5.1",
+          "statement": "En reposo, la membrana es mucho más permeable al K⁺ que al Na⁺.",
+          "answer": true,
+          "explain": "PK es unas 50 a 100 veces mayor que PNa. Por eso el reposo queda cerca del potencial de equilibrio del potasio."
+        },
+        {
+          "id": "u5-l1-e3",
+          "type": "fill_blank",
+          "concept": "nernst",
+          "source": "§5.1",
+          "prompt": "La ecuación de ___ da el potencial de equilibrio de un solo ion a partir de sus concentraciones dentro y fuera.",
+          "answers": [
+            "nernst"
+          ],
+          "explain": "A 37 °C, para un ion monovalente, son unos 61 mV por cada década de diferencia de concentración."
+        },
+        {
+          "id": "u5-l1-e4",
+          "type": "multiple_choice",
+          "concept": "goldman",
+          "source": "§5.1",
+          "prompt": "¿Qué añade la ecuación de Goldman–Hodgkin–Katz frente a la de Nernst?",
+          "options": [
+            "Combina varios iones pesando cada uno por su permeabilidad",
+            "Incluye la temperatura",
+            "Calcula la velocidad de conducción",
+            "Mide la capacitancia de la membrana"
+          ],
+          "answer": 0,
+          "explain": "Da el potencial de reposo cuando la corriente neta es cero, con K⁺, Na⁺ y Cl⁻ a la vez."
+        },
+        {
+          "id": "u5-l1-e5",
+          "type": "multiple_choice",
+          "concept": "bomba-na-k",
+          "source": "§5.1",
+          "prompt": "¿Qué hace la bomba de sodio–potasio?",
+          "options": [
+            "Saca Na⁺ y mete K⁺ contra sus gradientes, gastando energía",
+            "Deja pasar Na⁺ libremente",
+            "Genera el potencial de acción",
+            "Bloquea el K⁺"
+          ],
+          "answer": 0,
+          "explain": "El transporte activo mantiene el desequilibrio iónico estable entre dentro y fuera."
+        },
+        {
+          "id": "u5-l1-e6",
+          "type": "true_false",
+          "concept": "potencial-accion",
+          "source": "§5.1",
+          "statement": "El potencial de acción es «todo o nada»: si el estímulo supera el umbral, la respuesta tiene siempre la misma forma.",
+          "answer": true,
+          "explain": "Al despolarizar, sube mucho y rápido la conductancia al Na⁺; luego la gK retrasada repolariza la membrana."
+        },
+        {
+          "id": "u5-l1-e7",
+          "type": "match_pairs",
+          "concept": "potencial-accion",
+          "source": "§5.1",
+          "prompt": "Une cada fenómeno con su causa.",
+          "pairs": [
+            [
+              "Subida rápida",
+              "Aumento breve de la conductancia al Na⁺"
+            ],
+            [
+              "Repolarización",
+              "Aumento retrasado de la conductancia al K⁺"
+            ],
+            [
+              "Periodo refractario absoluto",
+              "Ningún estímulo puede disparar otro potencial"
+            ],
+            [
+              "Periodo refractario relativo",
+              "Hace falta un estímulo más fuerte de lo normal"
+            ]
+          ],
+          "explain": "Los datos de gNa y gK vienen de experimentos de pinza de voltaje en el axón gigante de calamar."
+        },
+        {
+          "id": "u5-l1-e8",
+          "type": "fill_blank",
+          "concept": "conduccion-saltatoria",
+          "source": "§5.1",
+          "prompt": "En las fibras mielinizadas el potencial de acción salta de un nodo de ___ al siguiente.",
+          "answers": [
+            "ranvier"
+          ],
+          "explain": "Se llama conducción saltatoria; es mucho más rápida que en una fibra sin mielina."
+        },
+        {
+          "id": "u5-l1-e9",
+          "type": "true_false",
+          "concept": "conductor-volumen",
+          "source": "§5.2",
+          "statement": "Si aumenta la resistividad del medio que rodea una fibra activa, el potencial extracelular medido crece.",
+          "answer": true,
+          "explain": "La célula activa se comporta como fuente de corriente constante: más resistencia de carga da más voltaje."
+        }
+      ]
+    },
+    {
+      "id": "u5-l2",
+      "title": "Nervio y músculo",
+      "source": "§5.3–5.5",
+      "exercises": [
+        {
+          "id": "u5-l2-e1",
+          "type": "match_pairs",
+          "concept": "arco-reflejo",
+          "source": "§5.3",
+          "prompt": "Une cada parte del arco reflejo con su función.",
+          "pairs": [
+            [
+              "Órgano sensorial",
+              "Detecta el estímulo"
+            ],
+            [
+              "Nervio sensorial",
+              "Lleva la señal hacia la médula"
+            ],
+            [
+              "Sinapsis en la médula",
+              "Pasa la señal a la neurona motora"
+            ],
+            [
+              "Nervio motor",
+              "Lleva la orden al músculo"
+            ]
+          ],
+          "explain": "El ejemplo más simple es el reflejo rotuliano: el golpe estira los husos musculares."
+        },
+        {
+          "id": "u5-l2-e2",
+          "type": "multiple_choice",
+          "concept": "velocidad-conduccion",
+          "source": "§5.4",
+          "prompt": "¿Cómo se mide la velocidad de conducción de un nervio motor?",
+          "options": [
+            "Estimulando en dos puntos y dividiendo la distancia entre la diferencia de latencias",
+            "Midiendo la amplitud del EMG",
+            "Con un solo estímulo muy largo",
+            "Contando los latidos"
+          ],
+          "answer": 0,
+          "explain": "Restar las latencias elimina el retardo de la unión neuromuscular y del músculo."
+        },
+        {
+          "id": "u5-l2-e3",
+          "type": "multiple_choice",
+          "concept": "electroneurograma",
+          "source": "§5.4",
+          "prompt": "¿De qué orden de magnitud es un ENG sensorial medido en la superficie?",
+          "options": [
+            "≈ 10 μV",
+            "≈ 10 mV",
+            "≈ 1 V",
+            "≈ 100 mV"
+          ],
+          "answer": 0,
+          "explain": "Es tan pequeño que la interferencia de la red molesta; se usan amplificadores de alta CMRR y promediado."
+        },
+        {
+          "id": "u5-l2-e4",
+          "type": "true_false",
+          "concept": "electroneurograma",
+          "source": "§5.4",
+          "statement": "Para estimular un nervio sensorial sin provocar contracciones se usa un pulso breve e intenso, de unos 100 V y 100 a 300 μs.",
+          "answer": true,
+          "explain": "Así se excitan las fibras sensoriales grandes y rápidas, y no las pequeñas de dolor."
+        },
+        {
+          "id": "u5-l2-e5",
+          "type": "fill_blank",
+          "concept": "onda-h",
+          "source": "§5.4",
+          "prompt": "La respuesta refleja tardía que aparece con estímulos débiles en el nervio tibial posterior se llama onda ___.",
+          "answers": [
+            "h"
+          ],
+          "explain": "La descubrió Hoffmann. Con estímulos fuertes desaparece y solo queda la onda M directa."
+        },
+        {
+          "id": "u5-l2-e6",
+          "type": "multiple_choice",
+          "concept": "unidad-motora",
+          "source": "§5.5",
+          "prompt": "¿Qué es una unidad motora?",
+          "options": [
+            "Una fibra nerviosa motora y todas las fibras musculares que inerva",
+            "Un solo sarcómero",
+            "Un electrodo de aguja",
+            "Un grupo de neuronas sensoriales"
+          ],
+          "answer": 0,
+          "explain": "Es la unidad más pequeña que se activa voluntariamente; todas sus fibras se activan a la vez."
+        },
+        {
+          "id": "u5-l2-e7",
+          "type": "true_false",
+          "concept": "electromiograma",
+          "source": "§5.5",
+          "statement": "Los electrodos de superficie sirven para registrar unidades motoras individuales de músculos profundos.",
+          "answer": false,
+          "explain": "Solo captan músculos superficiales y promedian un área amplia. Para músculos profundos se usan electrodos de inserción."
+        },
+        {
+          "id": "u5-l2-e8",
+          "type": "multiple_choice",
+          "concept": "electromiograma",
+          "source": "§5.5",
+          "prompt": "¿Por qué los potenciales del músculo son mucho mayores que los del nervio?",
+          "options": [
+            "Las fibras musculares son más grandes y tienen más membrana activa",
+            "El músculo tiene más sodio",
+            "El nervio no conduce",
+            "Los electrodos del músculo amplifican"
+          ],
+          "answer": 0,
+          "explain": "Una fibra muscular mide unos 70 μm de diámetro; una nerviosa mielinizada, de 2 a 20 μm."
+        }
+      ]
+    },
+    {
+      "id": "u5-l3",
+      "title": "El corazón y el ECG",
+      "source": "§5.6",
+      "exercises": [
+        {
+          "id": "u5-l3-e1",
+          "type": "match_pairs",
+          "concept": "ondas-ecg",
+          "source": "§5.6",
+          "prompt": "Une cada onda del ECG con lo que la produce.",
+          "pairs": [
+            [
+              "Onda P",
+              "Despolarización auricular"
+            ],
+            [
+              "Complejo QRS",
+              "Despolarización ventricular"
+            ],
+            [
+              "Onda T",
+              "Repolarización ventricular"
+            ],
+            [
+              "Intervalo P–R",
+              "Retardo en el nodo AV"
+            ]
+          ],
+          "explain": "La repolarización auricular queda tapada por el QRS."
+        },
+        {
+          "id": "u5-l3-e2",
+          "type": "true_false",
+          "concept": "corazon",
+          "source": "§5.6",
+          "statement": "La pared del ventrículo izquierdo es 2,5 a 3 veces más gruesa que la del derecho.",
+          "answer": true,
+          "explain": "Por eso la mayor parte de la masa que genera el ECG es del ventrículo izquierdo y el tabique."
+        },
+        {
+          "id": "u5-l3-e3",
+          "type": "multiple_choice",
+          "concept": "accion-cardiaca",
+          "source": "§5.6",
+          "prompt": "¿Qué distingue al potencial de acción de una célula ventricular del de un nervio?",
+          "options": [
+            "Una meseta despolarizada de 200 a 300 ms",
+            "No tiene fase de subida",
+            "Es positivo en reposo",
+            "Dura menos de 1 ms"
+          ],
+          "answer": 0,
+          "explain": "Reposo ≈ −85 mV, subida de más de 150 V/s, meseta larga y repolarización final."
+        },
+        {
+          "id": "u5-l3-e4",
+          "type": "fill_blank",
+          "concept": "ritmo-cardiaco",
+          "source": "§5.6",
+          "prompt": "Cada latido normal se origina en el nodo ___.",
+          "answers": [
+            "sinoauricular",
+            "sa",
+            "sinusal",
+            "sinoatrial"
+          ],
+          "explain": "La frecuencia normal ronda 70 lpm; bajo 60 es bradicardia y alta, por ejercicio o fiebre, taquicardia."
+        },
+        {
+          "id": "u5-l3-e5",
+          "type": "multiple_choice",
+          "concept": "equivalente-dipolo",
+          "source": "§5.6",
+          "prompt": "En el modelo clásico del ECG, ¿cómo se representa la actividad del corazón en cada instante?",
+          "options": [
+            "Como un dipolo de corriente neto en su centro eléctrico",
+            "Como una carga puntual fija",
+            "Como una pila de 9 V",
+            "Como una resistencia variable"
+          ],
+          "answer": 0,
+          "explain": "Una derivación escalar mide la diferencia de potencial entre dos puntos del cuerpo en el tiempo."
+        },
+        {
+          "id": "u5-l3-e6",
+          "type": "true_false",
+          "concept": "activacion-ventricular",
+          "source": "§5.6",
+          "statement": "La activación ventricular avanza desde el endocardio hacia el exterior del corazón.",
+          "answer": true,
+          "explain": "Se mapea con electrodos insertados y líneas isócronas de llegada de la activación."
+        },
+        {
+          "id": "u5-l3-e7",
+          "type": "true_false",
+          "concept": "isquemia",
+          "source": "§5.6",
+          "statement": "En la isquemia, la célula cardíaca gana K⁺ y pierde Na⁺.",
+          "answer": false,
+          "explain": "Es al revés: pierde K⁺ y gana Na⁺, Ca²⁺ y H⁺; la membrana se despolariza y el potencial de acción se achica."
+        }
+      ]
+    },
+    {
+      "id": "u5-l4",
+      "title": "Arritmias, retina y ojo",
+      "source": "§5.6–5.7",
+      "exercises": [
+        {
+          "id": "u5-l4-e1",
+          "type": "match_pairs",
+          "concept": "bloqueos",
+          "source": "§5.6",
+          "prompt": "Une cada trastorno de conducción con su señal en el ECG.",
+          "pairs": [
+            [
+              "Bloqueo de primer grado",
+              "P–R prolongado, todas las P conducen"
+            ],
+            [
+              "Bloqueo de tercer grado",
+              "Aurículas y ventrículos laten por separado"
+            ],
+            [
+              "Wenckebach",
+              "El P–R se alarga hasta que falla un latido"
+            ],
+            [
+              "Bloqueo de rama",
+              "QRS ancho y deformado con frecuencia normal"
+            ]
+          ],
+          "explain": "En el bloqueo completo, los ventrículos siguen su ritmo idioventricular lento."
+        },
+        {
+          "id": "u5-l4-e2",
+          "type": "multiple_choice",
+          "concept": "bloqueos",
+          "source": "§5.6",
+          "prompt": "En un bloqueo completo, ¿a qué ritmo laten los ventrículos por su cuenta?",
+          "options": [
+            "30 a 45 lpm",
+            "70 a 80 lpm",
+            "100 a 120 lpm",
+            "5 a 10 lpm"
+          ],
+          "answer": 0,
+          "explain": "Es el ritmo idioventricular; las aurículas siguen al ritmo sinusal normal."
+        },
+        {
+          "id": "u5-l4-e3",
+          "type": "fill_blank",
+          "concept": "foco-ectopico",
+          "source": "§5.6",
+          "prompt": "Una zona irritable del miocardio que dispara por su cuenta se llama foco ___.",
+          "answers": [
+            "ectopico",
+            "ectópico"
+          ],
+          "explain": "Si dispara una vez da un latido prematuro; si dispara rápido y seguido, una taquicardia."
+        },
+        {
+          "id": "u5-l4-e4",
+          "type": "multiple_choice",
+          "concept": "extrasistole",
+          "source": "§5.6",
+          "prompt": "¿Cuál de estos rasgos NO identifica a una extrasístole ventricular (PVC)?",
+          "options": [
+            "Su QRS es más estrecho de lo normal",
+            "Llega antes de tiempo",
+            "El latido siguiente llega a su hora",
+            "Su QRS dura más de 80 ms"
+          ],
+          "answer": 0,
+          "explain": "Un algoritmo puede contarlas comparando el ancho del QRS y el intervalo R–R con sus promedios."
+        },
+        {
+          "id": "u5-l4-e5",
+          "type": "true_false",
+          "concept": "reentrada",
+          "source": "§5.6",
+          "statement": "La reentrada necesita una zona de conducción lenta, que deja recuperarse al tejido vecino y volver a excitarlo.",
+          "answer": true,
+          "explain": "Si el circuito es intermitente da extrasístoles; si es continuo, taquicardia o fibrilación."
+        },
+        {
+          "id": "u5-l4-e6",
+          "type": "multiple_choice",
+          "concept": "electrorretinograma",
+          "source": "§5.7",
+          "prompt": "¿Qué es el ERG?",
+          "options": [
+            "La secuencia de potenciales que da la retina ante un destello",
+            "El registro del movimiento de los ojos",
+            "El EEG de la corteza visual",
+            "La presión intraocular"
+          ],
+          "answer": 0,
+          "explain": "Es un registro objetivo de la función retiniana que no depende del nervio óptico."
+        },
+        {
+          "id": "u5-l4-e7",
+          "type": "true_false",
+          "concept": "electrooculograma",
+          "source": "§5.7",
+          "statement": "A diferencia de otros biopotenciales, el EOG necesita un amplificador de continua.",
+          "answer": true,
+          "explain": "Mide el potencial fijo córneo-retiniano según hacia dónde mira el ojo; usa electrodos Ag/AgCl para evitar la deriva."
+        },
+        {
+          "id": "u5-l4-e8",
+          "type": "multiple_choice",
+          "concept": "electrooculograma",
+          "source": "§5.7",
+          "prompt": "¿Para qué se usa con frecuencia el EOG?",
+          "options": [
+            "Registrar movimientos oculares en estudios del sueño",
+            "Medir la agudeza visual",
+            "Detectar cataratas",
+            "Medir la glucosa"
+          ],
+          "answer": 0,
+          "explain": "También en lactantes y niños, y para evaluar lectura y fatiga visual."
+        }
+      ]
+    },
+    {
+      "id": "u5-l5",
+      "title": "El cerebro: EEG y MEG",
+      "source": "§5.8–5.9",
+      "exercises": [
+        {
+          "id": "u5-l5-e1",
+          "type": "match_pairs",
+          "concept": "ritmos-eeg",
+          "source": "§5.8",
+          "prompt": "Une cada ritmo del EEG con su frecuencia.",
+          "pairs": [
+            [
+              "Delta",
+              "Menos de 3,5 Hz"
+            ],
+            [
+              "Theta",
+              "4 a 7 Hz"
+            ],
+            [
+              "Alfa",
+              "8 a 13 Hz"
+            ],
+            [
+              "Beta",
+              "14 a 30 Hz"
+            ]
+          ],
+          "explain": "La frecuencia sube con el grado de actividad cerebral."
+        },
+        {
+          "id": "u5-l5-e2",
+          "type": "multiple_choice",
+          "concept": "ritmos-eeg",
+          "source": "§5.8",
+          "prompt": "¿Dónde y cuándo aparecen con más fuerza las ondas alfa?",
+          "options": [
+            "En la región occipital, despierto, en reposo y con los ojos cerrados",
+            "En la frontal, durante el esfuerzo mental",
+            "En todo el cráneo, en sueño profundo",
+            "Solo en lactantes"
+          ],
+          "answer": 0,
+          "explain": "Desaparecen al abrir los ojos o al concentrarse, y las reemplaza actividad beta."
+        },
+        {
+          "id": "u5-l5-e3",
+          "type": "true_false",
+          "concept": "eeg",
+          "source": "§5.8",
+          "statement": "El EEG medido en el cuero cabelludo ronda los 100 μV, mucho menos que en la superficie del cerebro.",
+          "answer": true,
+          "explain": "En la superficie cortical puede llegar a 10 mV. El rango de frecuencias va de 0,5 a 100 Hz."
+        },
+        {
+          "id": "u5-l5-e4",
+          "type": "fill_blank",
+          "concept": "eeg",
+          "source": "§5.8",
+          "prompt": "El sistema estándar para colocar los electrodos del EEG clínico es el sistema 10–___.",
+          "answers": [
+            "20"
+          ],
+          "explain": "Usa referencias anatómicas. La forma de combinar los canales se llama montaje (bipolar o referencial)."
+        },
+        {
+          "id": "u5-l5-e5",
+          "type": "multiple_choice",
+          "concept": "eeg-origen",
+          "source": "§5.8",
+          "prompt": "¿Qué células generan sobre todo el EEG de superficie?",
+          "options": [
+            "Las piramidales de la corteza, por sus dendritas apicales paralelas",
+            "Las células no piramidales",
+            "Los axones de los nervios periféricos",
+            "Las células gliales"
+          ],
+          "answer": 0,
+          "explain": "Sus potenciales postsinápticos crean dipolos alineados que se suman. Las no piramidales dan campos que se anulan a distancia."
+        },
+        {
+          "id": "u5-l5-e6",
+          "type": "true_false",
+          "concept": "sueno",
+          "source": "§5.8",
+          "statement": "En el sueño paradójico (REM), el EEG parece el de una persona despierta, aunque es más difícil despertarla.",
+          "answer": true,
+          "explain": "El sueño de ondas lentas muestra ondas delta grandes y husos de sueño."
+        },
+        {
+          "id": "u5-l5-e7",
+          "type": "multiple_choice",
+          "concept": "problema-inverso",
+          "source": "§5.8",
+          "prompt": "¿Por qué es difícil localizar la fuente de un EEG a partir del cuero cabelludo?",
+          "options": [
+            "Distintas configuraciones de fuentes pueden dar el mismo mapa en la superficie",
+            "Porque el cráneo amplifica la señal",
+            "Porque el EEG es de continua",
+            "Porque no hay fuentes en el cerebro"
+          ],
+          "answer": 0,
+          "explain": "El problema inverso no tiene solución única; se ajusta un modelo de dipolo por mínimos cuadrados."
+        },
+        {
+          "id": "u5-l5-e8",
+          "type": "match_pairs",
+          "concept": "epilepsia",
+          "source": "§5.8",
+          "prompt": "Une cada tipo de epilepsia con su rasgo.",
+          "pairs": [
+            [
+              "Gran mal",
+              "Descargas desde el tronco que se extienden y causan convulsiones generales"
+            ],
+            [
+              "Ausencia (pequeño mal)",
+              "5 a 20 s de inconsciencia con parpadeo"
+            ],
+            [
+              "Parcial",
+              "Casi siempre por una lesión orgánica localizada"
+            ],
+            [
+              "Psicomotora",
+              "Amnesia breve, miedo o rabia repentinos"
+            ]
+          ],
+          "explain": "El EEG ayuda a localizar el foco; extirparlo puede evitar nuevas crisis."
+        },
+        {
+          "id": "u5-l5-e9",
+          "type": "true_false",
+          "concept": "magnetoencefalograma",
+          "source": "§5.9",
+          "statement": "El campo magnético del cerebro, a diferencia del eléctrico, casi no se distorsiona al atravesar el cráneo y el cuero cabelludo.",
+          "answer": true,
+          "explain": "Los tejidos tienen la misma permeabilidad magnética. El campo es diminuto (≈ 0,1 pT para alfa) y se mide con SQUID."
+        }
+      ]
+    }
+  ]
+}

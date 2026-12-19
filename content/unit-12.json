@@ -1,0 +1,428 @@
+{
+  "id": "u12",
+  "lessons": [
+    {
+      "id": "u12-l1",
+      "title": "Espectrofotometría y fotometría",
+      "source": "§12.1",
+      "exercises": [
+        {
+          "id": "u12-l1-e1",
+          "type": "match_pairs",
+          "concept": "espectrofotometro",
+          "source": "§12.1",
+          "prompt": "Une cada parte del espectrofotómetro con su función.",
+          "pairs": [
+            [
+              "Lámpara de deuterio",
+              "Fuente para el ultravioleta, 200 a 360 nm"
+            ],
+            [
+              "Lámpara de tungsteno",
+              "Fuente para el visible, 360 a 800 nm"
+            ],
+            [
+              "Monocromador",
+              "Selecciona una banda estrecha y ajustable"
+            ],
+            [
+              "Cubeta",
+              "Contiene la muestra sin alterar la luz"
+            ]
+          ],
+          "explain": "Los detectores, amplificadores y computadoras forman el sistema fotométrico."
+        },
+        {
+          "id": "u12-l1-e2",
+          "type": "multiple_choice",
+          "concept": "ley-beer",
+          "source": "§12.1",
+          "prompt": "Según la ley de Beer, ¿cómo se relaciona la absorbancia con la concentración?",
+          "options": [
+            "Son proporcionales: A = a·L·C",
+            "La absorbancia es el logaritmo de la concentración",
+            "Son inversamente proporcionales",
+            "No hay relación"
+          ],
+          "answer": 0,
+          "explain": "A = log(P0/P). Por eso se informa la absorbancia y no la transmitancia, cuya relación con C es logarítmica."
+        },
+        {
+          "id": "u12-l1-e3",
+          "type": "fill_blank",
+          "concept": "ley-beer",
+          "source": "§12.1",
+          "prompt": "La absorbancia se define como el logaritmo del cociente entre la potencia que entra y la que ___ de la cubeta.",
+          "answers": [
+            "sale"
+          ],
+          "explain": "Si la muestra no sigue la ley de Beer, por absorción del solvente o reflexiones, hay que usar una curva de calibración."
+        },
+        {
+          "id": "u12-l1-e4",
+          "type": "true_false",
+          "concept": "filtros-monocromadores",
+          "source": "§12.1",
+          "statement": "Los prismas de vidrio sirven para longitudes de onda por debajo de 350 nm.",
+          "answer": false,
+          "explain": "Por debajo de 350 nm hace falta cuarzo. Las rejillas de difracción son la otra opción de monocromador."
+        },
+        {
+          "id": "u12-l1-e5",
+          "type": "multiple_choice",
+          "concept": "filtros-monocromadores",
+          "source": "§12.1",
+          "prompt": "¿Cómo funciona un filtro de interferencia?",
+          "options": [
+            "Refleja la luz entre superficies separadas para reforzar solo la banda deseada",
+            "Absorbe los colores no deseados",
+            "Dispersa la luz como un prisma",
+            "Polariza la luz"
+          ],
+          "answer": 0,
+          "explain": "Los filtros de vidrio absorben; se usan cuando basta una exactitud modesta."
+        },
+        {
+          "id": "u12-l1-e6",
+          "type": "true_false",
+          "concept": "fotometria-llama",
+          "source": "§12.1",
+          "statement": "En la fotometría de llama por emisión, solo un 1 % de los átomos se excita, por eso se usa sobre todo para Na⁺ y K⁺.",
+          "answer": true,
+          "explain": "Pocos elementos emiten suficiente potencia en una sola longitud de onda."
+        },
+        {
+          "id": "u12-l1-e7",
+          "type": "multiple_choice",
+          "concept": "fotometria-llama",
+          "source": "§12.1",
+          "prompt": "¿Qué problema tiene usar litio como estándar interno en la fotometría de llama?",
+          "options": [
+            "El litio se usa como tratamiento, así que puede estar en la muestra",
+            "El litio no emite luz",
+            "El litio es radiactivo",
+            "El litio apaga la llama"
+          ],
+          "answer": 0,
+          "explain": "El estándar interno compensa variaciones de aspiración y de llama, pero no debe estar ya en la sangre del paciente."
+        },
+        {
+          "id": "u12-l1-e8",
+          "type": "multiple_choice",
+          "concept": "absorcion-atomica",
+          "source": "§12.1",
+          "prompt": "¿Por qué la absorción atómica es tan exacta para elementos como Ca, Pb, Cu o Zn?",
+          "options": [
+            "Casi todos los átomos de la llama absorben a su longitud de onda característica",
+            "Porque excita el 100 % de los átomos",
+            "Porque no necesita llama",
+            "Porque mide fluorescencia"
+          ],
+          "answer": 0,
+          "explain": "Se modula la fuente para separar la luz absorbida de la que emiten los propios átomos."
+        },
+        {
+          "id": "u12-l1-e9",
+          "type": "match_pairs",
+          "concept": "fluorometria",
+          "source": "§12.1",
+          "prompt": "Une cada rasgo de la fluorometría con su categoría.",
+          "pairs": [
+            [
+              "Hasta 10⁴ veces más sensible que la espectrofotometría",
+              "Ventaja de sensibilidad"
+            ],
+            [
+              "Pocas sustancias fluorescen",
+              "Ventaja de especificidad"
+            ],
+            [
+              "Detecta picogramos",
+              "Consecuencia"
+            ],
+            [
+              "Depende de la temperatura y el pH",
+              "Desventaja"
+            ]
+          ],
+          "explain": "Se usan muestras muy diluidas para que otras sustancias no absorban la fluorescencia."
+        }
+      ]
+    },
+    {
+      "id": "u12-l2",
+      "title": "Analizadores, cromatografía y electroforesis",
+      "source": "§12.2–12.4",
+      "exercises": [
+        {
+          "id": "u12-l2-e1",
+          "type": "true_false",
+          "concept": "analizador-automatico",
+          "source": "§12.2",
+          "statement": "Un analizador automático puede detectar coágulos en la muestra con un sensor de presión en la sonda de aspiración.",
+          "answer": true,
+          "explain": "Si la sonda se bloquea, se lava y se avisa al operador."
+        },
+        {
+          "id": "u12-l2-e2",
+          "type": "match_pairs",
+          "concept": "analizador-automatico",
+          "source": "§12.2",
+          "prompt": "Une cada función del analizador con su definición.",
+          "pairs": [
+            [
+              "Control delta",
+              "Comparar con el último resultado del mismo paciente"
+            ],
+            [
+              "Prueba refleja",
+              "Hacer la siguiente prueba si la primera sale anormal"
+            ],
+            [
+              "Revisión por excepción",
+              "Solo se revisan los resultados que cumplen ciertas reglas"
+            ],
+            [
+              "Prueba STAT",
+              "Prioridad: interrumpe la rutina"
+            ]
+          ],
+          "explain": "Así se ahorra trabajo manual y se acorta el diagnóstico."
+        },
+        {
+          "id": "u12-l2-e3",
+          "type": "multiple_choice",
+          "concept": "quimioluminiscencia",
+          "source": "§12.2",
+          "prompt": "¿Qué distingue a la detección por quimioluminiscencia?",
+          "options": [
+            "La luz se genera por una reacción química, sin fuente de luz",
+            "Necesita un láser",
+            "Mide calor",
+            "Mide la resistencia eléctrica"
+          ],
+          "answer": 0,
+          "explain": "Combinada con separación por partículas paramagnéticas, da gran sensibilidad y rango dinámico."
+        },
+        {
+          "id": "u12-l2-e4",
+          "type": "true_false",
+          "concept": "analizador-automatico",
+          "source": "§12.2",
+          "statement": "Detectar hemólisis, ictericia o lipemia a simple vista es objetivo y fiable.",
+          "answer": false,
+          "explain": "Es muy subjetivo; el analizador lo hace con un análisis policromático automático de la muestra diluida."
+        },
+        {
+          "id": "u12-l2-e5",
+          "type": "multiple_choice",
+          "concept": "cromatografia",
+          "source": "§12.3",
+          "prompt": "¿En qué se basa la cromatografía para separar una mezcla?",
+          "options": [
+            "Los componentes avanzan a distinto ritmo en la fase móvil al interactuar con la fase estacionaria",
+            "En el color de cada componente",
+            "En la carga eléctrica",
+            "En la densidad"
+          ],
+          "answer": 0,
+          "explain": "El nombre es engañoso: hoy no se usan los colores para separar."
+        },
+        {
+          "id": "u12-l2-e6",
+          "type": "match_pairs",
+          "concept": "cromatografia-gases",
+          "source": "§12.3",
+          "prompt": "Une cada parte del cromatógrafo de gas–líquido con su función.",
+          "pairs": [
+            [
+              "Inyector",
+              "Evapora de golpe la muestra"
+            ],
+            [
+              "Gas portador (N₂ o He)",
+              "Fase móvil que arrastra la muestra"
+            ],
+            [
+              "Columna empacada",
+              "Separa los componentes"
+            ],
+            [
+              "Detector",
+              "Da una señal proporcional a lo que sale"
+            ]
+          ],
+          "explain": "En el registro, el área de cada pico indica la cantidad y el tiempo de salida identifica el compuesto."
+        },
+        {
+          "id": "u12-l2-e7",
+          "type": "fill_blank",
+          "concept": "cromatografia-gases",
+          "source": "§12.3",
+          "prompt": "En un cromatograma, el ___ bajo cada pico indica la cantidad del componente.",
+          "answers": [
+            "area",
+            "área"
+          ],
+          "explain": "El tiempo de retención indica qué compuesto es. Sirve, por ejemplo, para identificar drogas en una sobredosis."
+        },
+        {
+          "id": "u12-l2-e8",
+          "type": "true_false",
+          "concept": "electroforesis",
+          "source": "§12.4",
+          "statement": "En electroforesis, cuanto más concentrado está el tampón, más rápido migran las partículas.",
+          "answer": false,
+          "explain": "Más lento: los iones del tampón llevan más parte de la corriente e interactúan con las partículas."
+        },
+        {
+          "id": "u12-l2-e9",
+          "type": "multiple_choice",
+          "concept": "electroforesis",
+          "source": "§12.4",
+          "prompt": "¿Para qué se usa la electroforesis en el laboratorio clínico?",
+          "options": [
+            "Separar las proteínas del plasma, la orina o el LCR",
+            "Contar glóbulos rojos",
+            "Medir gases en sangre",
+            "Medir glucosa"
+          ],
+          "answer": 0,
+          "explain": "Tras la separación en acetato de celulosa, un densitómetro mide la densidad óptica de cada banda."
+        }
+      ]
+    },
+    {
+      "id": "u12-l3",
+      "title": "Hematología",
+      "source": "§12.5",
+      "exercises": [
+        {
+          "id": "u12-l3-e1",
+          "type": "match_pairs",
+          "concept": "indices-eritrocitarios",
+          "source": "§12.5",
+          "prompt": "Une cada índice eritrocitario con lo que mide.",
+          "pairs": [
+            [
+              "MCV",
+              "Volumen medio de cada glóbulo rojo"
+            ],
+            [
+              "MCH",
+              "Hemoglobina media por glóbulo rojo"
+            ],
+            [
+              "MCHC",
+              "Concentración media de hemoglobina en el glóbulo"
+            ],
+            [
+              "RDW",
+              "Dispersión del tamaño de los glóbulos"
+            ]
+          ],
+          "explain": "El RDW es el coeficiente de variación del volumen de los glóbulos rojos."
+        },
+        {
+          "id": "u12-l3-e2",
+          "type": "multiple_choice",
+          "concept": "indices-eritrocitarios",
+          "source": "§12.5",
+          "prompt": "MCV = 90 μm³ y HCT = 40 %. ¿Cuál es el recuento de glóbulos rojos? (MCV = HCT·10 / RBC)",
+          "options": [
+            "≈ 4,4 millones/μl",
+            "≈ 3,6 millones/μl",
+            "≈ 9,0 millones/μl",
+            "≈ 2,2 millones/μl"
+          ],
+          "answer": 0,
+          "explain": "RBC = 40 × 10 / 90 ≈ 4,44 × 10⁶/μl. Con MCH = 30 pg, la Hb ≈ 13,3 g/dl y la MCHC ≈ 33 %."
+        },
+        {
+          "id": "u12-l3-e3",
+          "type": "true_false",
+          "concept": "indices-eritrocitarios",
+          "source": "§12.5",
+          "statement": "En la anemia por falta de hierro, el RDW suele estar alto y el MCV bajo o normal.",
+          "answer": true,
+          "explain": "Combinar el RDW con otros índices ayuda a distinguir, por ejemplo, la anemia ferropénica de la talasemia."
+        },
+        {
+          "id": "u12-l3-e4",
+          "type": "fill_blank",
+          "concept": "contador-coulter",
+          "source": "§12.5",
+          "prompt": "El contador Coulter detecta cada célula por el cambio de ___ eléctrica al pasar por una pequeña abertura.",
+          "answers": [
+            "resistencia",
+            "impedancia"
+          ],
+          "explain": "La célula conduce menos que la solución salina; la altura del pulso es proporcional a su volumen."
+        },
+        {
+          "id": "u12-l3-e5",
+          "type": "multiple_choice",
+          "concept": "contador-coulter",
+          "source": "§12.5",
+          "prompt": "¿Para qué se usa EDTA en la muestra de sangre del contador?",
+          "options": [
+            "Como anticoagulante, para que las células no se agrupen",
+            "Para teñir los glóbulos",
+            "Para romper los glóbulos rojos",
+            "Para medir la hemoglobina"
+          ],
+          "answer": 0,
+          "explain": "Un agente lisante aparte rompe los glóbulos rojos para medir la Hb y contar los blancos."
+        },
+        {
+          "id": "u12-l3-e6",
+          "type": "true_false",
+          "concept": "contador-coulter",
+          "source": "§12.5",
+          "statement": "El contador usa tres aberturas en paralelo y un circuito de votación para dar un recuento más fiable.",
+          "answer": true,
+          "explain": "Si las tres coinciden, se promedian; luego se corrige por coincidencia de dos células a la vez en la abertura."
+        },
+        {
+          "id": "u12-l3-e7",
+          "type": "multiple_choice",
+          "concept": "contador-coulter",
+          "source": "§12.5",
+          "prompt": "¿Cómo distingue el contador entre glóbulos rojos y plaquetas?",
+          "options": [
+            "Por el volumen: plaquetas de 2 a 20 fl, glóbulos rojos de más de 36 fl",
+            "Por el color",
+            "Por la carga eléctrica",
+            "Por la temperatura"
+          ],
+          "answer": 0,
+          "explain": "Con los histogramas de volumen calcula el MCV, el RDW, el recuento de plaquetas y su volumen medio."
+        },
+        {
+          "id": "u12-l3-e8",
+          "type": "multiple_choice",
+          "concept": "citometria-flujo",
+          "source": "§12.5",
+          "prompt": "¿Cómo hacen los analizadores el recuento diferencial de leucocitos?",
+          "options": [
+            "Por citometría de flujo, midiendo varias propiedades de cada célula",
+            "Contando a mano en un frotis",
+            "Por electroforesis",
+            "Por cromatografía"
+          ],
+          "answer": 0,
+          "explain": "Los reticulocitos se tiñen con azul de metileno nuevo para distinguirlos de los glóbulos maduros."
+        },
+        {
+          "id": "u12-l3-e9",
+          "type": "true_false",
+          "concept": "microarreglos",
+          "source": "§12.5",
+          "statement": "Los microarreglos permiten analizar en paralelo miles de fragmentos de ADN o proteínas.",
+          "answer": true,
+          "explain": "Son matrices de puntos microscópicos que hibridan con la muestra marcada."
+        }
+      ]
+    }
+  ]
+}

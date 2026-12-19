@@ -1,0 +1,612 @@
+{
+  "id": "u4",
+  "lessons": [
+    {
+      "id": "u4-l1",
+      "title": "El sistema embebido y el ECG de ejemplo",
+      "source": "§4.1–4.3",
+      "exercises": [
+        {
+          "id": "u4-l1-e1",
+          "type": "match_pairs",
+          "concept": "microcontrolador",
+          "source": "§4.1",
+          "prompt": "Une cada parte del microcontrolador con su papel.",
+          "pairs": [
+            [
+              "CPU",
+              "Ejecuta las instrucciones una tras otra"
+            ],
+            [
+              "Memoria",
+              "Guarda el programa y los datos"
+            ],
+            [
+              "Periféricos",
+              "Conectan el chip con el mundo: ADC, temporizadores, puertos"
+            ],
+            [
+              "Oscilador",
+              "Marca el ritmo de reloj"
+            ]
+          ],
+          "explain": "Por tenerlo todo en un chip se le llama «computadora en un chip» o SoC."
+        },
+        {
+          "id": "u4-l1-e2",
+          "type": "true_false",
+          "concept": "microcontrolador",
+          "source": "§4.1",
+          "statement": "Un microcontrolador es una computadora de propósito general, pensada para muchas tareas distintas.",
+          "answer": false,
+          "explain": "Es una computadora en un chip diseñada para una aplicación concreta, casi siempre con alguna interacción humana."
+        },
+        {
+          "id": "u4-l1-e3",
+          "type": "multiple_choice",
+          "concept": "sistema-embebido",
+          "source": "§4.2",
+          "prompt": "En un sistema médico embebido, ¿qué componente hace la adquisición de datos del sensor?",
+          "options": [
+            "El ADC",
+            "El DAC",
+            "La memoria flash",
+            "El UART"
+          ],
+          "answer": 0,
+          "explain": "El ADC digitaliza la señal analógica acondicionada; el DAC hace lo contrario, para retroalimentación o salida."
+        },
+        {
+          "id": "u4-l1-e4",
+          "type": "fill_blank",
+          "concept": "sistema-embebido",
+          "source": "§4.2",
+          "prompt": "El sistema embebido es la parte más importante del dispositivo médico; se le considera su ___.",
+          "answers": [
+            "cerebro"
+          ],
+          "explain": "Recibe la señal ya amplificada y filtrada por la etapa analógica, y la procesa, guarda, transmite y muestra."
+        },
+        {
+          "id": "u4-l1-e5",
+          "type": "multiple_choice",
+          "concept": "ganancia-ecg",
+          "source": "§4.3",
+          "prompt": "Un ECG llega con hasta 4 mV y el ADC del microcontrolador acepta 0 a 5 V. ¿Qué ganancia total aproximada hace falta?",
+          "options": [
+            "≈ 1250",
+            "≈ 125",
+            "≈ 12 500",
+            "≈ 20"
+          ],
+          "answer": 0,
+          "explain": "5 V / 4 mV = 1250. La ganancia se reparte entre varias etapas para no saturar ninguna."
+        },
+        {
+          "id": "u4-l1-e6",
+          "type": "match_pairs",
+          "concept": "circuito-ecg",
+          "source": "§4.3",
+          "prompt": "Une cada etapa del ECG con microcontrolador con su función.",
+          "pairs": [
+            [
+              "Amplificador de instrumentación",
+              "Preamplifica con alta CMRR (≈ ×100)"
+            ],
+            [
+              "Filtro pasabanda",
+              "Deja pasar de 0,05 a 133 Hz"
+            ],
+            [
+              "Desplazador de nivel",
+              "Suma 1,65 V para que la señal sea positiva"
+            ],
+            [
+              "Convertidor CC–CC",
+              "Da los −3,3 V para los amplificadores"
+            ]
+          ],
+          "explain": "El microcontrolador solo lee voltajes positivos (0 a 3,3 V); por eso se centra la señal en la mitad del rango."
+        },
+        {
+          "id": "u4-l1-e7",
+          "type": "true_false",
+          "concept": "circuito-ecg",
+          "source": "§4.3",
+          "statement": "El corte inferior del pasabanda del ECG reduce la deriva de la línea base causada por la respiración y el movimiento de electrodos.",
+          "answer": true,
+          "explain": "Y el corte superior reduce el ruido de alta frecuencia y la actividad de los músculos."
+        },
+        {
+          "id": "u4-l1-e8",
+          "type": "multiple_choice",
+          "concept": "circuito-ecg",
+          "source": "§4.3",
+          "prompt": "Etapas del ECG: instrumentación ×100, pasabanda ×17,6 y desplazador ×0,5. ¿Ganancia total?",
+          "options": [
+            "≈ 880",
+            "≈ 118",
+            "≈ 1760",
+            "≈ 50"
+          ],
+          "answer": 0,
+          "explain": "Las ganancias en cascada se multiplican: 100 × 17,6 × 0,5 = 880."
+        }
+      ]
+    },
+    {
+      "id": "u4-l2",
+      "title": "Elegir y programar el microcontrolador",
+      "source": "§4.4",
+      "exercises": [
+        {
+          "id": "u4-l2-e1",
+          "type": "multiple_choice",
+          "concept": "seleccion-mcu",
+          "source": "§4.4",
+          "prompt": "¿Qué distingue a los miembros de una familia de microcontroladores?",
+          "options": [
+            "Comparten núcleo y bus, pero varían en periféricos y memoria",
+            "Cada uno tiene una arquitectura distinta",
+            "Solo cambia el color del encapsulado",
+            "Usan lenguajes distintos"
+          ],
+          "answer": 0,
+          "explain": "Por ejemplo, SAMD, SAML y SAMC son miembros de 32 bits con núcleo ARM Cortex-M0+."
+        },
+        {
+          "id": "u4-l2-e2",
+          "type": "match_pairs",
+          "concept": "herramientas-programacion",
+          "source": "§4.4",
+          "prompt": "Une cada herramienta con lo que hace.",
+          "pairs": [
+            [
+              "Ensamblador",
+              "Traduce ensamblador a código máquina"
+            ],
+            [
+              "Compilador",
+              "Traduce lenguaje de alto nivel a código máquina"
+            ],
+            [
+              "Enlazador",
+              "Une varios archivos objeto en un solo ejecutable"
+            ],
+            [
+              "Programador de dispositivo",
+              "Carga el código en la memoria del chip"
+            ]
+          ],
+          "explain": "Un IDE junta editor, compilador, ensamblador, enlazador y bibliotecas en un solo programa."
+        },
+        {
+          "id": "u4-l2-e3",
+          "type": "true_false",
+          "concept": "herramientas-programacion",
+          "source": "§4.4",
+          "statement": "Un emulador en circuito sustituye al microcontrolador por un chip especial que permite ver registros y memoria en tiempo real.",
+          "answer": true,
+          "explain": "Es muy útil para depurar, pero caro y difícil de igualar en voltajes y velocidades."
+        },
+        {
+          "id": "u4-l2-e4",
+          "type": "multiple_choice",
+          "concept": "memoria-mcu",
+          "source": "§4.4",
+          "prompt": "¿Qué memoria pierde su contenido al apagar el microcontrolador?",
+          "options": [
+            "RAM",
+            "Flash",
+            "EEPROM",
+            "ROM"
+          ],
+          "answer": 0,
+          "explain": "La RAM guarda datos temporales durante la ejecución. Flash y EEPROM son no volátiles."
+        },
+        {
+          "id": "u4-l2-e5",
+          "type": "match_pairs",
+          "concept": "memoria-mcu",
+          "source": "§4.4",
+          "prompt": "Une cada memoria con su uso típico.",
+          "pairs": [
+            [
+              "RAM",
+              "Variables durante la ejecución"
+            ],
+            [
+              "EEPROM",
+              "Parámetros que deben sobrevivir a un corte de luz"
+            ],
+            [
+              "Flash",
+              "El programa que se ejecuta"
+            ],
+            [
+              "FRAM",
+              "Escrituras rápidas con muy poco consumo"
+            ]
+          ],
+          "explain": "La flash se borra por bloques y tiene ciclos de escritura limitados; la FRAM aguanta muchos más."
+        },
+        {
+          "id": "u4-l2-e6",
+          "type": "fill_blank",
+          "concept": "memoria-mcu",
+          "source": "§4.4",
+          "prompt": "La memoria ___ es un tipo de EEPROM que se borra por bloques y suele guardar el programa.",
+          "answers": [
+            "flash"
+          ],
+          "explain": "Es rápida, de bajo consumo y resiste golpes, pero admite un número limitado de escrituras."
+        },
+        {
+          "id": "u4-l2-e7",
+          "type": "true_false",
+          "concept": "herramientas-programacion",
+          "source": "§4.4",
+          "statement": "Programar en código máquina directamente es lo habitual porque es más rápido de escribir.",
+          "answer": false,
+          "explain": "Es tedioso y propenso a errores; por eso se usa ensamblador o, más aún, lenguajes de alto nivel como C/C++."
+        },
+        {
+          "id": "u4-l2-e8",
+          "type": "multiple_choice",
+          "concept": "seleccion-mcu",
+          "source": "§4.4",
+          "prompt": "En la fase inicial de un proyecto embebido, ¿para qué sirve una placa de evaluación?",
+          "options": [
+            "Hacer un prototipo rápido y barato para probar la idea",
+            "Fabricar el producto final en serie",
+            "Certificar el equipo ante la FDA",
+            "Sustituir al software"
+          ],
+          "answer": 0,
+          "explain": "Las placas como Nucleo o Arduino traen el microcontrolador y periféricos listos para conectar."
+        }
+      ]
+    },
+    {
+      "id": "u4-l3",
+      "title": "Del analógico al digital",
+      "source": "§4.4",
+      "exercises": [
+        {
+          "id": "u4-l3-e1",
+          "type": "multiple_choice",
+          "concept": "resolucion-adc",
+          "source": "§4.4",
+          "prompt": "¿Cuál es la resolución de un ADC de 12 bits con referencia de 3,3 V?",
+          "options": [
+            "≈ 0,8 mV",
+            "≈ 3,2 mV",
+            "≈ 12 mV",
+            "≈ 0,08 mV"
+          ],
+          "answer": 0,
+          "explain": "3,3 V / 2¹² = 3,3 / 4096 ≈ 0,806 mV por paso."
+        },
+        {
+          "id": "u4-l3-e2",
+          "type": "multiple_choice",
+          "concept": "resolucion-adc",
+          "source": "§4.4",
+          "prompt": "Un Arduino Uno tiene ADC de 10 bits y referencia de 5 V. ¿Cuál es su resolución?",
+          "options": [
+            "≈ 4,9 mV",
+            "≈ 1,2 mV",
+            "≈ 50 mV",
+            "≈ 0,5 V"
+          ],
+          "answer": 0,
+          "explain": "5 V / 2¹⁰ = 5 / 1024 ≈ 4,88 mV."
+        },
+        {
+          "id": "u4-l3-e3",
+          "type": "fill_blank",
+          "concept": "resolucion-adc",
+          "source": "§4.4",
+          "prompt": "Un ADC de 12 bits entrega valores enteros de 0 a ___.",
+          "answers": [
+            "4095"
+          ],
+          "explain": "2¹² = 4096 niveles. Voltajes por debajo de 0 V salen como 0 y por encima de la referencia como 4095."
+        },
+        {
+          "id": "u4-l3-e4",
+          "type": "multiple_choice",
+          "concept": "nyquist",
+          "source": "§4.4",
+          "prompt": "Según el teorema de Nyquist, ¿qué frecuencia mínima de muestreo necesita una señal con componentes hasta 150 Hz?",
+          "options": [
+            "300 Hz",
+            "150 Hz",
+            "75 Hz",
+            "1500 Hz"
+          ],
+          "answer": 0,
+          "explain": "fs ≥ 2·fmax. En la práctica se muestrea más rápido, por ejemplo 500 Hz para un EEG de 150 Hz."
+        },
+        {
+          "id": "u4-l3-e5",
+          "type": "fill_blank",
+          "concept": "nyquist",
+          "source": "§4.4",
+          "prompt": "Si se muestrea por debajo de lo que pide Nyquist aparecen falsas frecuencias bajas: el efecto ___.",
+          "answers": [
+            "aliasing",
+            "alias"
+          ],
+          "explain": "Por eso se pone un filtro antialiasing a la entrada para limitar el ancho de banda."
+        },
+        {
+          "id": "u4-l3-e6",
+          "type": "true_false",
+          "concept": "reconstruccion",
+          "source": "§4.4",
+          "statement": "A la salida del DAC se pone un filtro de reconstrucción que suaviza los escalones y devuelve una señal analógica continua.",
+          "answer": true,
+          "explain": "Sin él, la salida se ve en escalones, sobre todo si se muestrea solo 5 veces más rápido que la señal."
+        },
+        {
+          "id": "u4-l3-e7",
+          "type": "multiple_choice",
+          "concept": "pwm",
+          "source": "§4.4",
+          "prompt": "¿Cómo genera un voltaje variable la modulación por ancho de pulso (PWM)?",
+          "options": [
+            "Cambiando el ciclo de trabajo de una salida digital",
+            "Cambiando la referencia del ADC",
+            "Con un potenciómetro interno",
+            "Cambiando la frecuencia del reloj"
+          ],
+          "answer": 0,
+          "explain": "El valor promedio de la onda cuadrada es proporcional al ciclo de trabajo; sirve, por ejemplo, para controlar un motor."
+        },
+        {
+          "id": "u4-l3-e8",
+          "type": "multiple_choice",
+          "concept": "desplazamiento-nivel",
+          "source": "§4.4",
+          "prompt": "¿Por qué se suma un offset de continua a una senoide antes de llevarla al ADC del microcontrolador?",
+          "options": [
+            "Porque el ADC solo acepta voltajes positivos",
+            "Para aumentar la frecuencia",
+            "Para reducir el ruido 1/f",
+            "Porque el ADC necesita corriente alterna"
+          ],
+          "answer": 0,
+          "explain": "Una senoide centrada en cero tiene una mitad negativa que el ADC leería como 0."
+        }
+      ]
+    },
+    {
+      "id": "u4-l4",
+      "title": "Interrupciones y comunicación",
+      "source": "§4.4",
+      "exercises": [
+        {
+          "id": "u4-l4-e1",
+          "type": "true_false",
+          "concept": "interrupciones",
+          "source": "§4.4",
+          "statement": "Usar wait() para muestrear es lo más eficiente, porque la CPU descansa mientras espera.",
+          "answer": false,
+          "explain": "Durante wait() la CPU no hace nada útil y la temporización se vuelve imprecisa al crecer el programa. Es mejor un temporizador que genere interrupciones."
+        },
+        {
+          "id": "u4-l4-e2",
+          "type": "multiple_choice",
+          "concept": "interrupciones",
+          "source": "§4.4",
+          "prompt": "¿Para qué sirve una interrupción periódica de temporizador al adquirir una señal?",
+          "options": [
+            "Muestrear el ADC a un ritmo exacto y dejar libre la CPU",
+            "Apagar el microcontrolador",
+            "Aumentar la resolución del ADC",
+            "Cambiar la ganancia del amplificador"
+          ],
+          "answer": 0,
+          "explain": "El temporizador interrumpe el código en curso a intervalos fijos para tomar la muestra."
+        },
+        {
+          "id": "u4-l4-e3",
+          "type": "multiple_choice",
+          "concept": "temporizador",
+          "source": "§4.4",
+          "prompt": "Un temporizador de 16 bits cuenta hasta…",
+          "options": [
+            "65 535",
+            "255",
+            "4095",
+            "1023"
+          ],
+          "answer": 0,
+          "explain": "Un contador de n bits va de 0 a 2ⁿ − 1. Al llegar al máximo se desborda a cero y puede generar una interrupción."
+        },
+        {
+          "id": "u4-l4-e4",
+          "type": "match_pairs",
+          "concept": "comunicacion-serie",
+          "source": "§4.4",
+          "prompt": "Une cada protocolo con su rasgo.",
+          "pairs": [
+            [
+              "UART",
+              "Asíncrono, con dos líneas: TX y RX"
+            ],
+            [
+              "I²C",
+              "Síncrono con dos líneas: reloj y datos"
+            ],
+            [
+              "SPI",
+              "Síncrono dúplex con MOSI, MISO, reloj y selección de chip"
+            ],
+            [
+              "CAN",
+              "Interconecta computadoras dentro de un automóvil"
+            ]
+          ],
+          "explain": "El ejemplo del libro usa SPI para guardar el ECG en una tarjeta microSD."
+        },
+        {
+          "id": "u4-l4-e5",
+          "type": "fill_blank",
+          "concept": "comunicacion-serie",
+          "source": "§4.4",
+          "prompt": "Una trama UART empieza con un bit de ___, sigue con 8 bits de datos, un bit de paridad opcional y un bit de parada.",
+          "answers": [
+            "inicio",
+            "arranque",
+            "start"
+          ],
+          "explain": "El bit de inicio tiene polaridad opuesta al estado de reposo; así el receptor sabe cuándo empieza el dato."
+        },
+        {
+          "id": "u4-l4-e6",
+          "type": "true_false",
+          "concept": "comunicacion-serie",
+          "source": "§4.4",
+          "statement": "SPI usa una línea de reloj separada de los datos, a diferencia de la comunicación asíncrona.",
+          "answer": true,
+          "explain": "El maestro (el microcontrolador) genera el reloj y elige el periférico con la línea de selección de chip."
+        },
+        {
+          "id": "u4-l4-e7",
+          "type": "multiple_choice",
+          "concept": "deteccion-r",
+          "source": "§4.4",
+          "prompt": "Con el ECG en reposo y la línea base estable, ¿cómo se puede detectar cada latido de forma sencilla?",
+          "options": [
+            "Con un umbral fijo de voltaje para el pico R",
+            "Con un filtro de 0,05 Hz",
+            "Midiendo la temperatura",
+            "Con PWM"
+          ],
+          "answer": 0,
+          "explain": "Si el paciente se mueve, la línea base deriva y un umbral fijo ya no basta."
+        },
+        {
+          "id": "u4-l4-e8",
+          "type": "true_false",
+          "concept": "bluetooth",
+          "source": "§4.4",
+          "statement": "Bluetooth trabaja en la banda de 2,4 GHz y sirve para monitoreo ambulatorio de corto alcance, por ejemplo de arritmias.",
+          "answer": true,
+          "explain": "Comparte banda con Wi-Fi y ZigBee. El módulo se anuncia como esclavo y se empareja con la PC."
+        }
+      ]
+    },
+    {
+      "id": "u4-l5",
+      "title": "Dispositivos médicos conectados",
+      "source": "§4.5",
+      "exercises": [
+        {
+          "id": "u4-l5-e1",
+          "type": "multiple_choice",
+          "concept": "iot-medico",
+          "source": "§4.5",
+          "prompt": "¿Qué hace el sistema Eversense?",
+          "options": [
+            "Monitoreo continuo de glucosa con un sensor implantado bajo la piel",
+            "Mide presión arterial en la muñeca",
+            "Registra el EEG durante el sueño",
+            "Controla un marcapasos"
+          ],
+          "answer": 0,
+          "explain": "Un transmisor sobre el sensor envía la glucosa por Bluetooth al teléfono."
+        },
+        {
+          "id": "u4-l5-e2",
+          "type": "true_false",
+          "concept": "iot-medico",
+          "source": "§4.5",
+          "statement": "OpenAPS es un páncreas artificial de código abierto que ajusta la insulina basal según el monitor de glucosa.",
+          "answer": true,
+          "explain": "Usa una Raspberry Pi que habla con la bomba de insulina y con el monitor continuo de glucosa."
+        },
+        {
+          "id": "u4-l5-e3",
+          "type": "match_pairs",
+          "concept": "iot-medico",
+          "source": "§4.5",
+          "prompt": "Une cada reto de los dispositivos médicos IoT con su ejemplo.",
+          "pairs": [
+            [
+              "Energía",
+              "Baterías que deben durar mucho"
+            ],
+            [
+              "Seguridad",
+              "Espionaje de datos o ciberataques"
+            ],
+            [
+              "Estándares",
+              "Muchos dispositivos y plataformas que deben entenderse"
+            ],
+            [
+              "Regulación",
+              "Guías de la FDA sobre tecnología inalámbrica"
+            ]
+          ],
+          "explain": "La FDA pide considerar la elección de tecnología, calidad de servicio, coexistencia, seguridad y compatibilidad electromagnética."
+        },
+        {
+          "id": "u4-l5-e4",
+          "type": "multiple_choice",
+          "concept": "iot-medico",
+          "source": "§4.5",
+          "prompt": "¿Para qué se diseñó Bluetooth Low Energy?",
+          "options": [
+            "Recoger datos de sensores con muy poco consumo",
+            "Transmitir video en alta definición",
+            "Comunicar a kilómetros de distancia",
+            "Sustituir al cable USB de carga"
+          ],
+          "answer": 0,
+          "explain": "Los datos van al teléfono, que los procesa o los manda a la nube."
+        },
+        {
+          "id": "u4-l5-e5",
+          "type": "true_false",
+          "concept": "iot-medico",
+          "source": "§4.5",
+          "statement": "Un ataque puede agotar la batería de un dispositivo médico conectado antes de tiempo.",
+          "answer": true,
+          "explain": "Junto con el espionaje, la manipulación física y los cortes de comunicación, es una amenaza de disponibilidad."
+        },
+        {
+          "id": "u4-l5-e6",
+          "type": "fill_blank",
+          "concept": "iot-medico",
+          "source": "§4.5",
+          "prompt": "La RAM ___ es una alternativa de muy bajo consumo a la flash, con escrituras de 125 ns por palabra.",
+          "answers": [
+            "ferroelectrica",
+            "ferroeléctrica",
+            "fram"
+          ],
+          "explain": "Aguanta muchísimos más ciclos de escritura, lo que ahorra batería."
+        },
+        {
+          "id": "u4-l5-e7",
+          "type": "multiple_choice",
+          "concept": "iot-medico",
+          "source": "§4.5",
+          "prompt": "¿Qué cambio de paradigma traen los dispositivos médicos IoT?",
+          "options": [
+            "De una atención reactiva a una proactiva con monitoreo continuo",
+            "De lo digital a lo analógico",
+            "De la telemetría al registro en papel",
+            "De los sensores a la inspección visual"
+          ],
+          "answer": 0,
+          "explain": "El monitoreo a corto y largo plazo permite actuar antes de que el problema se agrave."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,660 @@
+{
+  "id": "u3",
+  "lessons": [
+    {
+      "id": "u3-l1",
+      "title": "Desplazamiento, galgas y puentes",
+      "source": "§3.1–3.3",
+      "exercises": [
+        {
+          "id": "u3-l1-e1",
+          "type": "multiple_choice",
+          "concept": "potenciometro",
+          "source": "§3.1",
+          "prompt": "Un potenciómetro rotatorio de 270° y 2 kΩ se alimenta con 10 V. ¿Qué salida da al girar 180°?",
+          "options": [
+            "≈ 6,67 V",
+            "5 V",
+            "≈ 3,33 V",
+            "10 V"
+          ],
+          "answer": 0,
+          "explain": "Es lineal: vo = 10 V · 180/270 ≈ 6,67 V. El cursor deja 1,33 kΩ de un lado y 0,67 kΩ del otro."
+        },
+        {
+          "id": "u3-l1-e2",
+          "type": "true_false",
+          "concept": "potenciometro",
+          "source": "§3.1",
+          "statement": "En un potenciómetro bobinado la resistencia cambia por escalones, porque el cursor salta de una vuelta de alambre a la siguiente.",
+          "answer": true,
+          "explain": "Eso limita su resolución. Solo con un alambre recto de baja resistencia el cambio es continuo."
+        },
+        {
+          "id": "u3-l1-e3",
+          "type": "fill_blank",
+          "concept": "galga-extensiometrica",
+          "source": "§3.2",
+          "prompt": "El factor de ___ G compara materiales de galgas: es el cambio relativo de resistencia dividido entre la deformación ΔL/L.",
+          "answers": [
+            "galga"
+          ],
+          "explain": "En los metales G depende sobre todo de los cambios de dimensión (con μ = 0,3, G es al menos 1,6); en los semiconductores domina el efecto piezorresistivo."
+        },
+        {
+          "id": "u3-l1-e4",
+          "type": "multiple_choice",
+          "concept": "galga-extensiometrica",
+          "source": "§3.2",
+          "prompt": "¿Cuál es la principal desventaja de las galgas semiconductoras frente a las metálicas?",
+          "options": [
+            "Son más sensibles a la temperatura y menos lineales",
+            "Tienen un factor de galga más bajo",
+            "No se pueden integrar en silicio",
+            "Solo miden compresión"
+          ],
+          "answer": 0,
+          "explain": "Su factor de galga es 50 a 70 veces el de los metales, pero exigen compensación de temperatura."
+        },
+        {
+          "id": "u3-l1-e5",
+          "type": "true_false",
+          "concept": "galga-extensiometrica",
+          "source": "§3.2",
+          "statement": "En una galga no adherida, los alambres se montan con una precarga mayor que cualquier carga de compresión esperada.",
+          "answer": true,
+          "explain": "Así los alambres nunca quedan en compresión. Se conectan en un puente de Wheatstone de cuatro brazos activos."
+        },
+        {
+          "id": "u3-l1-e6",
+          "type": "match_pairs",
+          "concept": "galga-extensiometrica",
+          "source": "§3.2",
+          "prompt": "Une cada tipo de galga con su rasgo.",
+          "pairs": [
+            [
+              "No adherida",
+              "Alambres tensados entre marco y armadura móvil"
+            ],
+            [
+              "Adherida",
+              "Pegada sobre la superficie que se deforma"
+            ],
+            [
+              "Semiconductora integrada",
+              "Difundida directamente en un diafragma de silicio"
+            ],
+            [
+              "Elástica de mercurio",
+              "Tubo de silicona que se estira con el miembro"
+            ]
+          ],
+          "explain": "La de mercurio en goma se usa en pletismografía: al estirarse el tubo, se alarga y se adelgaza, y su resistencia sube."
+        },
+        {
+          "id": "u3-l1-e7",
+          "type": "multiple_choice",
+          "concept": "puente-wheatstone",
+          "source": "§3.3",
+          "prompt": "¿Cuándo está equilibrado un puente de Wheatstone (Δvo = 0)?",
+          "options": [
+            "Cuando R1/R2 = R4/R3",
+            "Cuando las cuatro resistencias son distintas",
+            "Cuando R1 = 0",
+            "Cuando la fuente es alterna"
+          ],
+          "answer": 0,
+          "explain": "Por divisor de voltaje, ambos lados dan el mismo voltaje y la salida es cero."
+        },
+        {
+          "id": "u3-l1-e8",
+          "type": "true_false",
+          "concept": "puente-wheatstone",
+          "source": "§3.3",
+          "statement": "En el puente de cuatro brazos activos, con dos resistencias que suben ΔR y dos que bajan ΔR, la salida es lineal con ΔR.",
+          "answer": true,
+          "explain": "Si las cuatro suben por igual, el puente sigue equilibrado; por eso la temperatura, que afecta a todas, se cancela."
+        },
+        {
+          "id": "u3-l1-e9",
+          "type": "multiple_choice",
+          "concept": "puente-wheatstone",
+          "source": "§3.3",
+          "prompt": "En el circuito de ajuste de cero de un puente de galgas, ¿para qué sirve Ry?",
+          "options": [
+            "Limitar el ajuste máximo",
+            "Aumentar la ganancia",
+            "Medir la temperatura",
+            "Filtrar el ruido"
+          ],
+          "answer": 0,
+          "explain": "Rx (unas 10 veces la rama) ajusta el equilibrio inicial; Ry (unas 25 veces) limita cuánto se puede mover."
+        }
+      ]
+    },
+    {
+      "id": "u3-l2",
+      "title": "Puentes de alterna, inductivos y capacitivos",
+      "source": "§3.4–3.6",
+      "exercises": [
+        {
+          "id": "u3-l2-e1",
+          "type": "multiple_choice",
+          "concept": "puente-impedancia",
+          "source": "§3.4",
+          "prompt": "¿Qué mide el puente de Maxwell?",
+          "options": [
+            "Una inductancia desconocida, comparándola con una estándar",
+            "Una capacitancia de alto voltaje",
+            "La frecuencia de la red",
+            "Una temperatura"
+          ],
+          "answer": 0,
+          "explain": "En equilibrio Z1Z4 = Z2Z3; se igualan por separado las partes real e imaginaria. Sirve para bobinas de Q medio (1 < Q < 10)."
+        },
+        {
+          "id": "u3-l2-e2",
+          "type": "match_pairs",
+          "concept": "puente-impedancia",
+          "source": "§3.4",
+          "prompt": "Une cada puente de alterna con lo que mide.",
+          "pairs": [
+            [
+              "Maxwell",
+              "Inductancia de Q medio"
+            ],
+            [
+              "Hay",
+              "Inductancia (variante del Maxwell)"
+            ],
+            [
+              "Schering",
+              "Capacitancia"
+            ],
+            [
+              "Wien",
+              "Capacitancia y frecuencia"
+            ]
+          ],
+          "explain": "Todos extienden el puente de Wheatstone a impedancias; como detector de nulo puede usarse un audífono."
+        },
+        {
+          "id": "u3-l2-e3",
+          "type": "true_false",
+          "concept": "sensor-inductivo",
+          "source": "§3.5",
+          "statement": "Un sensor inductivo no se ve afectado por las propiedades dieléctricas de su entorno, pero sí por campos magnéticos cercanos.",
+          "answer": true,
+          "explain": "Es la contrapartida del capacitivo. La inductancia cambia con el número de vueltas, la geometría o la permeabilidad del medio."
+        },
+        {
+          "id": "u3-l2-e4",
+          "type": "multiple_choice",
+          "concept": "lvdt",
+          "source": "§3.5",
+          "prompt": "En un LVDT con el núcleo justo en el centro, ¿qué salida da?",
+          "options": [
+            "Cero",
+            "El máximo positivo",
+            "El máximo negativo",
+            "La misma que el primario"
+          ],
+          "answer": 0,
+          "explain": "Los dos secundarios están en oposición: con el núcleo centrado inducen voltajes iguales que se restan."
+        },
+        {
+          "id": "u3-l2-e5",
+          "type": "fill_blank",
+          "concept": "lvdt",
+          "source": "§3.5",
+          "prompt": "Cuando el núcleo del LVDT cruza el centro, la fase de la salida cambia ___ grados.",
+          "answers": [
+            "180"
+          ],
+          "explain": "La amplitud sola no dice la dirección; por eso hace falta un demodulador sensible a la fase."
+        },
+        {
+          "id": "u3-l2-e6",
+          "type": "true_false",
+          "concept": "lvdt",
+          "source": "§3.5",
+          "statement": "Un rectificador común basta para saber hacia qué lado se movió el núcleo del LVDT.",
+          "answer": false,
+          "explain": "Dos desplazamientos opuestos dan la misma amplitud; solo la fase los distingue, así que se necesita un demodulador sensible a la fase."
+        },
+        {
+          "id": "u3-l2-e7",
+          "type": "multiple_choice",
+          "concept": "sensor-capacitivo",
+          "source": "§3.6",
+          "prompt": "En un sensor capacitivo de placas paralelas, ¿qué pasa con la sensibilidad al acercar las placas?",
+          "options": [
+            "Aumenta",
+            "Disminuye",
+            "No cambia",
+            "Se vuelve negativa"
+          ],
+          "answer": 0,
+          "explain": "C = ε0εrA/x; su derivada respecto a x crece cuando x es pequeña. Cambiar la separación es el método más usado."
+        },
+        {
+          "id": "u3-l2-e8",
+          "type": "true_false",
+          "concept": "sensor-capacitivo",
+          "source": "§3.6",
+          "statement": "El sensor capacitivo excitado con continua (como un micrófono) responde bien a señales fisiológicas muy lentas.",
+          "answer": false,
+          "explain": "Se comporta como pasaaltas: su respuesta cae a cero en continua. Sirve para sonido sobre 20 Hz, no para variables lentas."
+        },
+        {
+          "id": "u3-l2-e9",
+          "type": "fill_blank",
+          "concept": "sensor-capacitivo",
+          "source": "§3.6",
+          "prompt": "El micrófono capacitivo con excitación de continua se comporta como un filtro pasa ___.",
+          "answers": [
+            "altas",
+            "alto"
+          ],
+          "explain": "Con ωτ ≫ 1 la salida es E/x0 por el desplazamiento; a baja frecuencia cae. Por eso R suele ser de 1 MΩ o más."
+        }
+      ]
+    },
+    {
+      "id": "u3-l3",
+      "title": "Piezoeléctricos y acelerómetros",
+      "source": "§3.7–3.8",
+      "exercises": [
+        {
+          "id": "u3-l3-e1",
+          "type": "multiple_choice",
+          "concept": "piezoelectrico",
+          "source": "§3.7",
+          "prompt": "¿Qué hace un material piezoeléctrico al deformarlo?",
+          "options": [
+            "Genera carga eléctrica",
+            "Cambia su resistencia",
+            "Emite luz",
+            "Se calienta"
+          ],
+          "answer": 0,
+          "explain": "Y al revés: un voltaje lo deforma. La carga es proporcional a la fuerza: q = k·f."
+        },
+        {
+          "id": "u3-l3-e2",
+          "type": "multiple_choice",
+          "concept": "piezoelectrico",
+          "source": "§3.7",
+          "prompt": "¿Qué material tiene mayor constante piezoeléctrica k?",
+          "options": [
+            "Titanato de bario (≈ 140 pC/N)",
+            "Cuarzo (≈ 2,3 pC/N)",
+            "Cobre",
+            "Vidrio"
+          ],
+          "answer": 0,
+          "explain": "Con la misma fuerza, el titanato de bario da un voltaje unas 60 veces mayor que el cuarzo."
+        },
+        {
+          "id": "u3-l3-e3",
+          "type": "true_false",
+          "concept": "piezoelectrico",
+          "source": "§3.7",
+          "statement": "Un sensor piezoeléctrico mide bien una fuerza estática que se mantiene durante minutos.",
+          "answer": false,
+          "explain": "La carga se fuga por su resistencia interna (unos 100 GΩ), y la salida decae exponencialmente. Responde a cambios, no a lo estático."
+        },
+        {
+          "id": "u3-l3-e4",
+          "type": "multiple_choice",
+          "concept": "piezoelectrico",
+          "source": "§3.7",
+          "prompt": "Un piezoeléctrico tiene C = 500 pF y la resistencia efectiva es 10 MΩ. ¿Su frecuencia de corte inferior es aproximadamente…?",
+          "options": [
+            "32 Hz",
+            "0,32 Hz",
+            "3,2 kHz",
+            "320 Hz"
+          ],
+          "answer": 0,
+          "explain": "fc = 1/(2πRC) = 1/(2π·10⁷·5·10⁻¹⁰) ≈ 32 Hz. Subir la impedancia del amplificador 100 veces la baja a 0,32 Hz."
+        },
+        {
+          "id": "u3-l3-e5",
+          "type": "fill_blank",
+          "concept": "piezoelectrico",
+          "source": "§3.7",
+          "prompt": "Para que la fuga de carga no deforme la señal, la impedancia de entrada del amplificador debe ser más ___ que la del sensor.",
+          "answers": [
+            "alta",
+            "grande",
+            "mayor"
+          ],
+          "explain": "Si no, la carga se descarga por el amplificador. La alternativa es un amplificador de carga."
+        },
+        {
+          "id": "u3-l3-e6",
+          "type": "true_false",
+          "concept": "pvdf",
+          "source": "§3.7",
+          "statement": "Las películas de PVDF son delgadas, flexibles y sirven para micrófonos de banda ancha, pero no para aplicaciones resonantes.",
+          "answer": true,
+          "explain": "Su factor de calidad mecánico es bajo, lo que impide la resonancia pero favorece la banda ancha."
+        },
+        {
+          "id": "u3-l3-e7",
+          "type": "multiple_choice",
+          "concept": "acelerometro",
+          "source": "§3.8",
+          "prompt": "¿Cómo mide un acelerómetro?",
+          "options": [
+            "Con una masa de prueba amortiguada sobre un resorte cuyo desplazamiento se detecta",
+            "Con un termopar en la masa",
+            "Midiendo la luz reflejada",
+            "Con un puente de Maxwell"
+          ],
+          "answer": 0,
+          "explain": "El desplazamiento de la masa en una viga voladiza se lee por capacitancia, piezorresistencia o un flector piezoeléctrico."
+        },
+        {
+          "id": "u3-l3-e8",
+          "type": "match_pairs",
+          "concept": "acelerometro",
+          "source": "§3.7–3.8",
+          "prompt": "Une cada aplicación con el sensor que usa.",
+          "pairs": [
+            [
+              "Profundidad de compresiones en RCP",
+              "Acelerómetro"
+            ],
+            [
+              "Fonocardiografía",
+              "Piezoeléctrico"
+            ],
+            [
+              "Sonidos de Korotkoff",
+              "Micrófono piezoeléctrico"
+            ],
+            [
+              "Contador de pasos",
+              "Acelerómetro de reloj"
+            ]
+          ],
+          "explain": "Los acelerómetros también estiman el gasto de energía por movimiento y analizan la marcha."
+        }
+      ]
+    },
+    {
+      "id": "u3-l4",
+      "title": "Termopares y termistores",
+      "source": "§3.9–3.11",
+      "exercises": [
+        {
+          "id": "u3-l4-e1",
+          "type": "true_false",
+          "concept": "temperatura-clinica",
+          "source": "§3.9",
+          "statement": "Una caída de temperatura en el dedo gordo del pie es una señal temprana de choque.",
+          "answer": true,
+          "explain": "En el choque baja la presión y llega menos sangre a la periferia. La piel y la boca rara vez reflejan la temperatura central."
+        },
+        {
+          "id": "u3-l4-e2",
+          "type": "multiple_choice",
+          "concept": "termopar",
+          "source": "§3.10",
+          "prompt": "¿En qué se basa un termopar?",
+          "options": [
+            "En la fem que aparece en la unión de dos metales distintos",
+            "En el cambio de resistencia de un cerámico",
+            "En la radiación infrarroja",
+            "En la luz absorbida por GaAs"
+          ],
+          "answer": 0,
+          "explain": "Es el efecto Seebeck: la fem neta depende de la diferencia de temperatura entre las dos uniones."
+        },
+        {
+          "id": "u3-l4-e3",
+          "type": "match_pairs",
+          "concept": "termopar",
+          "source": "§3.10",
+          "prompt": "Une cada ley del termopar con su consecuencia.",
+          "pairs": [
+            [
+              "Circuitos homogéneos",
+              "Un solo metal no genera corriente solo con calor"
+            ],
+            [
+              "Metales intermedios",
+              "Se pueden añadir cables si sus uniones están a la misma temperatura"
+            ],
+            [
+              "Temperaturas intermedias",
+              "Las fem de tramos sucesivos se suman"
+            ],
+            [
+              "Unión de referencia",
+              "Debe estar a una temperatura conocida"
+            ]
+          ],
+          "explain": "La tercera ley permite convertir curvas de calibración de una temperatura de referencia a otra."
+        },
+        {
+          "id": "u3-l4-e4",
+          "type": "fill_blank",
+          "concept": "termopar",
+          "source": "§3.10",
+          "prompt": "Varios termopares en serie que miden la misma temperatura forman una ___.",
+          "answers": [
+            "termopila"
+          ],
+          "explain": "Así se suma la fem y sube la sensibilidad. En paralelo dan la temperatura media."
+        },
+        {
+          "id": "u3-l4-e5",
+          "type": "true_false",
+          "concept": "termopar",
+          "source": "§3.10",
+          "statement": "Las desventajas del termopar son su salida pequeña, su baja sensibilidad y la necesidad de una temperatura de referencia.",
+          "answer": true,
+          "explain": "A cambio responde rápido (hasta 1 ms), es diminuto y estable. Hoy la unión fría suele ser electrónica (por ejemplo el LT1025)."
+        },
+        {
+          "id": "u3-l4-e6",
+          "type": "multiple_choice",
+          "concept": "termistor",
+          "source": "§3.11",
+          "prompt": "¿Qué le pasa a la resistencia de un termistor NTC cuando sube la temperatura?",
+          "options": [
+            "Baja",
+            "Sube",
+            "No cambia",
+            "Oscila"
+          ],
+          "answer": 0,
+          "explain": "Tiene un coeficiente de temperatura negativo grande, de −3 a −5 %/°C: lo contrario de un metal."
+        },
+        {
+          "id": "u3-l4-e7",
+          "type": "fill_blank",
+          "concept": "termistor",
+          "source": "§3.11",
+          "prompt": "La constante β de un termistor, o temperatura característica, suele valer unos ___ K.",
+          "answers": [
+            "4000"
+          ],
+          "explain": "Está entre 2500 y 5000 K. Rt = R0·exp[β(1/T − 1/T0)], con T en kelvin."
+        },
+        {
+          "id": "u3-l4-e8",
+          "type": "true_false",
+          "concept": "termistor",
+          "source": "§3.11",
+          "statement": "Con corrientes altas, un termistor se calienta a sí mismo y su curva v–i muestra resistencia negativa.",
+          "answer": true,
+          "explain": "En agua, que disipa mejor el calor que el aire, puede llevar más corriente antes de autocalentarse; ese principio mide velocidad de sangre."
+        },
+        {
+          "id": "u3-l4-e9",
+          "type": "multiple_choice",
+          "concept": "termistor",
+          "source": "§3.11",
+          "prompt": "Un termómetro oral con termistor tarda en estabilizarse. ¿Qué hace para dar el resultado antes?",
+          "options": [
+            "Suma una corrección fija de ≈ 1 °C cuando el aumento baja de 0,1 °C/s",
+            "Calienta la sonda con un láser",
+            "Mide en el oído",
+            "Divide la lectura entre β"
+          ],
+          "answer": 0,
+          "explain": "La sonda tiene respuesta de primer orden; el instrumento predice el valor final en vez de esperarlo."
+        }
+      ]
+    },
+    {
+      "id": "u3-l5",
+      "title": "Radiación, óptica y biosensores",
+      "source": "§3.12–3.19",
+      "exercises": [
+        {
+          "id": "u3-l5-e1",
+          "type": "multiple_choice",
+          "concept": "termometria-radiacion",
+          "source": "§3.12",
+          "prompt": "Según la ley de Wien, si un cuerpo se calienta, ¿qué pasa con la longitud de onda de su máxima emisión?",
+          "options": [
+            "Se acorta",
+            "Se alarga",
+            "No cambia",
+            "Desaparece"
+          ],
+          "answer": 0,
+          "explain": "λm es inversamente proporcional a T. Para un cuerpo a 300 K, λm ≈ 9,66 μm, en el infrarrojo lejano."
+        },
+        {
+          "id": "u3-l5-e2",
+          "type": "true_false",
+          "concept": "termometria-radiacion",
+          "source": "§3.12",
+          "statement": "El vidrio común es un buen material para las lentes de un termómetro infrarrojo.",
+          "answer": false,
+          "explain": "El vidrio estándar no pasa más allá de unos 2 μm; se usan materiales como el trisulfuro de arsénico, o espejos."
+        },
+        {
+          "id": "u3-l5-e3",
+          "type": "multiple_choice",
+          "concept": "termometria-radiacion",
+          "source": "§3.12",
+          "prompt": "¿Por qué un termómetro timpánico mide bien la temperatura central?",
+          "options": [
+            "El tímpano y el hipotálamo comparten irrigación",
+            "El oído es la zona más caliente",
+            "El canal no emite infrarrojo",
+            "Porque usa un termopar dentro del oído"
+          ],
+          "answer": 0,
+          "explain": "El hipotálamo es el termostato del cuerpo. El aparato abre un obturador y lee la radiación del tímpano."
+        },
+        {
+          "id": "u3-l5-e4",
+          "type": "fill_blank",
+          "concept": "termometria-radiacion",
+          "source": "§3.12",
+          "prompt": "Los radiómetros interrumpen el haz con un ___ para poder usar amplificadores de alterna, más estables que los de continua.",
+          "answers": [
+            "chopper",
+            "interruptor",
+            "obturador",
+            "troceador"
+          ],
+          "explain": "La salida es una serie de pulsos; un demodulador sensible a la fase recupera la amplitud."
+        },
+        {
+          "id": "u3-l5-e5",
+          "type": "true_false",
+          "concept": "fibra-optica",
+          "source": "§3.13",
+          "statement": "La sonda de temperatura de GaAs sobre fibra óptica sirve en campos electromagnéticos intensos, como la hipertermia para cáncer.",
+          "answer": true,
+          "explain": "Es no metálica, así que el campo no la calienta ni la interfiere."
+        },
+        {
+          "id": "u3-l5-e6",
+          "type": "match_pairs",
+          "concept": "fuentes-luz",
+          "source": "§3.15",
+          "prompt": "Une cada fuente con su rasgo.",
+          "pairs": [
+            [
+              "Lámpara de tungsteno-halógeno",
+              "Mantiene más del 90 % de su salida toda su vida"
+            ],
+            [
+              "LED",
+              "Compacto y casi monocromático"
+            ],
+            [
+              "Láser de argón",
+              "Fotocoagulación en la retinopatía diabética"
+            ],
+            [
+              "Láser de rubí pulsado",
+              "Reparar desgarros de retina"
+            ]
+          ],
+          "explain": "Mirar un láser o un arco puede quemar la retina; las gafas protectoras filtran la longitud de onda del láser."
+        },
+        {
+          "id": "u3-l5-e7",
+          "type": "multiple_choice",
+          "concept": "fibra-optica",
+          "source": "§3.17",
+          "prompt": "¿Por qué la luz queda atrapada dentro de una fibra óptica?",
+          "options": [
+            "Por reflexión interna total, porque el núcleo tiene mayor índice que el recubrimiento",
+            "Porque la fibra es opaca",
+            "Porque absorbe la luz y la reemite",
+            "Por difracción en una rejilla"
+          ],
+          "answer": 0,
+          "explain": "Por encima del ángulo crítico, el rayo se refleja. En un haz coherente, como el del endoscopio, cada fibra conserva su posición."
+        },
+        {
+          "id": "u3-l5-e8",
+          "type": "match_pairs",
+          "concept": "sensores-radiacion",
+          "source": "§3.19",
+          "prompt": "Une cada sensor de radiación con su rasgo.",
+          "pairs": [
+            [
+              "Térmico (termistor, termopar)",
+              "Igual de sensible a todas las longitudes de onda, pero lento"
+            ],
+            [
+              "Fotomultiplicador",
+              "El fotodetector más sensible; puede contar fotones"
+            ],
+            [
+              "Fotorresistor (CdS)",
+              "Baja su resistencia con la luz"
+            ],
+            [
+              "Fotodiodo de silicio",
+              "Corriente inversa lineal con la luz; no responde sobre 1100 nm"
+            ]
+          ],
+          "explain": "Los sensores cuánticos responden solo en una banda, pero rápido; los térmicos necesitan un chopper."
+        },
+        {
+          "id": "u3-l5-e9",
+          "type": "true_false",
+          "concept": "biosensores",
+          "source": "§3.16",
+          "statement": "Un biosensor combina un biorreceptor, como una enzima o un anticuerpo, con un transductor que convierte la interacción en señal eléctrica.",
+          "answer": true,
+          "explain": "Según el transductor hay biosensores electroquímicos (amperométricos o potenciométricos), ópticos, acústicos, térmicos y magnéticos."
+        }
+      ]
+    }
+  ]
+}

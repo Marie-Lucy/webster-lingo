@@ -1,0 +1,434 @@
+{
+  "id": "u14",
+  "lessons": [
+    {
+      "id": "u14-l1",
+      "title": "Marcapasos y estimuladores",
+      "source": "§14.1",
+      "exercises": [
+        {
+          "id": "u14-l1-e1",
+          "type": "match_pairs",
+          "concept": "marcapasos",
+          "source": "§14.1",
+          "prompt": "Une cada tipo de marcapasos con su forma de trabajar.",
+          "pairs": [
+            [
+              "Asincrónico",
+              "Estimula a ritmo fijo pase lo que pase"
+            ],
+            [
+              "A demanda",
+              "Solo estimula si no detecta latido propio"
+            ],
+            [
+              "Sincrónico auricular",
+              "Estimula el ventrículo tras detectar la aurícula"
+            ],
+            [
+              "Con respuesta de frecuencia",
+              "Ajusta el ritmo según un sensor de actividad"
+            ]
+          ],
+          "explain": "El asincrónico fue el primero; hoy casi no se usa."
+        },
+        {
+          "id": "u14-l1-e2",
+          "type": "fill_blank",
+          "concept": "marcapasos",
+          "source": "§14.1",
+          "prompt": "La batería de yoduro de ___ da a un marcapasos una vida de unos 10 años.",
+          "answers": [
+            "litio"
+          ],
+          "explain": "Su voltaje en circuito abierto es de 2,8 V; su principal limitación es la alta resistencia interna."
+        },
+        {
+          "id": "u14-l1-e3",
+          "type": "multiple_choice",
+          "concept": "marcapasos",
+          "source": "§14.1",
+          "prompt": "Un marcapasos dura 12 años. Otro igual consume 1,5 veces menos corriente. ¿Cuánto dura el segundo?",
+          "options": [
+            "18 años",
+            "8 años",
+            "12 años",
+            "13,5 años"
+          ],
+          "answer": 0,
+          "explain": "Con la misma capacidad, la duración es inversa a la corriente: 12 × 1,5 = 18 años."
+        },
+        {
+          "id": "u14-l1-e4",
+          "type": "true_false",
+          "concept": "marcapasos",
+          "source": "§14.1",
+          "statement": "Los cables del marcapasos son espirales de alambre para soportar la flexión repetida del corazón.",
+          "answer": true,
+          "explain": "Van dentro de silicona o poliuretano; los electrodos se hacen de platino, acero inoxidable, carbono o titanio."
+        },
+        {
+          "id": "u14-l1-e5",
+          "type": "multiple_choice",
+          "concept": "marcapasos",
+          "source": "§14.1",
+          "prompt": "En el marcapasos sincrónico auricular, ¿por qué se espera unos 120 ms antes de estimular el ventrículo?",
+          "options": [
+            "Imita el retraso del nodo auriculoventricular",
+            "Para cargar la batería",
+            "Para medir la presión",
+            "Para evitar el ruido de red"
+          ],
+          "answer": 0,
+          "explain": "Así la aurícula termina de llenar el ventrículo antes de su contracción."
+        },
+        {
+          "id": "u14-l1-e6",
+          "type": "true_false",
+          "concept": "marcapasos",
+          "source": "§14.1",
+          "statement": "En un marcapasos unipolar, el electrodo indiferente grande suele ser la propia caja metálica.",
+          "answer": true,
+          "explain": "En el bipolar, los dos electrodos están en el corazón."
+        },
+        {
+          "id": "u14-l1-e7",
+          "type": "match_pairs",
+          "concept": "estimuladores",
+          "source": "§14.1",
+          "prompt": "Une cada estimulador con su uso.",
+          "pairs": [
+            [
+              "Implante coclear",
+              "Estimula el nervio auditivo en sordera profunda"
+            ],
+            [
+              "TENS",
+              "Alivia el dolor a través de la piel"
+            ],
+            [
+              "Estimulación eléctrica funcional",
+              "Ayuda a parapléjicos a ponerse de pie"
+            ],
+            [
+              "Prótesis de pie caído",
+              "Levanta el pie al caminar tras un ictus"
+            ]
+          ],
+          "explain": "Las prótesis visuales estimulan la retina o la corteza occipital."
+        },
+        {
+          "id": "u14-l1-e8",
+          "type": "true_false",
+          "concept": "marcapasos-externo",
+          "source": "§14.1",
+          "statement": "El marcapasos transcutáneo externo es indoloro y se usa a largo plazo.",
+          "answer": false,
+          "explain": "Aplica unos 80 mA por la piel del tórax y es doloroso; solo se usa en emergencias o de forma temporal."
+        }
+      ]
+    },
+    {
+      "id": "u14-l2",
+      "title": "Desfibriladores y dispositivos circulatorios",
+      "source": "§14.2–14.5",
+      "exercises": [
+        {
+          "id": "u14-l2-e1",
+          "type": "multiple_choice",
+          "concept": "desfibrilador",
+          "source": "§14.2",
+          "prompt": "Un condensador de 200 μF cargado a 2 kV. ¿Cuánta energía guarda? (E = ½CV²)",
+          "options": [
+            "400 J",
+            "200 J",
+            "800 J",
+            "40 J"
+          ],
+          "answer": 0,
+          "explain": "½ × 200 μF × (2000 V)² = 400 J. La energía entregada al paciente es menor por las pérdidas."
+        },
+        {
+          "id": "u14-l2-e2",
+          "type": "true_false",
+          "concept": "desfibrilador",
+          "source": "§14.2",
+          "statement": "Los electrodos colocados directamente sobre el corazón necesitan menos energía que los externos.",
+          "answer": true,
+          "explain": "Un desfibrilador implantable usa solo de 5 a 30 J."
+        },
+        {
+          "id": "u14-l2-e3",
+          "type": "multiple_choice",
+          "concept": "cardioversion",
+          "source": "§14.2",
+          "prompt": "¿Por qué el cardioversor sincroniza la descarga con la onda R?",
+          "options": [
+            "Una descarga durante la onda T puede provocar fibrilación ventricular",
+            "Para ahorrar batería",
+            "Para medir la presión",
+            "Porque la onda R es más larga"
+          ],
+          "answer": 0,
+          "explain": "Detecta la onda R y descarga unos 30 ms después, fuera del periodo vulnerable."
+        },
+        {
+          "id": "u14-l2-e4",
+          "type": "fill_blank",
+          "concept": "desfibrilador",
+          "source": "§14.2",
+          "prompt": "El circuito de carga tiene R = 46,3 kΩ y C = 31,8 μF; su constante de tiempo es de unos ___ s.",
+          "answers": [
+            "1,47",
+            "1.47",
+            "1,5",
+            "1.5"
+          ],
+          "explain": "τ = RC = 46,3 × 10³ × 31,8 × 10⁻⁶ ≈ 1,47 s."
+        },
+        {
+          "id": "u14-l2-e5",
+          "type": "multiple_choice",
+          "concept": "balon-intraaortico",
+          "source": "§14.3",
+          "prompt": "¿Cuándo se infla el balón de contrapulsación intraaórtico?",
+          "options": [
+            "En diástole, tras cerrarse la válvula aórtica",
+            "En sístole",
+            "Durante la onda P",
+            "Nunca: es fijo"
+          ],
+          "answer": 0,
+          "explain": "Al desinflarse justo antes de la sístole reduce el trabajo del ventrículo; al inflarse mejora la perfusión coronaria."
+        },
+        {
+          "id": "u14-l2-e6",
+          "type": "match_pairs",
+          "concept": "circulacion-extracorporea",
+          "source": "§14.3",
+          "prompt": "Une cada elemento de la circulación extracorpórea con su función.",
+          "pairs": [
+            [
+              "Bomba de rodillos",
+              "Mueve la sangre sin tocarla"
+            ],
+            [
+              "Oxigenador de membrana",
+              "Separa la sangre del oxígeno"
+            ],
+            [
+              "Oxigenador de película",
+              "Expone una lámina de sangre al O₂"
+            ],
+            [
+              "Detector de burbujas",
+              "Evita embolias de aire"
+            ]
+          ],
+          "explain": "El oxigenador de membrana daña menos la sangre."
+        },
+        {
+          "id": "u14-l2-e7",
+          "type": "true_false",
+          "concept": "hemodialisis",
+          "source": "§14.4",
+          "statement": "En la hemodiálisis, la sangre y el líquido de diálisis están separados por una membrana semipermeable.",
+          "answer": true,
+          "explain": "Los desechos pasan por difusión; hay dializadores de espiral, de placas paralelas y de fibras huecas."
+        },
+        {
+          "id": "u14-l2-e8",
+          "type": "multiple_choice",
+          "concept": "hemodialisis",
+          "source": "§14.4",
+          "prompt": "¿Cómo vigila la máquina de diálisis la concentración de electrolitos del líquido?",
+          "options": [
+            "Midiendo su conductividad",
+            "Por su color",
+            "Por su temperatura",
+            "Por su olor"
+          ],
+          "answer": 0,
+          "explain": "Un sensor de conductividad en un puente de resistencias dispara la alarma ante pequeños cambios."
+        },
+        {
+          "id": "u14-l2-e9",
+          "type": "multiple_choice",
+          "concept": "litotricia",
+          "source": "§14.5",
+          "prompt": "¿Cómo rompe los cálculos renales la litotricia extracorpórea?",
+          "options": [
+            "Con ondas de choque concentradas en el cálculo desde fuera del cuerpo",
+            "Con un bisturí",
+            "Con un imán",
+            "Con radiación gamma"
+          ],
+          "answer": 0,
+          "explain": "Las ondas se generan en un foco de un reflector elíptico y convergen en el otro, donde está el cálculo."
+        }
+      ]
+    },
+    {
+      "id": "u14-l3",
+      "title": "Ventilación, infusión y cirugía",
+      "source": "§14.6–14.10",
+      "exercises": [
+        {
+          "id": "u14-l3-e1",
+          "type": "match_pairs",
+          "concept": "ventiladores",
+          "source": "§14.6",
+          "prompt": "Une cada tipo de ventilador con su característica.",
+          "pairs": [
+            [
+              "Controlador",
+              "La máquina fija todo el ciclo"
+            ],
+            [
+              "Asistidor",
+              "El paciente inicia cada respiración"
+            ],
+            [
+              "Presión negativa",
+              "El cuerpo en una cámara sellada"
+            ],
+            [
+              "CPAP",
+              "Presión continua para la apnea del sueño"
+            ]
+          ],
+          "explain": "Los ventiladores pueden ciclar por tiempo, volumen o presión."
+        },
+        {
+          "id": "u14-l3-e2",
+          "type": "true_false",
+          "concept": "ventiladores",
+          "source": "§14.6",
+          "statement": "Un ventilador ciclado por volumen no cambia de fase hasta entregar el volumen fijado.",
+          "answer": true,
+          "explain": "El ciclado por presión cambia al alcanzar una presión dada."
+        },
+        {
+          "id": "u14-l3-e3",
+          "type": "multiple_choice",
+          "concept": "ventilacion-alta-frecuencia",
+          "source": "§14.6",
+          "prompt": "¿Qué caracteriza a la ventilación de alta frecuencia?",
+          "options": [
+            "Frecuencias de 1 a 60 Hz con volúmenes menores que el espacio muerto",
+            "Respiraciones muy lentas y profundas",
+            "No usa oxígeno",
+            "Solo funciona con presión negativa"
+          ],
+          "answer": 0,
+          "explain": "El gas se transporta por una mezcla de convección y difusión molecular."
+        },
+        {
+          "id": "u14-l3-e4",
+          "type": "fill_blank",
+          "concept": "incubadora",
+          "source": "§14.7",
+          "prompt": "La incubadora controla la temperatura con un ___ en un puente de resistencias.",
+          "answers": [
+            "termistor"
+          ],
+          "explain": "El control proporcional ajusta el calefactor; algunas usan la temperatura de la piel del bebé."
+        },
+        {
+          "id": "u14-l3-e5",
+          "type": "true_false",
+          "concept": "incubadora",
+          "source": "§14.7",
+          "statement": "Los bebés pierden gran parte de su calor por radiación, por eso existen calentadores radiantes.",
+          "answer": true,
+          "explain": "Permiten dejar la piel expuesta para que el personal observe y atienda al bebé."
+        },
+        {
+          "id": "u14-l3-e6",
+          "type": "multiple_choice",
+          "concept": "bomba-infusion",
+          "source": "§14.8",
+          "prompt": "¿Qué diferencia una bomba de infusión de lazo cerrado de una de lazo abierto?",
+          "options": [
+            "Ajusta la dosis según una variable medida en el paciente",
+            "Funciona sin electricidad",
+            "Solo usa gravedad",
+            "Es más grande"
+          ],
+          "answer": 0,
+          "explain": "El ejemplo clásico es el páncreas artificial, que dosifica insulina según la glucosa."
+        },
+        {
+          "id": "u14-l3-e7",
+          "type": "true_false",
+          "concept": "bomba-infusion",
+          "source": "§14.8",
+          "statement": "Las bombas implantables permiten llevar quimioterapia directamente al tejido enfermo.",
+          "answer": true,
+          "explain": "Así se reducen los efectos secundarios de la administración general."
+        },
+        {
+          "id": "u14-l3-e8",
+          "type": "match_pairs",
+          "concept": "maquina-anestesia",
+          "source": "§14.8",
+          "prompt": "Une cada sección de la máquina de anestesia con su función.",
+          "pairs": [
+            [
+              "Suministro de gases",
+              "Controla O₂ y N₂O"
+            ],
+            [
+              "Vaporizador",
+              "Añade el anestésico volátil al gas"
+            ],
+            [
+              "Circuito respiratorio",
+              "Lleva el gas al paciente y retira el espirado"
+            ],
+            [
+              "Absorbente de CO₂",
+              "Limpia el gas reinhalado"
+            ]
+          ],
+          "explain": "Los monitores de anestesia vigilan el CO₂, el O₂ y los agentes inhalados."
+        },
+        {
+          "id": "u14-l3-e9",
+          "type": "match_pairs",
+          "concept": "electrocirugia",
+          "source": "§14.9",
+          "prompt": "Une cada modo de electrocirugía con su forma de onda.",
+          "pairs": [
+            [
+              "Corte",
+              "Onda de RF continua"
+            ],
+            [
+              "Coagulación",
+              "Pulsos sinusoidales amortiguados"
+            ],
+            [
+              "Corte mixto",
+              "Combina ambas para cortar sin sangrar"
+            ],
+            [
+              "Electrodo dispersivo",
+              "Cierra el circuito con baja densidad de corriente"
+            ]
+          ],
+          "explain": "Si el electrodo dispersivo hace mal contacto, puede quemar la piel."
+        },
+        {
+          "id": "u14-l3-e10",
+          "type": "true_false",
+          "concept": "laser-terapeutico",
+          "source": "§14.10",
+          "statement": "En oftalmología, el láser sirve para reparar desprendimientos de retina por fotocoagulación.",
+          "answer": true,
+          "explain": "El láser concentra luz coherente en un punto muy fino; también coagula hemorragias digestivas por endoscopia."
+        }
+      ]
+    }
+  ]
+}

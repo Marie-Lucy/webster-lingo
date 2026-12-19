@@ -1,0 +1,512 @@
+{
+  "id": "u9",
+  "lessons": [
+    {
+      "id": "u9-l1",
+      "title": "Medición directa y armónicos",
+      "source": "§9.1–9.2, 9.6",
+      "exercises": [
+        {
+          "id": "u9-l1-e1",
+          "type": "multiple_choice",
+          "concept": "medicion-directa",
+          "source": "§9.1",
+          "prompt": "¿Cuál es el método clínico más común de medir la presión arterial directamente?",
+          "options": [
+            "Un catéter lleno de líquido conectado a un sensor externo",
+            "Un manguito en el brazo",
+            "Un termómetro",
+            "Una fibra óptica en la piel"
+          ],
+          "answer": 0,
+          "explain": "El sistema catéter–llave de tres vías–sensor se llena de suero con heparina y se lava cada pocos minutos para que no coagule."
+        },
+        {
+          "id": "u9-l1-e2",
+          "type": "true_false",
+          "concept": "medicion-directa",
+          "source": "§9.1",
+          "statement": "Los sensores en la punta del catéter eliminan la columna de líquido, que es lo que limita la respuesta en frecuencia.",
+          "answer": true,
+          "explain": "Los hay con galgas en un diafragma o de fibra óptica, que lee la deflexión del diafragma por reflexión de luz."
+        },
+        {
+          "id": "u9-l1-e3",
+          "type": "fill_blank",
+          "concept": "medicion-directa",
+          "source": "§9.1",
+          "prompt": "En la escala ___ de catéteres, el número es unas tres veces el diámetro externo en milímetros.",
+          "answers": [
+            "francesa",
+            "french"
+          ],
+          "explain": "Un catéter F5 mide unos 1,67 mm de diámetro externo."
+        },
+        {
+          "id": "u9-l1-e4",
+          "type": "true_false",
+          "concept": "medicion-directa",
+          "source": "§9.1",
+          "statement": "Los hospitales usan cada vez más sensores de presión desechables para reducir la contaminación cruzada.",
+          "answer": true,
+          "explain": "Son chips de silicio micromaquinados con galgas difundidas en un diafragma, baratos y precisos."
+        },
+        {
+          "id": "u9-l1-e5",
+          "type": "multiple_choice",
+          "concept": "armonicos",
+          "source": "§9.2",
+          "prompt": "Con una frecuencia cardíaca de 120 lpm, si se toman hasta 10 armónicos, ¿qué ancho de banda hace falta?",
+          "options": [
+            "20 Hz",
+            "2 Hz",
+            "120 Hz",
+            "200 Hz"
+          ],
+          "answer": 0,
+          "explain": "120 lpm = 2 Hz de fundamental; 10 × 2 Hz = 20 Hz. Los armónicos superiores al décimo se pueden ignorar."
+        },
+        {
+          "id": "u9-l1-e6",
+          "type": "true_false",
+          "concept": "armonicos",
+          "source": "§9.6",
+          "statement": "Medir la derivada de la presión exige más ancho de banda que medir la presión misma.",
+          "answer": true,
+          "explain": "Derivar multiplica cada armónico por su frecuencia, así que los armónicos altos pesan más."
+        },
+        {
+          "id": "u9-l1-e7",
+          "type": "multiple_choice",
+          "concept": "armonicos",
+          "source": "§9.6",
+          "prompt": "Si solo interesa la presión media, ¿qué ancho de banda necesita el sistema?",
+          "options": [
+            "Muy poco: la media es la componente de continua",
+            "El máximo posible",
+            "Exactamente 20 Hz",
+            "Hasta 2000 Hz"
+          ],
+          "answer": 0,
+          "explain": "El ancho de banda depende de lo que se quiera medir."
+        }
+      ]
+    },
+    {
+      "id": "u9-l2",
+      "title": "El catéter como sistema de segundo orden",
+      "source": "§9.3–9.8",
+      "exercises": [
+        {
+          "id": "u9-l2-e1",
+          "type": "match_pairs",
+          "concept": "modelo-cateter",
+          "source": "§9.3",
+          "prompt": "Une cada propiedad del catéter con su análogo eléctrico.",
+          "pairs": [
+            [
+              "Fricción del líquido",
+              "Resistencia Rc"
+            ],
+            [
+              "Masa del líquido",
+              "Inertancia Lc (inductancia)"
+            ],
+            [
+              "Elasticidad del diafragma",
+              "Compliancia Cd (capacitancia)"
+            ],
+            [
+              "Presión aplicada",
+              "Voltaje de entrada"
+            ]
+          ],
+          "explain": "El conjunto se reduce a un sistema de segundo orden."
+        },
+        {
+          "id": "u9-l2-e2",
+          "type": "multiple_choice",
+          "concept": "modelo-cateter",
+          "source": "§9.3",
+          "prompt": "En el modelo de segundo orden del catéter, ¿cuál es la frecuencia natural?",
+          "options": [
+            "ωn = 1/√(Lc·Cd)",
+            "ωn = Rc·Cd",
+            "ωn = Lc/Rc",
+            "ωn = √(Rc·Lc)"
+          ],
+          "answer": 0,
+          "explain": "El amortiguamiento es ζ = (Rc/2)·√(Cd/Lc). La resistencia viene de la ecuación de Poiseuille."
+        },
+        {
+          "id": "u9-l2-e3",
+          "type": "true_false",
+          "concept": "burbuja",
+          "source": "§9.3",
+          "statement": "Una burbuja de aire en el catéter sube la frecuencia natural del sistema.",
+          "answer": false,
+          "explain": "La burbuja añade compliancia: baja la frecuencia natural y sube el amortiguamiento, y puede deformar los armónicos altos."
+        },
+        {
+          "id": "u9-l2-e4",
+          "type": "fill_blank",
+          "concept": "burbuja",
+          "source": "§9.3",
+          "prompt": "Una burbuja de aire añade ___ en paralelo con la del diafragma.",
+          "answers": [
+            "compliancia",
+            "capacitancia"
+          ],
+          "explain": "Por eso, en el circuito análogo, la burbuja es otro condensador en paralelo."
+        },
+        {
+          "id": "u9-l2-e5",
+          "type": "multiple_choice",
+          "concept": "respuesta-sistema",
+          "source": "§9.4",
+          "prompt": "¿Qué es la «técnica del pop» para caracterizar un catéter?",
+          "options": [
+            "Romper una membrana a presión para aplicar un escalón y ver las oscilaciones",
+            "Inyectar un tinte",
+            "Aplicar una senoide con una bomba",
+            "Medir con ultrasonido"
+          ],
+          "answer": 0,
+          "explain": "Es el método transitorio, sencillo. El sinusoidal es más exacto pero necesita un generador de presión."
+        },
+        {
+          "id": "u9-l2-e6",
+          "type": "true_false",
+          "concept": "parametros-sistema",
+          "source": "§9.5",
+          "statement": "Con la misma longitud, un catéter de teflón responde a frecuencias algo más altas que uno de polietileno, y uno de silicona mucho peor.",
+          "answer": true,
+          "explain": "El teflón es más rígido; la silicona, más compliante, baja mucho la frecuencia natural."
+        },
+        {
+          "id": "u9-l2-e7",
+          "type": "match_pairs",
+          "concept": "distorsion-presion",
+          "source": "§9.7",
+          "prompt": "Une cada distorsión con su rasgo.",
+          "pairs": [
+            [
+              "Sistema subamortiguado",
+              "Sobreestima la presión sistólica"
+            ],
+            [
+              "Sistema sobreamortiguado",
+              "Retrasa y achica la onda"
+            ],
+            [
+              "Latigazo del catéter",
+              "Oscilaciones lentas cuando el flujo golpea el catéter"
+            ],
+            [
+              "Pinzar el catéter",
+              "Sube el amortiguamiento sin cambiar mucho la frecuencia natural"
+            ]
+          ],
+          "explain": "Una burbuja grande o un coágulo en la punta pueden sobreamortiguar el sistema."
+        },
+        {
+          "id": "u9-l2-e8",
+          "type": "true_false",
+          "concept": "presion-venosa",
+          "source": "§9.8",
+          "statement": "Un valor de presión venosa central se acepta solo si se ven las oscilaciones de la respiración.",
+          "answer": true,
+          "explain": "Si no aparecen, el catéter puede estar mal colocado, obstruido por un coágulo o pegado a la pared."
+        },
+        {
+          "id": "u9-l2-e9",
+          "type": "multiple_choice",
+          "concept": "presion-venosa",
+          "source": "§9.8",
+          "prompt": "¿Para qué se vigila la presión venosa central?",
+          "options": [
+            "Evaluar la función del corazón derecho y guiar cuánto líquido dar",
+            "Medir la glucosa",
+            "Calcular la presión intraocular",
+            "Detectar arritmias"
+          ],
+          "answer": 0,
+          "explain": "Se usa en choque, hipo o hipervolemia e insuficiencia circulatoria."
+        }
+      ]
+    },
+    {
+      "id": "u9-l3",
+      "title": "Ruidos cardíacos y cateterismo",
+      "source": "§9.9–9.11",
+      "exercises": [
+        {
+          "id": "u9-l3-e1",
+          "type": "match_pairs",
+          "concept": "ruidos-cardiacos",
+          "source": "§9.9",
+          "prompt": "Une cada ruido cardíaco con su origen.",
+          "pairs": [
+            [
+              "Primer ruido",
+              "Cierre de las válvulas auriculoventriculares al contraerse los ventrículos"
+            ],
+            [
+              "Segundo ruido",
+              "Cierre de las válvulas semilunares"
+            ],
+            [
+              "Tercer ruido",
+              "Fin brusco del llenado rápido ventricular"
+            ],
+            [
+              "Cuarto ruido",
+              "Contracción auricular; no audible, solo se registra"
+            ]
+          ],
+          "explain": "El tercero se oye en niños y algunos adultos; el cuarto aparece en el fonocardiograma."
+        },
+        {
+          "id": "u9-l3-e2",
+          "type": "true_false",
+          "concept": "soplos",
+          "source": "§9.9",
+          "statement": "Los soplos se producen por turbulencia del flujo; los anormales vienen de estenosis o insuficiencias valvulares.",
+          "answer": true,
+          "explain": "Los soplos sistólicos tempranos son comunes en niños y en adultos tras el ejercicio."
+        },
+        {
+          "id": "u9-l3-e3",
+          "type": "multiple_choice",
+          "concept": "ruidos-cardiacos",
+          "source": "§9.9",
+          "prompt": "¿Qué rango de frecuencias cubren los ruidos y soplos cardíacos?",
+          "options": [
+            "0,1 a 2000 Hz",
+            "1 a 10 kHz",
+            "20 kHz a 1 MHz",
+            "0,01 a 1 Hz"
+          ],
+          "answer": 0,
+          "explain": "Por debajo de unos 20 Hz su amplitud está bajo el umbral de audición."
+        },
+        {
+          "id": "u9-l3-e4",
+          "type": "true_false",
+          "concept": "estetoscopio",
+          "source": "§9.9",
+          "statement": "Apretar con fuerza la campana del estetoscopio contra la piel atenúa más las frecuencias bajas que las altas.",
+          "answer": true,
+          "explain": "La piel tensa actúa como diafragma. Con perder solo 3 dB se pueden perder sonidos cerca del umbral de audición."
+        },
+        {
+          "id": "u9-l3-e5",
+          "type": "fill_blank",
+          "concept": "fonocardiograma",
+          "source": "§9.10",
+          "prompt": "El registro gráfico de los ruidos y soplos cardíacos se llama ___.",
+          "answers": [
+            "fonocardiograma"
+          ],
+          "explain": "Elimina la interpretación subjetiva y los relaciona con los eventos eléctricos y mecánicos del ciclo."
+        },
+        {
+          "id": "u9-l3-e6",
+          "type": "multiple_choice",
+          "concept": "cateterismo",
+          "source": "§9.11",
+          "prompt": "¿Qué mide el catéter de Swan–Ganz al enclavarse en una pequeña arteria pulmonar?",
+          "options": [
+            "La presión de enclavamiento, que refleja la de la aurícula izquierda",
+            "La presión intraocular",
+            "La glucosa",
+            "La saturación del cerebro"
+          ],
+          "answer": 0,
+          "explain": "El globo inflado es arrastrado por la sangre sin necesidad de fluoroscopia; también mide el gasto cardíaco por termodilución."
+        },
+        {
+          "id": "u9-l3-e7",
+          "type": "true_false",
+          "concept": "cateterismo",
+          "source": "§9.11",
+          "statement": "Un oxígeno más alto en la sangre del lado derecho del corazón que en las venas cavas sugiere un cortocircuito de izquierda a derecha.",
+          "answer": true,
+          "explain": "Las muestras de sangre de cada cámara sirven para detectar cortocircuitos."
+        },
+        {
+          "id": "u9-l3-e8",
+          "type": "match_pairs",
+          "concept": "cateterismo",
+          "source": "§9.11",
+          "prompt": "Une cada técnica de cateterismo con su uso.",
+          "pairs": [
+            [
+              "Angiografía",
+              "Ver cámaras y vasos con contraste radiopaco"
+            ],
+            [
+              "IVUS",
+              "Corte transversal de la coronaria desde dentro"
+            ],
+            [
+              "PTCA",
+              "Abrir con un globo una coronaria estrechada"
+            ],
+            [
+              "Termodilución",
+              "Medir el gasto cardíaco"
+            ]
+          ],
+          "explain": "La angioplastia evita la cirugía de bypass en muchos pacientes y acorta la estancia."
+        },
+        {
+          "id": "u9-l3-e9",
+          "type": "multiple_choice",
+          "concept": "area-valvular",
+          "source": "§9.11",
+          "prompt": "¿Con qué ecuación se estima el área de una válvula estenótica a partir del gradiente de presión y el flujo?",
+          "options": [
+            "Bernoulli",
+            "Nernst",
+            "Poiseuille",
+            "Stefan–Boltzmann"
+          ],
+          "answer": 0,
+          "explain": "Se corrige con un coeficiente de descarga: ≈ 0,85 para válvulas semilunares y ≈ 0,6 para la mitral."
+        }
+      ]
+    },
+    {
+      "id": "u9-l4",
+      "title": "Medición indirecta y tonometría",
+      "source": "§9.12–9.14",
+      "exercises": [
+        {
+          "id": "u9-l4-e1",
+          "type": "true_false",
+          "concept": "energia-potencial",
+          "source": "§9.12",
+          "statement": "De pie, la presión arterial en el tobillo sube unos 85 mmHg por el peso de la columna de sangre.",
+          "answer": true,
+          "explain": "Por eso el sensor debe ponerse a la altura de la fuente de presión, normalmente el corazón."
+        },
+        {
+          "id": "u9-l4-e2",
+          "type": "multiple_choice",
+          "concept": "energia-cinetica",
+          "source": "§9.12",
+          "prompt": "¿Dónde importa más el término cinético ρu²/2 al medir presión?",
+          "options": [
+            "Donde la sangre va rápido, como la aorta",
+            "En los capilares",
+            "En las venas pequeñas",
+            "En el líquido cefalorraquídeo"
+          ],
+          "answer": 0,
+          "explain": "Un catéter con la punta mirando contra el flujo mide la presión total; uno con orificio lateral, la estática."
+        },
+        {
+          "id": "u9-l4-e3",
+          "type": "multiple_choice",
+          "concept": "medicion-indirecta",
+          "source": "§9.13",
+          "prompt": "Al desinflar el manguito, ¿qué indica el primer sonido de Korotkoff?",
+          "options": [
+            "La presión sistólica",
+            "La presión diastólica",
+            "La presión media",
+            "La frecuencia cardíaca"
+          ],
+          "answer": 0,
+          "explain": "El manguito se desinfla a 2–3 mmHg/s; los sonidos se apagan cerca de la diastólica."
+        },
+        {
+          "id": "u9-l4-e4",
+          "type": "true_false",
+          "concept": "medicion-indirecta",
+          "source": "§9.13",
+          "statement": "El método auscultatorio funciona bien en lactantes, pacientes hipotensos y ambientes ruidosos.",
+          "answer": false,
+          "explain": "Falla en los tres. Además, el manguito debe ser del tamaño adecuado y la audición del operador buena entre 20 y 300 Hz."
+        },
+        {
+          "id": "u9-l4-e5",
+          "type": "true_false",
+          "concept": "medicion-indirecta",
+          "source": "§9.13",
+          "statement": "120/80 mmHg es el valor normal para cualquier persona.",
+          "answer": false,
+          "explain": "Es un error común: el valor normal depende de la edad y el sexo."
+        },
+        {
+          "id": "u9-l4-e6",
+          "type": "multiple_choice",
+          "concept": "doppler-presion",
+          "source": "§9.13",
+          "prompt": "¿Qué ventaja tiene medir la presión con ultrasonido Doppler?",
+          "options": [
+            "Sirve en lactantes, hipotensos y ambientes ruidosos",
+            "No necesita manguito",
+            "Es inmune al movimiento",
+            "Mide la presión venosa"
+          ],
+          "answer": 0,
+          "explain": "Detecta el movimiento de la pared arterial; su punto débil es que el movimiento del cuerpo altera la trayectoria del ultrasonido."
+        },
+        {
+          "id": "u9-l4-e7",
+          "type": "fill_blank",
+          "concept": "oscilometria",
+          "source": "§9.13",
+          "prompt": "En el método oscilométrico, la máxima amplitud de oscilación del manguito corresponde a la presión arterial ___.",
+          "answers": [
+            "media"
+          ],
+          "explain": "Es el valor más robusto del método; la sistólica y la diastólica se estiman con algoritmos."
+        },
+        {
+          "id": "u9-l4-e8",
+          "type": "multiple_choice",
+          "concept": "tonometria",
+          "source": "§9.14",
+          "prompt": "Según la ley de Imbert–Fick, ¿cómo obtiene la presión intraocular el tonómetro de aplanación?",
+          "options": [
+            "Dividiendo la fuerza de aplanación entre el área aplanada",
+            "Midiendo la temperatura de la córnea",
+            "Con un catéter en el ojo",
+            "Con un electrodo en el párpado"
+          ],
+          "answer": 0,
+          "explain": "El tonómetro de Goldmann es el estándar clínico."
+        },
+        {
+          "id": "u9-l4-e9",
+          "type": "match_pairs",
+          "concept": "tonometria",
+          "source": "§9.14",
+          "prompt": "Une cada condición de la tonometría arterial con su motivo.",
+          "pairs": [
+            [
+              "Un hueso detrás de la arteria",
+              "Da apoyo contra la fuerza aplicada"
+            ],
+            [
+              "Aplanar sin ocluir",
+              "La pared deja de soportar tensión, pero la sangre sigue pasando"
+            ],
+            [
+              "Piel delgada sobre la arteria",
+              "No distorsiona la medida"
+            ],
+            [
+              "Sensor más rígido que la arteria",
+              "La fuerza leída sigue a la presión"
+            ]
+          ],
+          "explain": "La arteria radial es el sitio típico; se usan arreglos de sensores de silicio para encontrar la mejor posición."
+        }
+      ]
+    }
+  ]
+}

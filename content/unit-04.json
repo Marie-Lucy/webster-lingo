@@ -12,7 +12,7 @@
           {
             "type": "key",
             "term": "Microcontrolador",
-            "text": "Una computadora completa en un solo chip (CPU, memorias, temporizadores, convertidores y puertos), diseñada para **una** aplicación concreta, casi siempre con alguna interacción humana. Por eso también se le llama SoC, *system on a chip*."
+            "text": "Una computadora completa en un solo chip (CPU, memorias, temporizadores, convertidores y puertos), diseñada para **una** aplicación concreta, casi siempre con alguna interacción humana. Por eso el libro la describe como una «computadora en un chip»."
           },
           {
             "type": "p",
@@ -155,7 +155,7 @@
           "label": "Sistema embebido",
           "lesson": "u4-l1",
           "items": [
-            "Computadora en un chip (SoC)",
+            "Computadora en un chip",
             "Sensor → analógico → ADC → MCU",
             "ECG: ganancia ≈ 5 V / 4 mV",
             "Desplazador: centrar en el rango del ADC"
@@ -234,7 +234,7 @@
               "Marca el ritmo de reloj"
             ]
           ],
-          "explain": "Por tenerlo todo en un chip se le llama «computadora en un chip» o SoC."
+          "explain": "Por tenerlo todo en un chip se le llama «computadora en un chip»."
         },
         {
           "id": "u4-l1-e2",

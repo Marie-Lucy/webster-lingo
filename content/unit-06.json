@@ -64,7 +64,7 @@
           },
           {
             "type": "tip",
-            "text": "A baja frecuencia el material lo cambia todo: a 10 Hz y con 1 cm², un Ag/AgCl tiene menos de 10 Ω, mientras que uno de silicona cargada con carbono ronda los 30 kΩ."
+            "text": "A baja frecuencia el material lo cambia todo: a 10 Hz y con 1 cm², un Ag/AgCl tiene menos de 10 Ω, mientras que uno de goma de silicona cargada con níquel y carbono ronda los 30 kΩ."
           }
         ]
       },
@@ -112,7 +112,7 @@
           {
             "type": "key",
             "term": "Microelectrodos",
-            "text": "Puntas de alrededor de una micra o menos, para medir dentro de una célula sin lesionarla. Los hay **metálicos** y de **micropipeta**: un capilar de vidrio calentado y estirado, lleno de electrolito."
+            "text": "Puntas de unos 0,05 a 10 μm de diámetro, para medir dentro de una célula sin lesionarla. Los hay **metálicos** y de **micropipeta**: un capilar de vidrio calentado y estirado, lleno de electrolito."
           },
           {
             "type": "list",
@@ -128,7 +128,7 @@
           },
           {
             "type": "p",
-            "text": "**Consejos prácticos:** usar electrodos del mismo material para no crear una pila, mantener el gel húmedo y cuidar los cables. Un bisturí eléctrico cercano puede hacer que los electrodos rectifiquen su alta frecuencia y aparezcan saltos en el ECG."
+            "text": "**Consejos prácticos:** electrodo y cable del mismo metal, sin soldaduras que toquen el electrolito, y los dos electrodos de un par del mismo material, para no crear una pila. Cables muy flexibles, con un bucle pegado a la piel que alivie la tensión, y un aislamiento que se ensanche poco a poco donde el cable entra al electrodo, que es donde suele romperse. Un bisturí eléctrico (hacia 500 kHz) puede hacer que los electrodos rectifiquen y aparezcan saltos en el ECG que no se pueden filtrar."
           }
         ]
       }

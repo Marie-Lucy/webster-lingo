@@ -14,7 +14,11 @@
 <body>
   <header class="app-header">
     <p class="app-kicker">Instrumentación médica · Webster</p>
-    <h1 class="app-title title-gothic" data-capitular>Webster Lingo</h1>
+    <div class="title-row">
+      <img class="supporter supporter--left" src="assets/bestiario/dragon-izq.webp" alt="" aria-hidden="true">
+      <h1 class="app-title title-gothic" data-capitular>Webster Lingo</h1>
+      <img class="supporter supporter--right" src="assets/bestiario/dragon-der.webp" alt="" aria-hidden="true">
+    </div>
   </header>
   <div class="cenefa cenefa--caduceo cenefa--header" aria-hidden="true"></div>
 
@@ -26,6 +30,10 @@
 
     <!-- Lección: un ejercicio a la vez -->
     <section id="lesson-view" class="view" aria-label="Lección" hidden>
+    </section>
+
+    <!-- Apuntes del capítulo -->
+    <section id="notes-view" class="view" aria-label="Apuntes" hidden>
     </section>
 
     <!-- Repaso de errores -->

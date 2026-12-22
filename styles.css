@@ -966,3 +966,919 @@ body:not([data-view="map-view"]) .app-kicker {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+/* =========================================================
+   Portada decorada: códice, bestiario y dragones del título
+   ========================================================= */
+
+/* ---------- Dragones a los lados del título ---------- */
+
+.title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.supporter {
+  width: 54px;
+  height: auto;
+  flex: none;
+  pointer-events: none;
+}
+
+.supporter--left  { transform-origin: 80% 70%; }
+.supporter--right { transform-origin: 20% 70%; }
+
+body:not([data-view="map-view"]) .supporter {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .supporter { width: 84px; }
+  .title-row { gap: 14px; }
+}
+
+/* ---------- Disposición del mapa ---------- */
+
+.map-layout {
+  display: grid;
+  gap: 8px;
+}
+
+/* En pantalla ancha: el camino al centro y el códice en una columna fija a la derecha */
+@media (min-width: 1100px) {
+  body[data-view="map-view"] .app {
+    max-width: 1240px;
+  }
+
+  .map-layout {
+    grid-template-columns: minmax(0, 1fr) var(--max-width) minmax(0, 1fr);
+    column-gap: 48px;
+    align-items: start;
+  }
+
+  .map-path {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .codex {
+    grid-column: 3;
+    grid-row: 1;
+    position: sticky;
+    top: 20px;
+    max-width: 320px;
+  }
+}
+
+/* ---------- Códice: libro + progreso ---------- */
+
+.codex {
+  --n: var(--notch);
+  position: relative;
+  display: grid;
+  grid-template-columns: 128px 1fr;
+  gap: 4px 16px;
+  align-items: center;
+  margin: 6px 0 10px;
+  padding: 18px 20px 20px;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 0 0 1px rgba(78, 13, 20, 0.3);
+  -webkit-mask:
+    radial-gradient(var(--n) at 0 0, #0000 98%, #000) 0 0 / 51% 51% no-repeat,
+    radial-gradient(var(--n) at 100% 0, #0000 98%, #000) 100% 0 / 51% 51% no-repeat,
+    radial-gradient(var(--n) at 0 100%, #0000 98%, #000) 0 100% / 51% 51% no-repeat,
+    radial-gradient(var(--n) at 100% 100%, #0000 98%, #000) 100% 100% / 51% 51% no-repeat;
+  mask:
+    radial-gradient(var(--n) at 0 0, #0000 98%, #000) 0 0 / 51% 51% no-repeat,
+    radial-gradient(var(--n) at 100% 0, #0000 98%, #000) 100% 0 / 51% 51% no-repeat,
+    radial-gradient(var(--n) at 0 100%, #0000 98%, #000) 0 100% / 51% 51% no-repeat,
+    radial-gradient(var(--n) at 100% 100%, #0000 98%, #000) 100% 100% / 51% 51% no-repeat;
+}
+
+.codex::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid var(--dorado);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+@media (min-width: 1100px) {
+  .codex {
+    grid-template-columns: 1fr;
+    padding: 22px 24px 24px;
+    text-align: center;
+  }
+}
+
+.codex-book {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.codex-book:focus-visible {
+  outline: 3px solid var(--bermellon);
+  outline-offset: 4px;
+}
+
+/* Libro de fotogramas apilados: solo se ve el de data-frame */
+.book {
+  position: relative;
+  display: grid;
+}
+
+.book-frame {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: auto;
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+
+.book[data-frame="1"] .book-frame[data-n="1"],
+.book[data-frame="2"] .book-frame[data-n="2"],
+.book[data-frame="3"] .book-frame[data-n="3"] {
+  opacity: 1;
+}
+
+.book--portada {
+  filter: drop-shadow(0 8px 10px rgba(78, 13, 20, 0.18));
+}
+
+@media (min-width: 1100px) {
+  .book--portada {
+    width: 250px;
+    margin: 0 auto 6px;
+  }
+}
+
+.codex-kicker,
+.codex-next-kicker {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--terracota);
+}
+
+.codex-count {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+
+.codex-count strong {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+}
+
+.codex-bar {
+  height: 12px;
+  padding: 2px;
+  border: 1px solid var(--borgona);
+  border-radius: 3px;
+  background: var(--crema);
+}
+
+.codex-bar-fill {
+  height: 100%;
+  min-width: 2px;
+  border-radius: 1px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 10px, rgba(200, 169, 126, 0.45) 10px 11px),
+    var(--borgona);
+}
+
+.codex-stats {
+  display: grid;
+  gap: 2px;
+  margin: 10px 0 0;
+  font-size: 0.95rem;
+}
+
+.codex-stat {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px dotted rgba(78, 13, 20, 0.25);
+}
+
+.codex-stat dt { font-style: italic; color: var(--pizarra); }
+.codex-stat dd { margin: 0; font-weight: 600; }
+
+.codex-next {
+  grid-column: 1 / -1;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(200, 169, 126, 0.8);
+  text-align: center;
+}
+
+.codex-next-title {
+  margin: 2px 0 0;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.codex-go {
+  margin-top: 14px;
+}
+
+/* ---------- Bestiario en los márgenes del camino ---------- */
+
+.node-row {
+  position: relative;
+}
+
+.marginalia {
+  position: absolute;
+  top: -8px;
+  width: 98px;
+  height: auto;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 6px 4px rgba(78, 13, 20, 0.12));
+}
+
+/* El hueco del zigzag: a 112 px del centro del nodo, lejos de su rótulo */
+.marginalia--left  { right: calc(50% + 112px); }
+.marginalia--right { left: calc(50% + 112px); }
+
+.marginalia--leon { width: 112px; top: 6px; }
+
+.marginalia.is-mirrored { scale: -1 1; }
+
+.marginalia--wide { display: none; }
+
+@media (min-width: 640px) {
+  .marginalia { width: 150px; top: -20px; }
+  .marginalia--leon { width: 170px; top: 0; }
+  .marginalia--left  { right: calc(50% + 130px); }
+  .marginalia--right { left: calc(50% + 130px); }
+  .marginalia--wide { display: block; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Dragones del título: respiran, cada uno a su ritmo */
+  .supporter--left  { animation: breathe 4.2s ease-in-out infinite; }
+  .supporter--right { animation: breathe 4.2s ease-in-out -2.1s infinite reverse; }
+
+  /* El libro "golpea" un poco al pasar de fotograma */
+  .book.is-thump { animation: thump 0.32s ease-out; }
+
+  /* Criaturas: se dibujan de izquierda a derecha y luego flotan */
+  .marginalia {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0;
+  }
+
+  .marginalia.is-mirrored { clip-path: inset(0 0 0 100%); }
+
+  .marginalia.is-drawn {
+    animation:
+      ink 1.1s cubic-bezier(0.5, 0, 0.2, 1) forwards,
+      float 6s ease-in-out var(--delay, 0s) infinite;
+  }
+
+  .marginalia.is-drawn.is-hopping {
+    animation:
+      ink 0s forwards,
+      hop 0.55s ease-out;
+  }
+
+  /* Premio: el libro sube antes de abrirse */
+  .book--premio { animation: rise 0.45s ease-out; }
+}
+
+@keyframes breathe {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  50% { transform: rotate(-4deg) translateY(-2px); }
+}
+
+@keyframes thump {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.035) translateY(-3px); }
+  100% { transform: scale(1); }
+}
+
+@keyframes ink {
+  to { clip-path: inset(0 0 0 0); opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  50% { translate: 0 -7px; rotate: -1.5deg; }
+}
+
+@keyframes hop {
+  0% { translate: 0 0; }
+  35% { translate: 0 -18px; rotate: -4deg; }
+  70% { translate: 0 2px; }
+  100% { translate: 0 0; }
+}
+
+/* ---------- Premio al completar una lección ---------- */
+
+.book--premio {
+  width: min(280px, 72vw);
+  margin: -8px auto -22px;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 10px 12px rgba(78, 13, 20, 0.2));
+}
+
+/* ---------- Índice de unidades: solo en pantalla ancha ---------- */
+
+.index {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .index {
+    display: block;
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: end;
+    position: sticky;
+    top: 20px;
+    width: 100%;
+    max-width: 300px;
+    padding-top: 100px; /* sitio para el león, que se apoya en la tarjeta */
+  }
+
+  .unit { scroll-margin-top: 16px; }
+}
+
+/* El león monta guardia sobre el índice */
+.index-guard {
+  position: absolute;
+  z-index: 1;
+  top: 2px;
+  left: 50%;
+  width: 150px;
+  translate: -50% 0;
+  scale: -1 1; /* mira hacia el camino */
+  pointer-events: none;
+  filter: drop-shadow(0 6px 4px rgba(78, 13, 20, 0.12));
+}
+
+.index-card {
+  --n: var(--notch);
+  position: relative;
+  padding: 18px 14px 16px;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 0 0 1px rgba(78, 13, 20, 0.3);
+  -webkit-mask:
+    radial-gradient(var(--n) at 0 0, #0000 98%, #000) 0 0 / 51% 51% no-repeat,
+    radial-gradient(var(--n) at 100% 0, #0000 98%, #000) 100% 0 / 51% 51% no-repeat,
+    radial-gradient(var(--n) at 0 100%, #0000 98%, #000) 0 100% / 51% 51% no-repeat,
+    radial-gradient(var(--n) at 100% 100%, #0000 98%, #000) 100% 100% / 51% 51% no-repeat;
+  mask:
+    radial-gradient(var(--n) at 0 0, #0000 98%, #000) 0 0 / 51% 51% no-repeat,
+    radial-gradient(var(--n) at 100% 0, #0000 98%, #000) 100% 0 / 51% 51% no-repeat,
+    radial-gradient(var(--n) at 0 100%, #0000 98%, #000) 0 100% / 51% 51% no-repeat,
+    radial-gradient(var(--n) at 100% 100%, #0000 98%, #000) 100% 100% / 51% 51% no-repeat;
+}
+
+.index-card::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid var(--dorado);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.index-card > .codex-kicker {
+  margin: 6px 0 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--dorado);
+  text-align: center;
+}
+
+.index-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.index-link {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: baseline;
+  padding: 5px 8px;
+  border-radius: 3px;
+  color: var(--borgona);
+  font-size: 0.95rem;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.index-link:hover { background: rgba(255, 255, 255, 0.55); }
+
+.index-link:focus-visible {
+  outline: 3px solid var(--bermellon);
+  outline-offset: 2px;
+}
+
+.index-num {
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--terracota);
+  text-align: right;
+}
+
+.index-count {
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: rgba(78, 13, 20, 0.45);
+}
+
+.index-title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.index-link--todo .index-title { opacity: 0.6; }
+.index-link--done .index-count { color: var(--pizarra); font-size: 0.9rem; }
+
+/* La unidad en curso: cinta borgoña, como un marcapáginas */
+.index-link--current {
+  background: var(--borgona);
+  color: var(--crema);
+  box-shadow: inset 0 0 0 3px var(--borgona), inset 0 0 0 4px var(--dorado);
+}
+
+.index-link--current:hover { background: var(--borgona); }
+.index-link--current .index-num,
+.index-link--current .index-count { color: var(--dorado); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .index-guard { animation: breathe 5s ease-in-out infinite; transform-origin: 50% 90%; }
+}
+
+/* =========================================================
+   Apuntes del capítulo: un folio del códice
+   ========================================================= */
+
+/* Botón "Apuntes" en la tarjeta de unidad */
+.notes-button {
+  margin-top: 12px;
+  padding: 6px 16px;
+  border: none;
+  border-radius: 3px;
+  background: var(--crema);
+  color: var(--borgona);
+  font-family: var(--font-heading);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  box-shadow: inset 0 0 0 1px var(--borgona), 0 3px 0 var(--pizarra);
+  cursor: pointer;
+}
+
+.notes-button::before {
+  content: "❦";
+  margin-right: 8px;
+  font-size: 1.05em;
+  letter-spacing: 0;
+}
+
+.notes-button:active { transform: translateY(2px); box-shadow: inset 0 0 0 1px var(--borgona), 0 1px 0 var(--pizarra); }
+.notes-button:focus-visible { outline: 3px solid var(--bermellon); outline-offset: 3px; }
+
+/* Más ancho para leer cómodo en pantallas grandes */
+@media (min-width: 760px) {
+  body[data-view="notes-view"] .app { max-width: 700px; }
+}
+
+#notes-view > .cenefa {
+  margin-bottom: 22px;
+}
+
+.notes {
+  position: relative;
+  padding: 30px 26px 26px;
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: inset 0 0 0 1px rgba(78, 13, 20, 0.3), 0 10px 24px rgba(78, 13, 20, 0.08);
+}
+
+.notes::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid var(--dorado);
+  pointer-events: none;
+}
+
+@media (min-width: 640px) {
+  .notes { padding: 44px 48px 36px; }
+}
+
+.notes-head {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.notes-title {
+  margin: 0 0 10px;
+  font-size: 2rem;
+  line-height: 1.25;
+}
+
+.notes-intro {
+  margin: 0 auto;
+  max-width: 34em;
+  font-style: italic;
+  font-size: 1.12rem;
+  color: var(--terracota);
+}
+
+.notes-section {
+  margin-top: 30px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(200, 169, 126, 0.8);
+}
+
+.notes-section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  line-height: 1.3;
+  letter-spacing: 0.03em;
+}
+
+.notes-section-num {
+  flex: none;
+  min-width: 2.2em;
+  padding: 2px 6px;
+  border-radius: 2px;
+  background: var(--borgona);
+  color: var(--crema);
+  font-size: 0.8rem;
+  text-align: center;
+  box-shadow: inset 0 0 0 2px var(--borgona), inset 0 0 0 3px var(--dorado);
+}
+
+.notes-source {
+  margin: 4px 0 12px;
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--pizarra);
+}
+
+.notes-p { margin: 0 0 12px; }
+
+/* Primera letra de cada sección, en bermellón */
+.notes-source + .notes-p::first-letter {
+  float: left;
+  margin: 4px 8px 0 0;
+  font-family: var(--font-display);
+  font-size: 3.1em;
+  line-height: 0.8;
+  color: var(--bermellon);
+}
+
+.notes-list {
+  margin: 0 0 14px;
+  padding-left: 1.3em;
+}
+
+.notes-list li { margin-bottom: 6px; }
+.notes-list li::marker { content: "◆  "; color: var(--dorado); font-size: 0.7em; }
+
+.notes strong { font-weight: 600; color: var(--borgona); }
+
+/* Término clave: filete a la izquierda, como una nota al margen */
+.notes-key {
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--pizarra);
+  background: rgba(158, 184, 201, 0.22);
+}
+
+.notes-key-term {
+  margin: 0 0 2px;
+  font-family: var(--font-heading);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.notes-key-text { margin: 0; }
+
+/* "Ojo": la confusión típica */
+.notes-tip {
+  margin: 0 0 14px;
+  padding: 12px 14px 12px 16px;
+  border: 1px solid var(--bermellon);
+  border-radius: 3px;
+  background: rgba(198, 51, 36, 0.06);
+}
+
+.notes-tip-label {
+  margin: 0 0 2px;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--bermellon);
+}
+
+.notes-tip-label::before { content: "☞ "; letter-spacing: 0; }
+.notes-tip-text { margin: 0; }
+
+.notes-formula {
+  margin: 0 0 14px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--dorado);
+  border-bottom: 1px solid var(--dorado);
+  text-align: center;
+}
+
+.notes-formula-tex {
+  margin: 0;
+  font-size: 1.2rem;
+  font-style: italic;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.notes-formula-note {
+  margin-top: 6px;
+  font-size: 0.98rem;
+  text-align: left;
+  color: rgba(78, 13, 20, 0.85);
+}
+
+.notes-practice {
+  margin: 4px 0 0;
+  font-size: 0.95rem;
+  font-style: italic;
+  text-align: right;
+  color: var(--pizarra);
+}
+
+.notes-practice::before { content: "→ "; }
+
+.notes-takeaways {
+  margin-top: 30px;
+  padding: 20px 22px;
+  background: var(--borgona);
+  color: var(--crema);
+  box-shadow: inset 0 0 0 5px var(--borgona), inset 0 0 0 6px var(--dorado);
+}
+
+.notes-takeaways-title {
+  margin: 0 0 8px;
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--dorado);
+}
+
+.notes-takeaways-list { margin: 0; padding-left: 1.4em; }
+.notes-takeaways-list li { margin-bottom: 4px; }
+.notes-takeaways-list li::marker { color: var(--dorado); font-family: var(--font-heading); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .notes { animation: rise 0.4s ease-out; }
+}
+
+/* ---------- Mapa del capítulo (repaso visual) ---------- */
+
+.mindmap-box {
+  container-type: inline-size;
+  margin-top: 30px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(200, 169, 126, 0.8);
+}
+
+.mindmap-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--terracota);
+}
+
+.mindmap-hint {
+  margin: 2px 0 18px;
+  font-size: 0.95rem;
+  font-style: italic;
+  text-align: center;
+  color: var(--pizarra);
+}
+
+/* Móvil: medallón arriba y ramas colgando de un tronco a la izquierda */
+.mindmap {
+  position: relative;
+  display: grid;
+  gap: 14px;
+}
+
+.mindmap-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.mindmap-lines path {
+  fill: none;
+  stroke: var(--branch);
+  stroke-width: 2;
+  stroke-linecap: round;
+  transition: opacity 0.2s ease, stroke-width 0.2s ease;
+}
+
+.mindmap.has-focus .mindmap-lines path:not(.is-focus) { opacity: 0.18; }
+.mindmap-lines path.is-focus { stroke-width: 3.5; }
+
+.mindmap-center {
+  position: relative;
+  z-index: 1;
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: 118px;
+  height: 118px;
+  margin-bottom: 14px;
+  padding: 12px;
+  border-radius: 50%;
+  background: var(--borgona);
+  color: var(--crema);
+  text-align: center;
+  box-shadow:
+    inset 0 0 0 4px var(--borgona),
+    inset 0 0 0 5px var(--dorado),
+    0 0 0 5px var(--crema),
+    0 0 0 6px var(--dorado),
+    0 6px 14px rgba(78, 13, 20, 0.25);
+}
+
+.mindmap-center-star { color: var(--dorado); font-size: 0.8rem; }
+
+.mindmap-center-text {
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+}
+
+.mindmap-branch {
+  position: relative;
+  z-index: 1;
+  display: block;
+  margin-left: 28px;
+  padding: 10px 12px 10px 14px;
+  border: 1px solid color-mix(in srgb, var(--branch) 45%, transparent);
+  border-left: 4px solid var(--branch);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--borgona);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mindmap-branch:focus-visible { outline: 3px solid var(--bermellon); outline-offset: 3px; }
+
+.mindmap-branch[aria-pressed="true"] {
+  transform: scale(1.02);
+  box-shadow: 0 6px 16px rgba(78, 13, 20, 0.16);
+}
+
+.mindmap.has-focus .mindmap-branch[aria-pressed="false"] { opacity: 0.35; }
+
+.mindmap-branch-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.mindmap-branch-num {
+  flex: none;
+  min-width: 1.9em;
+  padding: 1px 5px;
+  border-radius: 2px;
+  background: var(--branch);
+  color: var(--crema);
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.mindmap-branch-label {
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.mindmap-items { display: grid; gap: 3px; }
+
+.mindmap-item {
+  display: block;
+  padding-left: 14px;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  text-indent: -14px;
+}
+
+.mindmap-item::before {
+  content: "◆";
+  display: inline-block;
+  width: 14px;
+  text-indent: 0;
+  font-size: 0.55em;
+  vertical-align: 0.25em;
+  color: var(--branch);
+}
+
+/* Ancho suficiente: ramas a ambos lados del medallón */
+@container (min-width: 560px) {
+  .mindmap {
+    grid-template-columns: minmax(0, 1fr) 118px minmax(0, 1fr);
+    column-gap: 40px;
+    row-gap: 18px;
+    align-items: center;
+  }
+
+  .mindmap-center {
+    grid-column: 2;
+    grid-row: 1 / span var(--rows, 3);
+    align-self: center;
+    margin: 0;
+  }
+
+  .mindmap-branch { margin: 0; }
+  .mindmap-branch--left { grid-column: 1; }
+  .mindmap-branch--right { grid-column: 3; }
+  .mindmap-branch--bottom {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: min(100%, 300px);
+    margin-top: 10px;
+  }
+}
+
+/* La tinta se dibuja rama a rama */
+@media (prefers-reduced-motion: no-preference) {
+  .mindmap-lines path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+
+  .mindmap.is-drawn .mindmap-lines path {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.9s ease-out calc(var(--i) * 0.15s), opacity 0.2s ease, stroke-width 0.2s ease;
+  }
+
+  .mindmap-branch { opacity: 0; translate: 0 6px; }
+
+  .mindmap.is-drawn .mindmap-branch {
+    opacity: 1;
+    translate: 0 0;
+    transition: opacity 0.4s ease calc(0.35s + var(--i) * 0.15s), translate 0.4s ease calc(0.35s + var(--i) * 0.15s), transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .mindmap.is-drawn.has-focus .mindmap-branch[aria-pressed="false"] {
+    opacity: 0.35;
+    transition-delay: 0s;
+  }
+}

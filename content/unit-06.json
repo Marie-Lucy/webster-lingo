@@ -1,5 +1,192 @@
 {
   "id": "u6",
+  "notes": {
+    "title": "Electrodos para biopotenciales",
+    "intro": "El electrodo es la frontera entre dos mundos: en el cable la corriente la llevan electrones; en el cuerpo, iones. Todo lo que pasa en esa frontera (reacciones, capas de carga, piel, movimiento) se cuela en la medida. Un buen registro empieza por entender esa interfaz.",
+    "sections": [
+      {
+        "title": "La interfaz electrodo–electrolito",
+        "source": "§6.1–6.2",
+        "lesson": "u6-l1",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "En el electrolito no hay electrones libres, así que la carga cruza la frontera gracias a **reacciones de oxidación y reducción**: el metal suelta iones o los recoge, y los electrones siguen por el cable. Es como un puesto fronterizo donde se cambia de moneda."
+          },
+          {
+            "type": "key",
+            "term": "Potencial de media celda",
+            "text": "El voltaje que aparece entre un metal y la solución que lo rodea cuando la interfaz está en equilibrio. No se puede medir solo: se compara con un **electrodo de hidrógeno** (H₂ burbujeando sobre platino), al que se asigna 0 V."
+          },
+          {
+            "type": "p",
+            "text": "Su valor depende de la actividad de los iones, según la ecuación de **Nernst**. En soluciones diluidas la actividad se parece a la concentración; en las concentradas es menor."
+          },
+          {
+            "type": "key",
+            "term": "Polarización (sobrepotencial)",
+            "text": "Cuando circula corriente, el potencial se aparta del de equilibrio. Tiene tres orígenes: la **resistencia** de la solución (óhmico), la **concentración** de iones que cambia cerca del electrodo y la **energía de activación** de las reacciones."
+          },
+          {
+            "type": "list",
+            "items": [
+              "**Potencial de unión líquida:** dos soluciones distintas en contacto generan decenas de milivoltios cuando sus iones difunden a ritmos diferentes.",
+              "**Celda Zn / Ag/AgCl:** el cinc, mucho más activo, queda negativo; la diferencia ronda 1 V."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Ag/AgCl y el circuito equivalente",
+        "source": "§6.3–6.4",
+        "lesson": "u6-l2",
+        "blocks": [
+          {
+            "type": "list",
+            "items": [
+              "**Perfectamente polarizable:** no deja que la carga cruce la interfaz; se comporta como un **condensador**. Los de metales nobles, como el platino, se acercan a esto.",
+              "**Perfectamente no polarizable:** la carga cruza libremente y no hay sobrepotencial; se comporta como una **resistencia**. El de Ag/AgCl se acerca a esto."
+            ]
+          },
+          {
+            "type": "key",
+            "term": "Electrodo de Ag/AgCl",
+            "text": "Plata recubierta de cloruro de plata, que es muy poco soluble. Su potencial depende sobre todo del Cl⁻, abundante y estable en el cuerpo, así que **casi no deriva** y genera mucho menos ruido que la plata pura. En la versión sinterizada se mezcla polvo de plata con el AgCl para formar caminos conductores."
+          },
+          {
+            "type": "p",
+            "text": "El electrodo de **calomel** (mercurio con cloruro de mercurio, en KCl saturado) es muy estable y se usa sobre todo como referencia al medir pH."
+          },
+          {
+            "type": "formula",
+            "tex": "Ehc  +  (Rd ‖ Cd)  +  Rs   en serie",
+            "note": "Cd es la **doble capa** de carga en la interfaz y Rd la fuga a través de ella; Rs, la resistencia del electrolito. A frecuencia alta Cd cortocircuita a Rd y queda Rs; a frecuencia baja la impedancia sube a Rs + Rd."
+          },
+          {
+            "type": "tip",
+            "text": "A baja frecuencia el material lo cambia todo: a 10 Hz y con 1 cm², un Ag/AgCl tiene menos de 10 Ω, mientras que uno polarizable puede tener decenas de kΩ."
+          }
+        ]
+      },
+      {
+        "title": "Piel, movimiento y electrodos reales",
+        "source": "§6.5–6.7",
+        "lesson": "u6-l3",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Entre el gel y el cuerpo está la piel, y su capa más externa, el **estrato córneo** (células muertas), es la más resistiva. Lijarla suavemente o frotarla con acetona da un contacto más estable. Las glándulas **sudoríparas** cambian el potencial y la resistencia de la piel: es el reflejo galvánico de la piel (GSR)."
+          },
+          {
+            "type": "key",
+            "term": "Artefacto de movimiento",
+            "text": "Al mover un electrodo **polarizable**, se perturba la doble capa y cambia por un momento el potencial de media celda: aparece un salto en la señal. Los **no polarizables** casi no lo sufren. Como es un artefacto lento, molesta mucho al ECG y poco al EMG, que vive en frecuencias más altas y se puede filtrar."
+          },
+          {
+            "type": "list",
+            "items": [
+              "**Desechables con gel y adhesivo:** espuma con un disco plateado y un broche para el cable. Higiénicos y cómodos; por eso se imponen en hospitales.",
+              "**Flexibles de plata muy fina:** casi transparentes a los rayos X, no hay que quitarlos para una radiografía.",
+              "**Tras una desfibrilación**, los de Ag/AgCl se recuperan rápido; los polarizables se quedan cargados y no dejan ver si la descarga funcionó."
+            ]
+          },
+          {
+            "type": "p",
+            "text": "Dentro del cuerpo, las **agujas** son rígidas y sirven para medidas cortas; para registros crónicos se usan **alambres finos** que atraviesan la piel. Durante el parto, un electrodo en **espiral** de acero inoxidable se fija a la cabeza del bebé para registrar su ECG."
+          }
+        ]
+      },
+      {
+        "title": "Microelectrodos y estimulación",
+        "source": "§6.7–6.11",
+        "lesson": "u6-l4",
+        "blocks": [
+          {
+            "type": "tip",
+            "text": "La impedancia del electrodo y la del amplificador forman un **divisor de voltaje**. Si los electrodos tienen 20 kΩ, el amplificador debe tener una impedancia de entrada **mucho mayor**; si no, atenúa y deforma la señal."
+          },
+          {
+            "type": "p",
+            "text": "La **microfabricación** produce **arreglos** de electrodos idénticos en silicio, cerámica o polímeros flexibles como la poliimida; sirven, por ejemplo, para mapear potenciales sobre el corazón."
+          },
+          {
+            "type": "key",
+            "term": "Microelectrodos",
+            "text": "Puntas de alrededor de una micra o menos, para medir dentro de una célula sin lesionarla. Los hay **metálicos** y de **micropipeta**: un capilar de vidrio calentado y estirado, lleno de electrolito."
+          },
+          {
+            "type": "list",
+            "items": [
+              "La micropipeta tiene una resistencia en serie enorme y capacitancia repartida: actúa como **pasabajas** y responde lento. Se compensa con un amplificador de **capacitancia negativa**.",
+              "En su punta aparecen el potencial de unión líquida y otro debido a la pared de vidrio, que se suman a lo medido."
+            ]
+          },
+          {
+            "type": "key",
+            "term": "Electrodos de estimulación",
+            "text": "Llevan corrientes mucho mayores que los de registro. Con pulsos **bifásicos** la corriente promedio es cero, pero en cada fase la interfaz se polariza. Si la corriente oxida el metal, el electrodo se consume y libera iones al tejido; por eso se buscan materiales como el iridio y su óxido."
+          },
+          {
+            "type": "p",
+            "text": "**Consejos prácticos:** usar electrodos del mismo material para no crear una pila, mantener el gel húmedo y cuidar los cables. Un bisturí eléctrico cercano puede hacer que los electrodos rectifiquen su alta frecuencia y aparezcan saltos en el ECG."
+          }
+        ]
+      }
+    ],
+    "takeaways": [
+      "En el metal circulan electrones; en el cuerpo, iones. Las reacciones los intercambian.",
+      "Potencial de media celda frente al electrodo de hidrógeno (0 V).",
+      "Polarizable = condensador; no polarizable (Ag/AgCl) = resistencia.",
+      "Circuito: Ehc + (Rd ‖ Cd) + Rs; a baja frecuencia pesa Rd.",
+      "El artefacto de movimiento es lento y viene de la doble capa.",
+      "Amplificador con impedancia de entrada mucho mayor que la del electrodo."
+    ],
+    "map": {
+      "center": "Electrodos",
+      "branches": [
+        {
+          "label": "Interfaz",
+          "lesson": "u6-l1",
+          "items": [
+            "Oxidación y reducción en la frontera",
+            "Media celda vs. hidrógeno (0 V)",
+            "Sobrepotencial: óhmico, concentración, activación",
+            "Unión líquida"
+          ]
+        },
+        {
+          "label": "Ag/AgCl y modelo",
+          "lesson": "u6-l2",
+          "items": [
+            "Polarizable ≈ C · no polarizable ≈ R",
+            "Ag/AgCl: estable, poco ruido",
+            "Calomel: referencia de pH",
+            "Ehc + (Rd ‖ Cd) + Rs"
+          ]
+        },
+        {
+          "label": "Piel y superficie",
+          "lesson": "u6-l3",
+          "items": [
+            "Estrato córneo: lijar",
+            "GSR: sudor",
+            "Artefacto de movimiento: doble capa",
+            "Desechables, flexibles, espiral fetal"
+          ]
+        },
+        {
+          "label": "Micro y estímulo",
+          "lesson": "u6-l4",
+          "items": [
+            "Divisor de voltaje: Zin ≫ Zelectrodo",
+            "Micropipeta: pasabajas → C negativa",
+            "Arreglos microfabricados",
+            "Estimulación bifásica; iridio"
+          ]
+        }
+      ]
+    }
+  },
   "lessons": [
     {
       "id": "u6-l1",

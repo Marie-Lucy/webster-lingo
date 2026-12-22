@@ -1,5 +1,180 @@
 {
   "id": "u10",
+  "notes": {
+    "title": "Flujo y volumen de sangre",
+    "intro": "Saber cuánta sangre bombea el corazón, o cuánta llega a una pierna, es más difícil que medir una presión: no se puede cortar un vaso para meter un caudalímetro. Así que se usan trucos indirectos: diluir un trazador, aprovechar el magnetismo, escuchar ecos de ultrasonido o pesar con electricidad y luz cuánto se hincha un tejido.",
+    "sections": [
+      {
+        "title": "Dilución de indicador",
+        "source": "§10.1–10.2",
+        "lesson": "u10-l1",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Los caudalímetros industriales (de orificio o turbina) no sirven para la sangre: habría que cortar el vaso y se formarían coágulos. Los métodos de **dilución** dan en cambio un flujo **promediado** en varios latidos, no el pulsátil instantáneo."
+          },
+          {
+            "type": "formula",
+            "tex": "Fick:  F = (dm/dt) / (Ca − Cv)",
+            "note": "El indicador es el propio oxígeno que se respira. Ejemplo: 75 ml × 60 lpm = 4500 ml/min; con 0,20 y 0,15 ml de O₂ por ml, el consumo es 4500 × 0,05 = 225 ml/min. No es tóxico, pero exige que el gasto se mantenga constante varios minutos."
+          },
+          {
+            "type": "key",
+            "term": "Inyección rápida",
+            "text": "Se inyecta de golpe una cantidad conocida de indicador y se mide su concentración aguas abajo. El flujo es la cantidad inyectada dividida por el **área bajo la curva** de concentración. Como la sangre recircula y deforma la cola, se extrapola su caída exponencial."
+          },
+          {
+            "type": "list",
+            "items": [
+              "**Verde de indocianina:** absorbe sobre todo a 805 nm, el punto isosbéstico, así que la saturación de O₂ no altera la lectura. Con un cortocircuito de izquierda a derecha, el pico de recirculación llega **antes**.",
+              "**Termodilución:** el indicador es **frío**: suero helado inyectado por un catéter y un termistor más adelante que registra el enfriamiento. Es el método clínico más común para el gasto cardíaco."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Electromagnéticos y ultrasonido",
+        "source": "§10.3–10.4",
+        "lesson": "u10-l2",
+        "blocks": [
+          {
+            "type": "formula",
+            "tex": "e = B · L · u",
+            "note": "Flujómetro **electromagnético**: la sangre, que conduce, se mueve dentro de un campo magnético como el cable de un generador, y entre dos electrodos aparece un voltaje proporcional a su velocidad. A diferencia de la dilución, mide el flujo **pulsátil instantáneo**."
+          },
+          {
+            "type": "p",
+            "text": "Con campo continuo, los electrodos se polarizan y derivan, por eso se usa un campo **alterno**, de unos 400 Hz: frecuencias más bajas piden sondas grandes y más altas dan problemas de capacitancia parásita."
+          },
+          {
+            "type": "tip",
+            "text": "El campo alterno induce además un **voltaje de transformador**, proporcional a dB/dt y desfasado 90° de la señal de flujo. Se elimina con un electrodo fantasma, con un demodulador sensible a la fase o muestreando cuando B no cambia. La sonda perivascular debe ajustar bien al vaso para que los electrodos lo toquen."
+          },
+          {
+            "type": "p",
+            "text": "Los transductores de **ultrasonido** suelen ser cerámicas como el titanato–zirconato de plomo, de alta eficiencia y moldeables. Elegir la frecuencia es un compromiso: la absorción del tejido crece con la frecuencia, pero la resolución y la dispersión en los glóbulos piden frecuencias altas."
+          },
+          {
+            "type": "key",
+            "term": "Tiempo de tránsito",
+            "text": "Se envían pulsos aguas arriba y aguas abajo; la diferencia de tiempos es proporcional a la velocidad media. Es muy pequeña, así que exige una electrónica muy precisa."
+          }
+        ]
+      },
+      {
+        "title": "Doppler y sensores térmicos",
+        "source": "§10.4–10.5",
+        "lesson": "u10-l3",
+        "blocks": [
+          {
+            "type": "formula",
+            "tex": "fd = 2 · f0 · u · cos θ / c",
+            "note": "La frecuencia se desplaza **dos veces**: al llegar al glóbulo y al rebotar. Ejemplo: 7,5 MHz, 30°, c = 1500 m/s y fd = 12,6 kHz → u ≈ 1,45 m/s."
+          },
+          {
+            "type": "p",
+            "text": "La señal Doppler no es un tono puro sino una **banda** parecida al ruido: cada glóbulo va a su velocidad, pasa poco tiempo por el haz y hay turbulencia. Un pasaaltas de unos 100 Hz quita el eco fuerte y lento de las **paredes** del vaso, a cambio de perder las velocidades muy lentas."
+          },
+          {
+            "type": "list",
+            "items": [
+              "**Direccional:** si la sangre se acerca, la fase de la señal se adelanta; si se aleja, se retrasa. Un simple contador de cruces por cero pierde el sentido.",
+              "**Pulsado:** emite pulsos y escucha solo el eco que llega tras cierto tiempo, es decir, desde cierta profundidad. Pero debe analizar un eco antes del siguiente pulso, y a la vez muestrear lo bastante rápido para cumplir Nyquist: un tira y afloja entre profundidad y velocidad máxima.",
+              "**Láser Doppler:** un láser de He–Ne en la piel; los glóbulos en movimiento ensanchan el espectro de la luz reflejada."
+            ]
+          },
+          {
+            "type": "key",
+            "term": "Convección térmica",
+            "text": "Un sensor caliente se enfría más cuanto más rápido pasa la sangre a su lado. Es **no lineal**: muy sensible a velocidades bajas y poco a las altas. Se usa en modo de **temperatura constante**, porque la realimentación acelera mucho su respuesta."
+          }
+        ]
+      },
+      {
+        "title": "Pletismografía",
+        "source": "§10.6–10.8",
+        "lesson": "u10-l4",
+        "blocks": [
+          {
+            "type": "key",
+            "term": "Pletismógrafo de cámara con oclusión venosa",
+            "text": "Se mete la extremidad en una cámara y un manguito impide que salga la sangre venosa; la arterial sigue entrando y la extremidad se hincha. El flujo es la pendiente: F = dV/dt. Es el método no invasivo preciso de referencia."
+          },
+          {
+            "type": "p",
+            "text": "La **pletismografía de impedancia** hace pasar una corriente pequeña de alta frecuencia (hacia 100 kHz, para que la piel moleste poco y la corriente no estimule) y mide cómo cambia la impedancia cuando cambia el volumen de sangre. Con **cuatro electrodos** (dos inyectan corriente y dos miden voltaje), la piel solo causa un error de segundo orden."
+          },
+          {
+            "type": "list",
+            "items": [
+              "**Transtorácica:** mide bien la **frecuencia respiratoria** (no tanto el volumen) y se usa para vigilar la apnea; hay que distinguir la respiración del artefacto cardíaco.",
+              "**Cardiografía de impedancia:** estima cambios de gasto cardíaco latido a latido, útil para tendencias.",
+              "**Tomografía de impedancia:** 16 electrodos alrededor del tórax dan N(N − 1)/2 = 120 medidas para reconstruir una imagen de resistividad.",
+              "**Composición corporal:** de muñeca a tobillo dominan el brazo y la pierna; el tronco, aunque es la mitad de la masa, aporta menos del 5 % de la impedancia."
+            ]
+          },
+          {
+            "type": "key",
+            "term": "Fotopletismografía",
+            "text": "Una luz y un fotodetector sobre la piel siguen el pulso de sangre. Es mala midiendo volumen, pero responde al latido real; bien blindada funciona incluso durante la electrocirugía. Su enemigo es el **movimiento**."
+          }
+        ]
+      }
+    ],
+    "takeaways": [
+      "Fick: flujo = consumo / diferencia arteriovenosa.",
+      "Inyección rápida: cantidad / área bajo la curva; termodilución es lo clínico.",
+      "Electromagnético: e = B·L·u, flujo pulsátil, campo alterno.",
+      "Doppler: fd = 2·f0·u·cos θ / c; el pulsado elige la profundidad.",
+      "Impedancia con cuatro electrodos; transtorácica para la respiración.",
+      "Fotopletismografía: buena para el pulso, mala para el volumen."
+    ],
+    "map": {
+      "center": "Flujo y volumen",
+      "branches": [
+        {
+          "label": "Dilución",
+          "lesson": "u10-l1",
+          "items": [
+            "Fick: F = (dm/dt)/(Ca − Cv)",
+            "Inyección rápida: área bajo la curva",
+            "Verde de indocianina, 805 nm",
+            "Termodilución: suero frío"
+          ]
+        },
+        {
+          "label": "Electromagnético y ultrasonido",
+          "lesson": "u10-l2",
+          "items": [
+            "e = B·L·u, flujo instantáneo",
+            "Campo alterno ≈ 400 Hz",
+            "Voltaje de transformador a 90°",
+            "Tiempo de tránsito"
+          ]
+        },
+        {
+          "label": "Doppler y térmico",
+          "lesson": "u10-l3",
+          "items": [
+            "fd = 2·f0·u·cos θ / c",
+            "Pasaaltas contra el eco de pared",
+            "Direccional · pulsado · láser",
+            "Convección: no lineal"
+          ]
+        },
+        {
+          "label": "Pletismografía",
+          "lesson": "u10-l4",
+          "items": [
+            "Oclusión venosa: F = dV/dt",
+            "Impedancia a ≈ 100 kHz, 4 electrodos",
+            "Tomografía: N(N − 1)/2",
+            "Fotopletismografía: pulso"
+          ]
+        }
+      ]
+    }
+  },
   "lessons": [
     {
       "id": "u10-l1",

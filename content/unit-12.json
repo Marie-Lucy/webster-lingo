@@ -1,5 +1,148 @@
 {
   "id": "u12",
+  "notes": {
+    "title": "El laboratorio clínico",
+    "intro": "Detrás de cada análisis de sangre hay instrumentos que hacen preguntas muy concretas a una muestra: cuánta luz absorbe, a qué velocidad viaja por una columna o un gel, cuántas células pasan por un agujero. Este capítulo recorre esos instrumentos, del espectrofotómetro al contador de células.",
+    "sections": [
+      {
+        "title": "Espectrofotometría y fotometría",
+        "source": "§12.1",
+        "lesson": "u12-l1",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Un **espectrofotómetro** es una cadena: fuente de luz, un **monocromador** que deja pasar una sola longitud de onda, la cubeta con la muestra y un detector. Detectores, amplificadores y computadora forman el sistema fotométrico."
+          },
+          {
+            "type": "formula",
+            "tex": "A = log(P₀/P) = a·b·C",
+            "note": "**Ley de Beer**: la absorbancia crece en proporción directa con la concentración y el largo del camino. Por eso se informa la absorbancia y no la transmitancia, que cae de forma logarítmica. Si la muestra no cumple la ley, se usa una curva de calibración."
+          },
+          {
+            "type": "list",
+            "items": [
+              "**Filtros de vidrio:** absorben; bastan para una exactitud modesta.",
+              "**Filtros de interferencia:** reflexiones entre capas finas refuerzan una sola longitud de onda.",
+              "**Prismas y rejillas:** el vidrio no sirve por debajo de 350 nm; ahí hace falta **cuarzo**."
+            ]
+          },
+          {
+            "type": "key",
+            "term": "Llama y absorción atómica",
+            "text": "En la **fotometría de llama** solo ~1 % de los átomos se excita y emite, así que se usa sobre todo para Na⁺ y K⁺, con un estándar interno (el litio, que no debe estar ya en el paciente). La **absorción atómica** mide al revés: los átomos en estado fundamental absorben la luz de una lámpara del mismo elemento. Es muy exacta para Ca, Pb, Cu o Zn."
+          },
+          {
+            "type": "tip",
+            "text": "La **fluorometría** excita la muestra a una longitud de onda y mide la luz que reemite a otra más larga. Es muy sensible, pero las muestras deben estar muy diluidas para que otras sustancias no absorban la fluorescencia."
+          }
+        ]
+      },
+      {
+        "title": "Analizadores, cromatografía y electroforesis",
+        "source": "§12.2–12.4",
+        "lesson": "u12-l2",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Un **analizador automático** pipetea, mezcla, incuba y lee cientos de muestras sin manos. Detecta coágulos con un sensor de presión en la sonda y mide **hemólisis, ictericia y lipemia** con un análisis policromático, algo que a simple vista sería muy subjetivo."
+          },
+          {
+            "type": "key",
+            "term": "Quimioluminiscencia",
+            "text": "La reacción **emite luz por sí misma**, sin fuente que ilumine. Sin luz de fondo, unida a la separación con partículas paramagnéticas, da gran sensibilidad y rango dinámico."
+          },
+          {
+            "type": "p",
+            "text": "La **cromatografía** separa una mezcla porque cada componente se reparte distinto entre una fase **móvil** y otra **estacionaria**: unos avanzan rápido y otros se quedan. Pese al nombre, hoy no usa colores."
+          },
+          {
+            "type": "list",
+            "items": [
+              "En el cromatograma, el **tiempo de retención** dice *qué* compuesto es.",
+              "El **área** bajo el pico dice *cuánto* hay.",
+              "Sirve, por ejemplo, para identificar drogas en una sobredosis."
+            ]
+          },
+          {
+            "type": "tip",
+            "text": "En la **electroforesis** las proteínas migran en un campo eléctrico sobre acetato de celulosa y un densitómetro mide cada banda. Ojo: un tampón **más concentrado** las hace migrar **más lento**, porque sus iones llevan más parte de la corriente."
+          }
+        ]
+      },
+      {
+        "title": "Hematología",
+        "source": "§12.5",
+        "lesson": "u12-l3",
+        "blocks": [
+          {
+            "type": "key",
+            "term": "Contador Coulter",
+            "text": "Las células, suspendidas en suero salino, pasan una a una por una abertura diminuta. Cada célula conduce menos que el líquido y produce un pulso de **resistencia**; la altura del pulso es proporcional a su **volumen**. La muestra lleva **EDTA** para que no coagule."
+          },
+          {
+            "type": "list",
+            "items": [
+              "Tres aberturas en paralelo y un **circuito de votación**: si coinciden, se promedian.",
+              "Se corrige la **coincidencia** de dos células a la vez en la abertura.",
+              "Rojos y plaquetas se separan por **tamaño**; un lisante rompe los rojos para medir Hb y contar blancos."
+            ]
+          },
+          {
+            "type": "formula",
+            "tex": "MCV = HCT·10 / RBC",
+            "note": "Con MCV = 90 μm³ y HCT = 40 %, RBC ≈ 4,44 × 10⁶/μl. Los demás índices salen igual: MCH (Hb por célula), MCHC (Hb por volumen) y **RDW**, el coeficiente de variación del volumen."
+          },
+          {
+            "type": "tip",
+            "text": "En la anemia **ferropénica** el RDW suele estar alto y el MCV bajo o normal; combinar índices ayuda a distinguirla de la talasemia. El diferencial de leucocitos se hace por **citometría de flujo**, y los **microarreglos** analizan miles de fragmentos de ADN o proteínas a la vez."
+          }
+        ]
+      }
+    ],
+    "takeaways": [
+      "Beer: absorbancia proporcional a la concentración.",
+      "Por debajo de 350 nm, cuarzo; el vidrio no sirve.",
+      "Llama: Na⁺ y K⁺; absorción atómica: Ca, Pb, Cu, Zn.",
+      "Cromatografía: tiempo de retención = qué; área = cuánto.",
+      "Coulter: pulso de resistencia proporcional al volumen.",
+      "MCV = HCT·10/RBC; RDW alto en la ferropenia."
+    ],
+    "map": {
+      "center": "Laboratorio",
+      "branches": [
+        {
+          "label": "Fotometría",
+          "lesson": "u12-l1",
+          "items": [
+            "A = log(P₀/P), Beer",
+            "Filtros · prisma · rejilla",
+            "Llama vs. absorción atómica",
+            "Fluorometría: diluir"
+          ]
+        },
+        {
+          "label": "Separar y automatizar",
+          "lesson": "u12-l2",
+          "items": [
+            "Analizador automático",
+            "Quimioluminiscencia",
+            "Cromatografía: retención y área",
+            "Electroforesis y tampón"
+          ]
+        },
+        {
+          "label": "Hematología",
+          "lesson": "u12-l3",
+          "items": [
+            "Coulter: pulso ∝ volumen",
+            "Votación y coincidencia",
+            "MCV · MCH · MCHC · RDW",
+            "Citometría y microarreglos"
+          ]
+        }
+      ]
+    }
+  },
   "lessons": [
     {
       "id": "u12-l1",

@@ -20,7 +20,18 @@ styles.css      estilos y paleta
 app.js          navegación, mapa, progreso, repaso
 exercises.js    un renderizador por tipo de ejercicio
 content/        course.json y un unit-XX.json por capítulo
+tools/          validador de contenido y kit de láminas
 ```
+
+## Validar el contenido
+
+Antes de subir un capítulo nuevo:
+
+```
+node tools/validate-content.mjs
+```
+
+Revisa ids únicos, campos obligatorios y el formato de cada tipo de ejercicio. Sale con código 1 si encuentra errores.
 
 El contenido vive solo en `content/`. Agregar un capítulo = un `unit-XX.json` nuevo y una línea en `course.json`, sin tocar el código.
 
@@ -39,4 +50,4 @@ Estilo neomedieval editorial. Roles de color (en `styles.css`):
 | Dorado arena | `#C8A97E` | Filetes y ornamento (nunca texto) |
 | Negro carbón | `#161312` | Repaso, claroscuro |
 
-Fuentes: UnifrakturMaguntia solo para capitulares, Cinzel para encabezados y EB Garamond para el texto.
+Fuentes: UnifrakturCook para los títulos góticos (la primera letra es una capitular en imagen), Cinzel para encabezados y EB Garamond para el texto.

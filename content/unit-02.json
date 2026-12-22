@@ -1,5 +1,246 @@
 {
   "id": "u2",
+  "notes": {
+    "title": "Amplificadores y procesamiento de señales",
+    "intro": "Casi toda señal biológica llega débil y sucia. El amplificador operacional es la navaja suiza que la limpia: con un chip y unos pocos resistores y condensadores se amplifica, se resta, se compara, se integra o se filtra. Este capítulo enseña a pensar con él.",
+    "sections": [
+      {
+        "title": "El op-amp ideal y sus dos reglas",
+        "source": "§2.1–2.3",
+        "lesson": "u2-l1",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Para diseñar se parte de un **op-amp ideal**: ganancia infinita, impedancia de entrada infinita, impedancia de salida cero y ancho de banda infinito. Es una ficción útil: se diseña con ella y después se comprueba si lo no ideal importa."
+          },
+          {
+            "type": "key",
+            "term": "Regla 1",
+            "text": "Con la salida en su zona lineal, las dos entradas están al **mismo voltaje**. Si no lo estuvieran, la ganancia infinita daría una salida infinita."
+          },
+          {
+            "type": "key",
+            "term": "Regla 2",
+            "text": "**No entra corriente** por ninguna de las dos entradas."
+          },
+          {
+            "type": "p",
+            "text": "La salida no puede ir más allá de las fuentes: con ±15 V, la zona lineal garantizada es de unos ±10 V. Si la ganancia empuja más, el op-amp **satura**."
+          },
+          {
+            "type": "formula",
+            "tex": "Inversor:  vo/vi = −Rf/Ri        No inversor:  vo/vi = (Rf + Ri)/Ri",
+            "note": "Con Ri = 10 kΩ y Rf = 100 kΩ, el inversor da −10. El no inversor siempre da una ganancia positiva y mayor o igual que 1."
+          },
+          {
+            "type": "list",
+            "items": [
+              "**Tierra virtual:** en el inversor, la entrada negativa queda a 0 V sin estar conectada a tierra (por la Regla 1). Toda la corriente de Ri sigue por Rf.",
+              "**Sumador inversor:** varias entradas, cada una con su resistor; cuanto menor la resistencia, más pesa esa entrada.",
+              "**Seguidor de ganancia 1:** parece inútil, pero es un **búfer**. No le pide corriente a la fuente, así una fuente delicada puede alimentar una carga exigente."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Restar bien: diferencial e instrumentación",
+        "source": "§2.4–2.5",
+        "lesson": "u2-l2",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "El cuerpo actúa como antena: lleva encima un gran voltaje de la red eléctrica que llega **igual** a los dos electrodos (*modo común*). La señal útil es la **diferencia** entre ellos. Un amplificador diferencial ideal amplifica la diferencia e ignora lo común, como unas tijeras cerradas: por mucho que las muevas juntas, no cortan."
+          },
+          {
+            "type": "formula",
+            "tex": "CMRR = Gd / Gc        en dB: 20·log(Gd / Gc)",
+            "note": "Ejemplo de ECG: Gd = 1000 y un modo común de 100 V que debe salir como máximo como 0,01 V → Gc = 10⁻⁴ → CMRR = 10⁷ = 140 dB."
+          },
+          {
+            "type": "p",
+            "text": "El diferencial de un solo op-amp tiene **impedancia de entrada baja**: sirve para fuentes de baja resistencia, como un puente de galgas, pero no para electrodos. La solución es poner delante dos no inversores… con un truco."
+          },
+          {
+            "type": "tip",
+            "text": "Dos no inversores con su Ri a tierra amplifican lo común igual que la diferencia y **no mejoran** la CMRR. La mejora llega al unir las dos Ri en un solo R1 que flota entre ellos: eso es el **amplificador de instrumentación**."
+          },
+          {
+            "type": "formula",
+            "tex": "Primera etapa:  Gd = (2R2 + R1)/R1        Gc = 1",
+            "note": "Con R2 = 10 kΩ y R1 = 2 kΩ, Gd = 11. Cambiando solo R1 se ajusta la ganancia. Como Gc = 1, la CMRR de esa etapa es igual a su Gd."
+          }
+        ]
+      },
+      {
+        "title": "Decidir, rectificar y aislar",
+        "source": "§2.6–2.8, 2.11",
+        "lesson": "u2-l3",
+        "blocks": [
+          {
+            "type": "key",
+            "term": "Comparador",
+            "text": "Mira si la entrada está por encima o por debajo de un umbral y responde con una salida tipo lógica: sí o no."
+          },
+          {
+            "type": "key",
+            "term": "Histéresis",
+            "text": "Con un poco de realimentación **positiva**, el umbral de subida y el de bajada se separan. Así el ruido cerca del umbral ya no hace que la salida tiemble."
+          },
+          {
+            "type": "p",
+            "text": "Un diodo solo no conduce por debajo de unos 0,7 V, así que no sirve para rectificar señales pequeñas. El **rectificador de precisión** mete el diodo dentro del lazo de realimentación: el op-amp divide ese límite por su ganancia. La versión de onda completa entrega el valor absoluto, y con un integrador detrás sirve para cuantificar la amplitud del EMG."
+          },
+          {
+            "type": "formula",
+            "tex": "V_BE = 0,060 · log(Ic / Is)",
+            "note": "El **amplificador logarítmico** usa esta relación de un transistor: cada vez que la corriente se multiplica por 10, la salida sube solo 60 mV. Comprime rangos enormes. Necesita compensar la temperatura."
+          },
+          {
+            "type": "key",
+            "term": "Optoaislador",
+            "text": "Un LED convierte la señal en luz, la luz cruza un hueco aislante y un fotodetector la convierte de nuevo en electricidad. No hay cable entre los dos lados: protege al paciente y separa, por ejemplo, la etapa de alto voltaje de un desfibrilador de su microcontrolador. Además, la luz no se ve afectada por interferencias electromagnéticas."
+          }
+        ]
+      },
+      {
+        "title": "Integrar, derivar y filtrar",
+        "source": "§2.9–2.10, 2.12",
+        "lesson": "u2-l4",
+        "blocks": [
+          {
+            "type": "formula",
+            "tex": "Integrador:  vo = −(1/RC) ∫ vi dt        |Vo/Vi| = 1/(ωτ)",
+            "note": "Con una entrada constante, la salida crece en rampa y tarda τ = RC en igualar a la entrada. La ganancia vale 1 cuando ωτ = 1."
+          },
+          {
+            "type": "tip",
+            "text": "Todo integrador real termina derivando hasta saturar, por las corrientes de polarización. Hace falta un modo de reiniciarlo: el integrador de tres modos tiene interruptores para fijar la condición inicial, integrar y mantener."
+          },
+          {
+            "type": "p",
+            "text": "El **diferenciador** hace lo contrario: su ganancia sube con la frecuencia, así que **realza el ruido**. Se le pone un condensador pequeño en paralelo con R para frenarlo. Bien usado es muy útil: la onda R del ECG tiene la pendiente más empinada, así que un diferenciador y un comparador la detectan."
+          },
+          {
+            "type": "formula",
+            "tex": "Pasabajas activo:  fc = 1 / (2π·Rf·Cf)",
+            "note": "Con Rf = 100 kΩ y Cf = 10 nF: τ = 1 ms y fc ≈ 159 Hz. Por debajo de fc se comporta como un inversor; por encima, como un integrador."
+          },
+          {
+            "type": "list",
+            "items": [
+              "**Pasaaltas:** un condensador en la entrada bloquea la continua.",
+              "**Pasabanda:** combina ambos cortes con un solo op-amp.",
+              "**Amplificador de carga:** para sensores piezoeléctricos. La entrada es tierra virtual, el cable queda sin voltaje y su capacitancia no roba carga, así que se pueden usar cables largos."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Cuando el op-amp no es ideal",
+        "source": "§2.13–2.18",
+        "lesson": "u2-l5",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "El op-amp real tiene ganancia finita, que además cae con la frecuencia. Los modelos **compensados internamente** limitan el desfase para no oscilar con ninguna ganancia mayor que 1."
+          },
+          {
+            "type": "formula",
+            "tex": "Ancho de banda = GBW / ganancia del circuito",
+            "note": "Con un producto ganancia–ancho de banda de 4 MHz: ganancia 10 → 400 kHz; ganancia 100 → 40 kHz. Lo que ganas en ganancia lo pierdes en ancho de banda."
+          },
+          {
+            "type": "formula",
+            "tex": "Slew rate:  fp = Sr / (2π·Vor)",
+            "note": "La salida no puede cambiar más rápido que Sr voltios por microsegundo. Con 15 V/μs y 10 V de salida, fp ≈ 239 kHz; por encima, una senoide grande se deforma."
+          },
+          {
+            "type": "list",
+            "items": [
+              "**Ganancia de lazo:** cuanto mayor, más manda la realimentación (resistores estables) y menos el op-amp.",
+              "**Offset y deriva:** pocos milivoltios de error que sí importan con señales de milivoltios (termopares, galgas). Se anulan con un potenciómetro, pero derivan con la temperatura.",
+              "**Ruido 1/f:** el ruido crece a bajas frecuencias, justo donde viven muchas señales biológicas.",
+              "**Corrientes de polarización:** se compensan poniendo en la entrada positiva un resistor igual a la combinación de los que ve la negativa; queda solo la diferencia entre ambas corrientes.",
+              "**Resistencias reales:** la realimentación sube muchísimo la de entrada y baja muchísimo la de salida."
+            ]
+          },
+          {
+            "type": "key",
+            "term": "Demodulador sensible a la fase",
+            "text": "Multiplica la señal por el portador de referencia. Lo que llega en fase da salida positiva; a 180°, negativa; lo que llega a 90° y la continua promedian cero. Por eso rechaza tan bien el ruido. Lo usan el LVDT y el flujómetro electromagnético."
+          },
+          {
+            "type": "key",
+            "term": "Temporizador 555",
+            "text": "Genera ondas cuadradas. Ciclo de trabajo = tiempo en alto / periodo; con 3 ms alto y 1 ms bajo, 75 %. En su montaje típico siempre supera el 50 %."
+          }
+        ]
+      }
+    ],
+    "takeaways": [
+      "Regla 1: entradas al mismo voltaje. Regla 2: no entra corriente.",
+      "Inversor −Rf/Ri; no inversor (Rf + Ri)/Ri, siempre ≥ 1.",
+      "CMRR = Gd/Gc; el de instrumentación la sube uniendo las Ri en un solo R1.",
+      "Histéresis = realimentación positiva contra el ruido en el umbral.",
+      "El integrador deriva y hay que reiniciarlo; el diferenciador realza el ruido.",
+      "Ancho de banda = GBW / ganancia; el slew rate limita las señales grandes y rápidas."
+    ],
+    "map": {
+      "center": "Amplificadores y señales",
+      "branches": [
+        {
+          "label": "Op-amp ideal",
+          "lesson": "u2-l1",
+          "items": [
+            "Regla 1: mismo voltaje; Regla 2: sin corriente",
+            "Inversor −Rf/Ri · no inversor (Rf+Ri)/Ri",
+            "Tierra virtual y sumador",
+            "Seguidor = búfer"
+          ]
+        },
+        {
+          "label": "Diferencial e instrumentación",
+          "lesson": "u2-l2",
+          "items": [
+            "Amplifica la diferencia, ignora el modo común",
+            "CMRR = Gd/Gc (ECG ≈ 140 dB)",
+            "R1 flotante: Gd = (2R2+R1)/R1, Gc = 1",
+            "Para biopotenciales"
+          ]
+        },
+        {
+          "label": "Comparar y aislar",
+          "lesson": "u2-l3",
+          "items": [
+            "Comparador + histéresis",
+            "Rectificador de precisión: diodo en el lazo",
+            "Logarítmico: 60 mV por década",
+            "Optoaislador: la señal cruza como luz"
+          ]
+        },
+        {
+          "label": "Integrar y filtrar",
+          "lesson": "u2-l4",
+          "items": [
+            "Integrador: rampa, deriva, reinicio",
+            "Diferenciador: realza ruido; detecta la onda R",
+            "fc = 1/(2πRC)",
+            "Amplificador de carga para piezo"
+          ]
+        },
+        {
+          "label": "Op-amp real",
+          "lesson": "u2-l5",
+          "items": [
+            "Ancho de banda = GBW / ganancia",
+            "Slew rate limita amplitud × frecuencia",
+            "Offset, deriva, ruido 1/f, polarización",
+            "Demodulador sensible a la fase · 555"
+          ]
+        }
+      ]
+    }
+  },
   "lessons": [
     {
       "id": "u2-l1",

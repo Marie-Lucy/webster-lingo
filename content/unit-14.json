@@ -1,5 +1,142 @@
 {
   "id": "u14",
+  "notes": {
+    "title": "Dispositivos terapéuticos y prótesis",
+    "intro": "Hasta aquí los instrumentos escuchaban al cuerpo; ahora le responden. Marcapasos que marcan el ritmo, descargas que reinician un corazón, máquinas que bombean, filtran o respiran por el paciente, y herramientas que cortan con corriente o con luz. La idea común: entregar energía o materia en la dosis justa y en el momento justo.",
+    "sections": [
+      {
+        "title": "Marcapasos y estimuladores",
+        "source": "§14.1",
+        "lesson": "u14-l1",
+        "blocks": [
+          {
+            "type": "list",
+            "items": [
+              "**Asincrónico:** estimula a ritmo fijo pase lo que pase; fue el primero y hoy casi no se usa.",
+              "**A demanda:** se calla si detecta latidos propios y solo actúa cuando faltan.",
+              "**Sincrónico auricular:** sigue a la aurícula y estimula el ventrículo unos **120 ms** después, para que se llene antes de contraerse."
+            ]
+          },
+          {
+            "type": "key",
+            "term": "Batería de yoduro de litio",
+            "text": "Unos **2,8 V** en circuito abierto y una vida de unos **10 años**. Su principal límite es la alta resistencia interna. Con la misma capacidad, la vida es inversa a la corriente: consumir 1,5 veces menos alarga 12 años a 18."
+          },
+          {
+            "type": "p",
+            "text": "Los cables son **espirales** de alambre dentro de silicona o poliuretano, para aguantar millones de flexiones. En el **unipolar** el electrodo indiferente es la propia caja metálica; en el **bipolar** los dos electrodos están en el corazón."
+          },
+          {
+            "type": "tip",
+            "text": "El marcapasos **transcutáneo** externo aplica unos 80 mA por la piel del tórax: es **doloroso** y solo sirve en emergencias. Otros estimuladores tratan el dolor, la audición (implante coclear) o la vista (retina o corteza occipital)."
+          }
+        ]
+      },
+      {
+        "title": "Desfibriladores y dispositivos circulatorios",
+        "source": "§14.2–14.5",
+        "lesson": "u14-l2",
+        "blocks": [
+          {
+            "type": "formula",
+            "tex": "E = ½·C·V²",
+            "note": "Un **desfibrilador** carga un condensador y lo descarga a través del tórax. Con 200 μF a 2 kV guarda 400 J; al paciente llega menos por las pérdidas. La carga sigue τ = RC (46,3 kΩ × 31,8 μF ≈ 1,47 s)."
+          },
+          {
+            "type": "list",
+            "items": [
+              "Con electrodos **sobre el corazón** basta mucha menos energía; un implantable usa 5 a 30 J.",
+              "La **cardioversión** se sincroniza con la onda R (unos 30 ms después) para no caer en el periodo vulnerable."
+            ]
+          },
+          {
+            "type": "key",
+            "term": "Balón intraaórtico",
+            "text": "Se **infla en la diástole** para empujar sangre a las coronarias y se **desinfla justo antes de la sístole** para que el ventrículo trabaje contra menos presión."
+          },
+          {
+            "type": "p",
+            "text": "La **circulación extracorpórea** reemplaza corazón y pulmón durante la cirugía; el oxigenador de membrana daña menos la sangre. En la **hemodiálisis**, una membrana semipermeable deja pasar los desechos por difusión, y un sensor de **conductividad** vigila los electrolitos del líquido."
+          },
+          {
+            "type": "tip",
+            "text": "La **litotricia** usa un reflector **elíptico**: las ondas de choque nacen en un foco y convergen en el otro, donde está el cálculo renal."
+          }
+        ]
+      },
+      {
+        "title": "Ventilación, infusión y cirugía",
+        "source": "§14.6–14.10",
+        "lesson": "u14-l3",
+        "blocks": [
+          {
+            "type": "key",
+            "term": "Ventiladores",
+            "text": "Se clasifican por **qué** los hace pasar de inspiración a espiración: el **tiempo**, el **volumen** entregado o la **presión** alcanzada. La ventilación de **alta frecuencia** usa volúmenes pequeños a ritmo muy rápido; el gas avanza por convección y difusión."
+          },
+          {
+            "type": "p",
+            "text": "La **incubadora** controla la temperatura con un termistor en puente y control proporcional, a veces con la temperatura de la piel del bebé. Como los recién nacidos pierden mucho calor por **radiación**, los calentadores radiantes permiten atenderlos con la piel expuesta."
+          },
+          {
+            "type": "list",
+            "items": [
+              "**Bomba de lazo abierto:** dosifica lo programado.",
+              "**Bomba de lazo cerrado:** ajusta según una medida; el ejemplo es el **páncreas artificial** con la glucosa.",
+              "**Implantables:** llevan, por ejemplo, quimioterapia directamente al tejido."
+            ]
+          },
+          {
+            "type": "tip",
+            "text": "La **electrocirugía** corta con una onda continua de radiofrecuencia y coagula con ráfagas. Si el **electrodo dispersivo** hace mal contacto, la corriente se concentra y quema la piel. El **láser** concentra luz coherente: en oftalmología fotocoagula desprendimientos de retina."
+          }
+        ]
+      }
+    ],
+    "takeaways": [
+      "Marcapasos a demanda: solo actúa si faltan latidos.",
+      "Litio-yodo: ~2,8 V, ~10 años; vida inversa a la corriente.",
+      "Desfibrilador: E = ½CV²; cardioversión tras la onda R.",
+      "Balón intraaórtico: infla en diástole, desinfla antes de sístole.",
+      "Ventiladores ciclados por tiempo, volumen o presión.",
+      "Electrocirugía: cuidado con el electrodo dispersivo."
+    ],
+    "map": {
+      "center": "Terapia",
+      "branches": [
+        {
+          "label": "Marcapasos",
+          "lesson": "u14-l1",
+          "items": [
+            "Asincrónico · demanda · sincrónico",
+            "Litio-yodo, ~10 años",
+            "Uni- vs. bipolar",
+            "Transcutáneo: doloroso"
+          ]
+        },
+        {
+          "label": "Desfibrilación y circulación",
+          "lesson": "u14-l2",
+          "items": [
+            "E = ½CV²",
+            "Sincronizar con la onda R",
+            "Balón intraaórtico",
+            "Diálisis · litotricia"
+          ]
+        },
+        {
+          "label": "Soporte y cirugía",
+          "lesson": "u14-l3",
+          "items": [
+            "Ciclado: tiempo · volumen · presión",
+            "Incubadora y radiante",
+            "Bomba de lazo cerrado",
+            "Electrocirugía · láser"
+          ]
+        }
+      ]
+    }
+  },
   "lessons": [
     {
       "id": "u14-l1",

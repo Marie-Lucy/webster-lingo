@@ -1,5 +1,189 @@
 {
   "id": "u7",
+  "notes": {
+    "title": "Amplificadores de biopotenciales",
+    "intro": "Ya sabemos de dónde salen los biopotenciales y cómo se recogen. Falta lo difícil: amplificarlos miles de veces sin amplificar también el zumbido de la red, sin saturarse con un desfibrilador y sin poner en riesgo al paciente. El ECG es el caso de estudio.",
+    "sections": [
+      {
+        "title": "Requisitos y derivaciones del ECG",
+        "source": "§7.1–7.2",
+        "lesson": "u7-l1",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Un amplificador de biopotenciales debe tener **impedancia de entrada alta** (para no cargar a los electrodos), **alta CMRR** (para ignorar lo común), una banda de frecuencias adecuada, **protección** para el paciente y para sí mismo, y una forma rápida de **calibrarse**."
+          },
+          {
+            "type": "key",
+            "term": "Vector de derivación",
+            "text": "Cada derivación «mira» el corazón desde una dirección. Su voltaje es el **producto punto** entre el vector cardíaco y el vector de esa derivación: si son perpendiculares, la derivación marca cero."
+          },
+          {
+            "type": "list",
+            "items": [
+              "**Einthoven:** I (brazo izquierdo − brazo derecho), II (pierna izquierda − brazo derecho), III (pierna izquierda − brazo izquierdo). Forman un triángulo y, por Kirchhoff, **I + III = II**.",
+              "**Terminal central de Wilson:** une los tres electrodos de las extremidades con resistencias iguales y da su promedio, una referencia casi fija.",
+              "**Aumentadas (aVR, aVL, aVF):** quitan de la terminal la resistencia del electrodo que explora; dan un 50 % más de voltaje.",
+              "Las seis derivaciones del plano frontal, con −aVR, quedan cada 30°: sirven para estimar la dirección del vector cardíaco.",
+              "**Precordiales (V1–V6):** electrodos en el pecho respecto a Wilson; miran el corazón en el plano **transversal**."
+            ]
+          },
+          {
+            "type": "p",
+            "text": "El electrocardiógrafo inyecta un pulso de calibración de **1 mV** en cada canal para poder leer amplitudes, y hoy un microcontrolador arma las 12 derivaciones y propone un análisis automático."
+          }
+        ]
+      },
+      {
+        "title": "Problemas e interferencias",
+        "source": "§7.3",
+        "lesson": "u7-l2",
+        "blocks": [
+          {
+            "type": "list",
+            "items": [
+              "**Distorsión de baja frecuencia:** si el corte inferior es demasiado alto, la línea base deja de ser horizontal y las ondas monofásicas parecen bifásicas.",
+              "**Distorsión de alta frecuencia:** si el corte superior es bajo, se redondean las esquinas y se achica el QRS.",
+              "**Saturación:** un offset grande de los electrodos más un QRS grande recortan la señal.",
+              "**Lazo de tierra:** dos aparatos conectados a tierras distintas hacen circular corriente por el paciente."
+            ]
+          },
+          {
+            "type": "p",
+            "text": "La red eléctrica se acopla a los cables por **capacitancia**: les inyecta una pequeña corriente de desplazamiento. Si esa corriente atraviesa impedancias de electrodo distintas, aparece una diferencia de voltaje que el amplificador toma por señal."
+          },
+          {
+            "type": "formula",
+            "tex": "6 nA × 20 kΩ = 120 μV de interferencia",
+            "note": "Se reduce blindando los cables y bajando la impedancia piel–electrodo. Un cable suelto o roto es peor: queda flotando y se carga mucho."
+          },
+          {
+            "type": "tip",
+            "text": "Ni con una CMRR infinita basta: si los electrodos tienen **impedancias distintas** y la entrada no es infinita, parte del modo común se convierte en señal diferencial antes de llegar al amplificador."
+          },
+          {
+            "type": "list",
+            "items": [
+              "**Inducción magnética:** el campo de la red induce un voltaje proporcional al **área** del lazo de cables. Se reduce **trenzando** los cables o pegándolos al cuerpo.",
+              "**Radiofrecuencia:** pequeños condensadores en la entrada la cortocircuitan sin afectar al ECG.",
+              "**EMG:** los músculos entre los electrodos añaden su propia señal; se pide al paciente que se relaje."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Protección, pierna derecha y otros amplificadores",
+        "source": "§7.4–7.7",
+        "lesson": "u7-l3",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "La entrada debe sobrevivir a transitorios enormes, como un **desfibrilador**. Se protege con limitadores de voltaje (diodos, Zener, tubos de gas) que no conducen con señales normales y descargan los picos."
+          },
+          {
+            "type": "tip",
+            "text": "Un blindaje electrostático a tierra frena los campos **eléctricos**, pero no los **magnéticos** de baja frecuencia: para eso haría falta mu-metal. Es más fácil reducir el área del lazo."
+          },
+          {
+            "type": "key",
+            "term": "Pierna derecha activa",
+            "text": "En vez de conectar la pierna derecha directamente a tierra, un amplificador mide el voltaje de modo común y lo devuelve **invertido** al cuerpo: realimentación negativa que reduce el modo común. La resistencia efectiva a tierra es la del electrodo dividida por (1 + ganancia). Si aparece un voltaje peligroso, ese amplificador satura y el paciente queda prácticamente aislado: más seguridad."
+          },
+          {
+            "type": "list",
+            "items": [
+              "**EMG de superficie:** de microvoltios a algunos milivoltios, con electrodos de baja impedancia y frecuencias más altas que el ECG.",
+              "**Capacitancia negativa:** con ganancia Av, la capacitancia de entrada equivalente es (1 − Av)·Cf; si Av > 1 se vuelve negativa y cancela la de la micropipeta, que así puede seguir cambios rápidos.",
+              "**Preamplificador de ECG:** 1 μF con 3,3 MΩ dan τ = 3,3 s (corte ≈ 0,05 Hz). Un interruptor acorta τ para recuperarse rápido tras saturar por una desfibrilación."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Procesado, monitores y telemetría",
+        "source": "§7.8–7.11",
+        "lesson": "u7-l4",
+        "blocks": [
+          {
+            "type": "list",
+            "items": [
+              "**Cardiotacómetro latido a latido:** calcula la frecuencia como el inverso de cada intervalo R–R, así que cualquier variación se ve al instante.",
+              "**Integrador de EMG:** valor absoluto, integración y reinicio al llegar a un umbral; contar los reinicios da la actividad total.",
+              "**ECG fetal:** en el abdomen de la madre, sus QRS son mucho **más fuertes** que los del feto; se usan detectores de anticoincidencia o se resta el ECG materno.",
+              "**Vectorcardiograma:** dibuja el bucle del vector cardíaco en tres planos. Es valioso en investigación; en la clínica manda el ECG de 12 derivaciones."
+            ]
+          },
+          {
+            "type": "formula",
+            "tex": "SNR tras promediar n respuestas = SNR inicial × √n",
+            "note": "De 1:1 a 5:1 hacen falta 25 repeticiones; a 25:1, 625. Funciona porque el ruido es **aleatorio** respecto al estímulo y se cancela, mientras la respuesta se repite igual y se suma."
+          },
+          {
+            "type": "p",
+            "text": "Los **monitores cardíacos** vigilan continuamente, dan alarmas, registran arritmias y algunos son tan pequeños que se implantan bajo la piel. Para detectar un electrodo suelto inyectan una pequeña corriente constante: si el gel se seca, la resistencia sube, el voltaje se dispara y salta el aviso."
+          },
+          {
+            "type": "key",
+            "term": "Biotelemetría",
+            "text": "Envía la señal por radio. Nyquist pide muestrear al doble de la frecuencia máxima, pero en la práctica se usa **5 veces o más**. Aísla muy bien al paciente, pero no es inmune al ruido: otras emisoras parecidas interfieren y una antena mal orientada corta la señal."
+          }
+        ]
+      }
+    ],
+    "takeaways": [
+      "Entrada alta, CMRR alta, banda adecuada, protección y calibración.",
+      "Einthoven: I + III = II. Wilson promedia; aumentadas +50 %.",
+      "Interferencia de red = corriente de desplazamiento × desbalance de electrodos.",
+      "Campo magnético: reducir el área del lazo trenzando cables.",
+      "Pierna derecha activa: devuelve el modo común invertido y aísla si satura.",
+      "Promediar n veces mejora la SNR en √n."
+    ],
+    "map": {
+      "center": "Amplificar biopotenciales",
+      "branches": [
+        {
+          "label": "Derivaciones",
+          "lesson": "u7-l1",
+          "items": [
+            "Voltaje = producto punto",
+            "Einthoven: I + III = II",
+            "Wilson · aumentadas · precordiales",
+            "Calibración de 1 mV"
+          ]
+        },
+        {
+          "label": "Interferencias",
+          "lesson": "u7-l2",
+          "items": [
+            "Distorsión de baja y alta frecuencia",
+            "Desplazamiento × desbalance de Z",
+            "Lazo magnético: trenzar",
+            "Lazos de tierra · EMG"
+          ]
+        },
+        {
+          "label": "Protección",
+          "lesson": "u7-l3",
+          "items": [
+            "Limitadores contra desfibrilación",
+            "Pierna derecha activa",
+            "Capacitancia negativa",
+            "τ = 3,3 s con reinicio rápido"
+          ]
+        },
+        {
+          "label": "Procesado y monitores",
+          "lesson": "u7-l4",
+          "items": [
+            "Cardiotacómetro latido a latido",
+            "Promediado: SNR × √n",
+            "ECG fetal · vectorcardiograma",
+            "Telemetría: muestrear 5× o más"
+          ]
+        }
+      ]
+    }
+  },
   "lessons": [
     {
       "id": "u7-l1",

@@ -1,5 +1,141 @@
 {
   "id": "u15",
+  "notes": {
+    "title": "Seguridad eléctrica",
+    "intro": "Un hospital está lleno de enchufes, cables y pacientes que no pueden apartarse: sedados, mojados, con catéteres que llegan al corazón. Este último capítulo explica qué hace la corriente al cuerpo, por qué unos pocos microamperios pueden bastar, y qué capas de protección, normas y pruebas evitan que un equipo médico se vuelva peligroso.",
+    "sections": [
+      {
+        "title": "Efectos de la electricidad",
+        "source": "§15.1–15.5",
+        "lesson": "u15-l1",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Para que la corriente haga daño, el cuerpo tiene que formar parte de un circuito entre **dos puntos**. El efecto depende de la intensidad, la frecuencia, la duración y, sobre todo, del **camino** que siga."
+          },
+          {
+            "type": "list",
+            "items": [
+              "**Umbral de percepción:** apenas un hormigueo.",
+              "**Corriente de soltar:** a partir de ella los músculos se contraen y ya no se puede soltar el cable.",
+              "**Fibrilación ventricular:** el corazón tiembla sin bombear; **no se detiene sola** al cortar la corriente. Es la principal causa de muerte por descarga.",
+              "Con corrientes de **varios amperios** el corazón entero se contrae y puede recuperar el ritmo al cortar."
+            ]
+          },
+          {
+            "type": "key",
+            "term": "Susceptibilidad",
+            "text": "Los **50–60 Hz** de la red son especialmente peligrosos; a frecuencias altas los umbrales suben, por eso la electrocirugía usa RF. La **reobase** es la corriente mínima con un pulso muy largo; la **cronaxia**, la duración a la que hace falta el **doble** de la reobase. Un estímulo durante la **onda T** puede desatar la fibrilación."
+          },
+          {
+            "type": "tip",
+            "text": "**Macrochoque:** la corriente entra y sale por la piel y solo una fracción pequeña pasa por el corazón; la piel seca (capa córnea) protege, la piel mojada o con gel no. **Microchoque:** con un catéter o un cable de marcapasos, la corriente llega **directo** al corazón y bastan microamperios. Casi siempre viene de diferencias de potencial entre tierras; por eso se limita a **40 mV** entre superficies conductoras cerca del paciente."
+          }
+        ]
+      },
+      {
+        "title": "Distribución y protección",
+        "source": "§15.3–15.9",
+        "lesson": "u15-l2",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "En la red normal un conductor está a tierra, así que tocar el **vivo** y cualquier objeto conectado a tierra cierra el circuito. El **tercer cable**, verde, une el chasis a tierra: si un fallo interno lo electrifica, la corriente se va por ahí y dispara el interruptor."
+          },
+          {
+            "type": "key",
+            "term": "Sistema aislado",
+            "text": "Un **transformador de aislamiento** deja ambos conductores sin referencia a tierra: un **primer fallo** a tierra no produce corriente peligrosa, solo convierte el sistema en uno con tierra. El **monitor de aislamiento (LIM)** avisa de ese fallo cuando la corriente de riesgo supera unos **2 mA**. Nació en los quirófanos por los anestésicos inflamables."
+          },
+          {
+            "type": "list",
+            "items": [
+              "**GFCI:** compara la corriente que va y la que vuelve; corta si la diferencia supera unos **6 mA**.",
+              "**No** se pone en el soporte vital: cortarle la energía es peor que un fallo pequeño, y además no detecta microchoques.",
+              "Otras protecciones: doble aislamiento, bajo voltaje, tierra equipotencial y aislar las conexiones del paciente."
+            ]
+          },
+          {
+            "type": "formula",
+            "tex": "error = V_aislamiento / IMRR",
+            "note": "Un **amplificador de aislamiento** con 120 dB (10⁶) de rechazo y 1000 V de modo de aislamiento deja pasar 1 mV: el 0,1 % de una señal de 1 V. El aislamiento puede ser por transformador, óptico o capacitivo."
+          }
+        ]
+      },
+      {
+        "title": "Normas y pruebas",
+        "source": "§15.6–15.13",
+        "lesson": "u15-l3",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Un **código** solo tiene requisitos obligatorios («deberá»); una **norma** puede incluir recomendaciones. La **IEC 60601-1** fija los límites de fuga para equipos médicos, y la armonización internacional permite fabricar un mismo equipo seguro para cualquier país."
+          },
+          {
+            "type": "list",
+            "items": [
+              "**Tomacorrientes:** el probador de tres luces **no** detecta todos los errores; da bien aunque tierra y neutro estén intercambiados.",
+              "**Tierra del equipo:** la resistencia de la clavija al chasis debe quedar por debajo de unos **0,15 Ω**, doblando el cable mientras se mide.",
+              "**Fuga en cables del paciente:** típicamente unos **50 μA**, y mucho menos, unos **10 μA**, en los que van al corazón.",
+              "**Corriente de aislamiento:** la que pasaría si apareciera voltaje de red en el paciente; la prueba más exigente."
+            ]
+          },
+          {
+            "type": "key",
+            "term": "Compatibilidad electromagnética",
+            "text": "Un equipo no debe **emitir** interferencias ni ser **sensible** a ellas. La emisión conducida se mide con una **LISN** de 50 Ω; la radiada, girando el equipo y subiendo la antena para hallar el máximo, en un sitio abierto lejos de reflejos o en una **cámara anecoica**, cuyas paredes absorben las ondas."
+          },
+          {
+            "type": "tip",
+            "text": "La seguridad eléctrica no se prueba una vez: los equipos se revisan al recibirlos y de forma periódica, porque cables, clavijas y aislamientos se desgastan con el uso."
+          }
+        ]
+      }
+    ],
+    "takeaways": [
+      "La fibrilación no para sola: hay que desfibrilar.",
+      "50–60 Hz es lo más peligroso; la RF no estimula.",
+      "Microchoque: catéter al corazón, bastan microamperios.",
+      "Sistema aislado: un primer fallo no es peligroso; el LIM avisa.",
+      "GFCI corta a ~6 mA, pero nunca en soporte vital.",
+      "IEC 60601-1 fija las fugas; el probador de 3 luces engaña."
+    ],
+    "map": {
+      "center": "Seguridad eléctrica",
+      "branches": [
+        {
+          "label": "Efectos",
+          "lesson": "u15-l1",
+          "items": [
+            "Percepción · soltar · fibrilación",
+            "50–60 Hz, onda T",
+            "Reobase y cronaxia",
+            "Macro- vs. microchoque"
+          ]
+        },
+        {
+          "label": "Protección",
+          "lesson": "u15-l2",
+          "items": [
+            "Tercer cable a tierra",
+            "Transformador aislado · LIM",
+            "GFCI: no en soporte vital",
+            "Amplificador de aislamiento"
+          ]
+        },
+        {
+          "label": "Normas y pruebas",
+          "lesson": "u15-l3",
+          "items": [
+            "Código vs. norma · IEC 60601-1",
+            "Probador de 3 luces",
+            "Fuga: ~10 μA al corazón",
+            "EMC: LISN · cámara anecoica"
+          ]
+        }
+      ]
+    }
+  },
   "lessons": [
     {
       "id": "u15-l1",

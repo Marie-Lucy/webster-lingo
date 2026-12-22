@@ -1,5 +1,241 @@
 {
   "id": "u3",
+  "notes": {
+    "title": "Sensores básicos y principios",
+    "intro": "Un sensor es un traductor: recibe un idioma físico (movimiento, fuerza, calor, luz) y lo dice en voltios. Cada principio de traducción tiene su acento: unos oyen lo lento, otros solo lo rápido; unos son grandes y estables, otros diminutos y veloces. Este capítulo es un catálogo razonado de esos traductores.",
+    "sections": [
+      {
+        "title": "Desplazamiento, galgas y puentes",
+        "source": "§3.1–3.3",
+        "lesson": "u3-l1",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "El sensor de desplazamiento más sencillo es un **potenciómetro**: un cursor que se desliza sobre una resistencia y reparte el voltaje. Es lineal: uno rotatorio de 270° alimentado con 10 V da unos 6,67 V al girar 180°. Si es **bobinado**, el cursor salta de una vuelta de alambre a la siguiente y la salida cambia a escalones, lo que limita su resolución."
+          },
+          {
+            "type": "key",
+            "term": "Galga extensiométrica",
+            "text": "Un conductor que cambia de resistencia al estirarse. Su **factor de galga** G = (ΔR/R) / (ΔL/L) dice cuán sensible es."
+          },
+          {
+            "type": "list",
+            "items": [
+              "**Metálicas:** G pequeño (al menos 1,6), dominado por el cambio de forma del conductor; estables.",
+              "**Semiconductoras:** G de 50 a 70 veces mayor por el efecto piezorresistivo, pero muy sensibles a la temperatura.",
+              "**No adheridas:** alambres tensados con una precarga mayor que cualquier compresión esperada, para que nunca queden flojos.",
+              "**De mercurio en goma:** un tubo elástico que al estirarse se alarga y se adelgaza; se usa en pletismografía."
+            ]
+          },
+          {
+            "type": "key",
+            "term": "Puente de Wheatstone",
+            "text": "Cuatro resistencias en rombo. Está **equilibrado** (salida cero) cuando las dos ramas reparten el voltaje en la misma proporción. Un cambio pequeño en una resistencia rompe el equilibrio y aparece una salida."
+          },
+          {
+            "type": "tip",
+            "text": "Con **cuatro brazos activos** (dos suben ΔR y dos bajan ΔR) la salida es lineal y máxima. Y si las cuatro suben por igual, como cuando cambia la temperatura, el puente sigue equilibrado: el efecto se cancela solo."
+          }
+        ]
+      },
+      {
+        "title": "Puentes de alterna, inductivos y capacitivos",
+        "source": "§3.4–3.6",
+        "lesson": "u3-l2",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Los **puentes de impedancia** llevan la idea de Wheatstone a la corriente alterna: en equilibrio Z1·Z4 = Z2·Z3, y se igualan por separado la parte real y la imaginaria. Cada puente clásico está pensado para un tipo de componente; el de **Maxwell**, por ejemplo, mide bobinas de Q medio."
+          },
+          {
+            "type": "key",
+            "term": "Sensor inductivo",
+            "text": "La inductancia cambia con el número de vueltas, la forma o la permeabilidad del núcleo. No le afectan las propiedades dieléctricas del entorno, pero sí los campos magnéticos."
+          },
+          {
+            "type": "key",
+            "term": "LVDT",
+            "text": "Un transformador con un núcleo móvil y dos secundarios en oposición. Con el núcleo centrado, sus voltajes se anulan y la salida es cero; al moverse, aparece una salida proporcional al desplazamiento."
+          },
+          {
+            "type": "tip",
+            "text": "Al cruzar el centro, la **amplitud** del LVDT vuelve a subir igual hacia ambos lados; lo que cambia es la **fase**, 180°. Un rectificador común no distingue la dirección: hace falta un demodulador sensible a la fase."
+          },
+          {
+            "type": "formula",
+            "tex": "C = ε0·εr·A / x",
+            "note": "En un sensor capacitivo de placas paralelas, cambiar la separación x es lo más usado. Cuanto más cerca están las placas, más sensible es."
+          },
+          {
+            "type": "p",
+            "text": "Excitado con continua, como un **micrófono**, el sensor capacitivo es un **pasaaltas**: su salida cae a cero ante cambios lentos. Sirve para sonidos por encima de 20 Hz, no para variables fisiológicas lentas."
+          }
+        ]
+      },
+      {
+        "title": "Piezoeléctricos y acelerómetros",
+        "source": "§3.7–3.8",
+        "lesson": "u3-l3",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Un cristal **piezoeléctrico** genera carga al deformarse (q = k·f) y, al revés, se deforma si le aplicas un voltaje. El titanato de bario da con la misma fuerza unas 60 veces más voltaje que el cuarzo."
+          },
+          {
+            "type": "tip",
+            "text": "No sirve para fuerzas **estáticas**: la carga se escapa por su resistencia interna y la salida decae. Responde a los cambios, no a lo que se mantiene."
+          },
+          {
+            "type": "formula",
+            "tex": "fc = 1 / (2π·R·C)",
+            "note": "Con C = 500 pF y R = 10 MΩ, fc ≈ 32 Hz. Si el amplificador tiene una impedancia 100 veces mayor, baja a 0,32 Hz. Por eso se necesita un amplificador de entrada muy alta, o uno de carga."
+          },
+          {
+            "type": "list",
+            "items": [
+              "**PVDF:** películas delgadas y flexibles; su bajo factor de calidad mecánico evita resonancias y da banda ancha (micrófonos), pero no sirve donde se busca resonancia.",
+              "**Acelerómetro:** una masa en una viga voladiza; la aceleración la desplaza y ese desplazamiento se lee por capacitancia, piezorresistencia o piezoelectricidad. Sirve para estimar el gasto de energía y analizar la marcha."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Temperatura: termopares y termistores",
+        "source": "§3.9–3.11",
+        "lesson": "u3-l4",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "La temperatura cuenta historias clínicas: una caída en el dedo gordo del pie puede avisar temprano de un **choque**, porque llega menos sangre a la periferia. La piel y la boca rara vez reflejan la temperatura central."
+          },
+          {
+            "type": "key",
+            "term": "Termopar",
+            "text": "Dos metales distintos unidos en dos puntos: si las uniones están a temperaturas diferentes, aparece una fem (**efecto Seebeck**). Mide *diferencias*, así que necesita una unión de referencia, hoy casi siempre electrónica."
+          },
+          {
+            "type": "list",
+            "items": [
+              "Varios en serie forman una **termopila**: suman fem y ganan sensibilidad. En paralelo dan la temperatura media.",
+              "Sus leyes permiten, por ejemplo, pasar curvas de calibración de una temperatura de referencia a otra.",
+              "**Ventajas:** diminuto, rápido (hasta 1 ms) y estable. **Desventajas:** salida pequeña y baja sensibilidad."
+            ]
+          },
+          {
+            "type": "key",
+            "term": "Termistor NTC",
+            "text": "Un semiconductor cuya resistencia **baja** mucho al subir la temperatura (de −3 a −5 % por °C), al revés que un metal."
+          },
+          {
+            "type": "formula",
+            "tex": "Rt = R0 · exp[ β (1/T − 1/T0) ]",
+            "note": "T en kelvin; β suele estar entre 2500 y 5000 K."
+          },
+          {
+            "type": "tip",
+            "text": "Con mucha corriente el termistor se **autocalienta**. En agua disipa mejor que en aire, y ese mismo efecto sirve para medir la velocidad de la sangre. El termómetro oral no espera al equilibrio: como la sonda es de primer orden, **predice** el valor final."
+          }
+        ]
+      },
+      {
+        "title": "Radiación, óptica y biosensores",
+        "source": "§3.12–3.19",
+        "lesson": "u3-l5",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Todo cuerpo caliente emite radiación. Según la **ley de Wien**, cuanto más caliente, más corta la longitud de onda de máxima emisión: un cuerpo a 300 K brilla sobre todo hacia 9,7 μm, en el infrarrojo lejano."
+          },
+          {
+            "type": "list",
+            "items": [
+              "El **termómetro timpánico** lee la radiación del tímpano, que comparte riego con el hipotálamo, el termostato del cuerpo.",
+              "El vidrio común no deja pasar ese infrarrojo; se usan otros materiales o espejos.",
+              "Los radiómetros cortan el haz con un **chopper** para usar amplificadores de alterna; un demodulador sensible a la fase recupera la amplitud.",
+              "Una sonda de GaAs sobre **fibra óptica** mide temperatura en campos electromagnéticos intensos (hipertermia) porque no tiene metal."
+            ]
+          },
+          {
+            "type": "key",
+            "term": "Fibra óptica",
+            "text": "La luz queda atrapada por **reflexión total interna** cuando incide por encima del ángulo crítico. En un haz coherente, como el de un endoscopio, cada fibra conserva su posición y transporta una imagen."
+          },
+          {
+            "type": "p",
+            "text": "Las fuentes de luz (incandescentes, LED, láser, arco) difieren en espectro y potencia; mirar directamente un láser o un arco puede quemar la retina. Los **sensores de radiación** son de dos familias: los **cuánticos** responden rápido pero solo en una banda; los **térmicos** absorben todo el espectro pero son lentos y suelen necesitar chopper."
+          },
+          {
+            "type": "key",
+            "term": "Biosensor",
+            "text": "Un **biorreceptor** (enzima, anticuerpo) reconoce la molécula de interés y un **transductor** convierte ese reconocimiento en señal: electroquímica, óptica, acústica, térmica o magnética."
+          }
+        ]
+      }
+    ],
+    "takeaways": [
+      "Galgas: G pequeño y estable (metal) o grande y sensible a la temperatura (semiconductor).",
+      "El puente de cuatro brazos activos es lineal y cancela la temperatura.",
+      "LVDT: la fase dice la dirección; hace falta un demodulador sensible a la fase.",
+      "Capacitivos y piezoeléctricos son pasaaltas: no miden lo estático.",
+      "Termopar mide diferencias (Seebeck); termistor NTC baja su resistencia con el calor.",
+      "Wien: más caliente, longitud de onda más corta."
+    ],
+    "map": {
+      "center": "Sensores básicos",
+      "branches": [
+        {
+          "label": "Resistivos",
+          "lesson": "u3-l1",
+          "items": [
+            "Potenciómetro lineal; bobinado a escalones",
+            "Factor de galga: metal vs. semiconductor",
+            "Wheatstone: equilibrio = salida cero",
+            "Cuatro brazos: lineal y cancela temperatura"
+          ]
+        },
+        {
+          "label": "Inductivos y capacitivos",
+          "lesson": "u3-l2",
+          "items": [
+            "Puentes de alterna: Z1Z4 = Z2Z3",
+            "LVDT: fase = dirección",
+            "C = ε0εrA/x; más cerca, más sensible",
+            "Micrófono: pasaaltas"
+          ]
+        },
+        {
+          "label": "Piezo y aceleración",
+          "lesson": "u3-l3",
+          "items": [
+            "q = k·f; titanato de bario ≫ cuarzo",
+            "No mide fuerzas estáticas",
+            "fc = 1/(2πRC)",
+            "Acelerómetro: masa en voladizo"
+          ]
+        },
+        {
+          "label": "Temperatura",
+          "lesson": "u3-l4",
+          "items": [
+            "Termopar: Seebeck, unión de referencia",
+            "Termopila: en serie suma fem",
+            "Termistor NTC: −3 a −5 %/°C",
+            "Termómetro oral predictivo"
+          ]
+        },
+        {
+          "label": "Radiación y óptica",
+          "lesson": "u3-l5",
+          "items": [
+            "Wien: λm ∝ 1/T",
+            "Timpánico ≈ temperatura central",
+            "Fibra: reflexión total interna",
+            "Biosensor: biorreceptor + transductor"
+          ]
+        }
+      ]
+    }
+  },
   "lessons": [
     {
       "id": "u3-l1",

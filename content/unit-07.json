@@ -92,7 +92,7 @@
           {
             "type": "list",
             "items": [
-              "**EMG de superficie:** de microvoltios a algunos milivoltios, con electrodos de baja impedancia y frecuencias más altas que el ECG.",
+              "**EMG:** de 100 μV a 90 mV según el tipo de señal y de electrodo, y de 25 Hz a varios kHz: el amplificador necesita mucho más ancho de banda que el del ECG.",
               "**Capacitancia negativa:** con ganancia Av, la capacitancia de entrada equivalente es (1 − Av)·Cf; si Av > 1 se vuelve negativa y cancela la de la micropipeta, que así puede seguir cambios rápidos.",
               "**Preamplificador de ECG:** 1 μF con 3,3 MΩ dan τ = 3,3 s (corte ≈ 0,05 Hz). Un interruptor acorta τ para recuperarse rápido tras saturar por una desfibrilación."
             ]

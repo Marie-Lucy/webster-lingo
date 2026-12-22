@@ -102,7 +102,7 @@
           },
           {
             "type": "p",
-            "text": "La **pletismografía de impedancia** hace pasar una corriente pequeña de alta frecuencia (hacia 100 kHz, para que la piel moleste poco y la corriente no estimule) y mide cómo cambia la impedancia cuando cambia el volumen de sangre. Con **cuatro electrodos** (dos inyectan corriente y dos miden voltaje), la piel solo causa un error de segundo orden."
+            "text": "La **pletismografía de impedancia** hace pasar una corriente pequeña de alta frecuencia (hacia 100 kHz: a esa frecuencia más de 1 mA no se siente y la impedancia piel–electrodo es unas 100 veces menor) y mide cómo cambia la impedancia cuando cambia el volumen de sangre. Con **cuatro electrodos** (dos inyectan corriente y dos miden voltaje), la piel solo causa un error de segundo orden."
           },
           {
             "type": "list",
@@ -558,7 +558,7 @@
             "Porque es más barato"
           ],
           "answer": 0,
-          "explain": "Más allá de 100 kHz, las capacitancias parásitas complican el diseño."
+          "explain": "Hace falta más de 1 mA para una buena relación señal–ruido, y a baja frecuencia eso se sentiría. Más allá de 100 kHz, las capacitancias parásitas complican el diseño."
         },
         {
           "id": "u10-l4-e3",

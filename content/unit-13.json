@@ -118,7 +118,7 @@
           },
           {
             "type": "p",
-            "text": "Cada técnica tiene su **medio de contraste**: yodo o bario para los rayos X, gadolinio para la resonancia, microburbujas para el ultrasonido. Un buen contraste difiere mucho del tejido y el cuerpo lo tolera bien."
+            "text": "Cada técnica tiene su **medio de contraste**: compuestos de yodo para los rayos X y la TC, gadolinio para la resonancia, microburbujas para el ultrasonido. Un buen contraste difiere mucho del tejido y el cuerpo lo tolera bien."
           }
         ]
       }
@@ -752,13 +752,9 @@
             [
               "Ultrasonido",
               "Microburbujas"
-            ],
-            [
-              "Estudio digestivo",
-              "Sulfato de bario"
             ]
           ],
-          "explain": "Un buen contraste difiere mucho del tejido vecino y el cuerpo lo tolera bien."
+          "explain": "El yodo es un elemento pesado (Z = 53) que absorbe mucho los rayos X. Un buen contraste difiere mucho del tejido vecino y el cuerpo lo tolera bien."
         }
       ]
     }

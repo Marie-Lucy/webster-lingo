@@ -11,7 +11,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "Una célula nerviosa o muscular es una pequeña batería. Su membrana, de apenas 7 a 15 nm, separa dos soluciones con iones distintos: dentro abunda el **K⁺**, fuera el **Na⁺** y el **Cl⁻**. En reposo, el interior queda **negativo**, unos −50 a −100 mV respecto al exterior."
+            "text": "Una célula nerviosa o muscular es una pequeña batería. Su membrana, de apenas 7 a 15 nm, separa dos soluciones con iones distintos: dentro abunda el **K⁺**, fuera el **Na⁺** y el **Cl⁻**. En reposo, el interior queda **negativo**, unos −40 a −90 mV respecto al exterior."
           },
           {
             "type": "formula",
@@ -151,10 +151,10 @@
           {
             "type": "list",
             "items": [
-              "**Delta** (< 4 Hz): sueño profundo.",
-              "**Theta** (4–8 Hz).",
+              "**Delta** (< 3,5 Hz): sueño profundo.",
+              "**Theta** (4–7 Hz).",
               "**Alfa** (8–13 Hz): despierto, relajado y con los ojos cerrados, sobre todo en la zona occipital. Desaparece al abrir los ojos o concentrarse.",
-              "**Beta** (> 13 Hz): actividad mental."
+              "**Beta** (14–30 Hz): actividad mental."
             ]
           },
           {
@@ -188,7 +188,7 @@
           "label": "Célula excitable",
           "lesson": "u5-l1",
           "items": [
-            "Reposo −50 a −100 mV; PK ≫ PNa",
+            "Reposo −40 a −90 mV; PK ≫ PNa",
             "Nernst (un ion) · Goldman (varios)",
             "Bomba Na⁺/K⁺",
             "Potencial de acción todo o nada"

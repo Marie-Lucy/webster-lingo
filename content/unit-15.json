@@ -45,7 +45,7 @@
           {
             "type": "key",
             "term": "Sistema aislado",
-            "text": "Un **transformador de aislamiento** deja ambos conductores sin referencia a tierra: un **primer fallo** a tierra no produce corriente peligrosa, solo convierte el sistema en uno con tierra. El **monitor de aislamiento (LIM)** avisa de ese fallo cuando la corriente de riesgo supera unos **2 mA**. Nació en los quirófanos por los anestésicos inflamables."
+            "text": "Un **transformador de aislamiento** deja ambos conductores sin referencia a tierra: un **primer fallo** a tierra no produce corriente peligrosa, solo convierte el sistema en uno con tierra. El **monitor de aislamiento (LIM)** avisa de ese fallo cuando la corriente de riesgo supera unos **3,7 a 5 mA**. Nació en los quirófanos por los anestésicos inflamables."
           },
           {
             "type": "list",
@@ -313,12 +313,12 @@
           "type": "fill_blank",
           "concept": "monitor-aislamiento",
           "source": "§15.3",
-          "prompt": "El monitor de aislamiento de línea (LIM) da la alarma si la corriente de riesgo supera unos ___ mA.",
+          "prompt": "El monitor de aislamiento de línea (LIM) da la alarma cuando la corriente de riesgo total supera entre 3,7 y ___ mA.",
           "answers": [
-            "2",
-            "dos"
+            "5",
+            "cinco"
           ],
-          "explain": "Equivale a menos de unos 60 kΩ entre un lado del sistema y tierra."
+          "explain": "La alarma salta entre 3,7 y 5 mA de corriente de riesgo total con voltaje de red normal; el propio LIM aporta 1 mA."
         },
         {
           "id": "u15-l2-e4",

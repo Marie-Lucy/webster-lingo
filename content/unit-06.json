@@ -64,7 +64,7 @@
           },
           {
             "type": "tip",
-            "text": "A baja frecuencia el material lo cambia todo: a 10 Hz y con 1 cm², un Ag/AgCl tiene menos de 10 Ω, mientras que uno polarizable puede tener decenas de kΩ."
+            "text": "A baja frecuencia el material lo cambia todo: a 10 Hz y con 1 cm², un Ag/AgCl tiene menos de 10 Ω, mientras que uno de silicona cargada con carbono ronda los 30 kΩ."
           }
         ]
       },

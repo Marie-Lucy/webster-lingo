@@ -1,5 +1,185 @@
 {
   "id": "u11",
+  "notes": {
+    "title": "El sistema respiratorio",
+    "intro": "Respirar parece sencillo, pero para medirlo hay que tratar el pulmón como una máquina: un fuelle elástico conectado a tubos que oponen resistencia. Con esa idea se miden presiones y flujos, se cuentan los litros que caben (también los que nunca salen) y, al final, se analiza qué gases entran y salen y qué tan bien cruzan hacia la sangre.",
+    "sections": [
+      {
+        "title": "Modelos, presión y flujo",
+        "source": "§11.1–11.3",
+        "lesson": "u11-l1",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "El sistema respiratorio se modela como un **circuito eléctrico**: la presión hace de voltaje, el flujo de corriente, la resistencia de las vías aéreas de resistor, la elasticidad de condensador y la inercia del gas de inductor. Con flujos pequeños, como en reposo, ese modelo lineal funciona bien."
+          },
+          {
+            "type": "key",
+            "term": "Compliancia",
+            "text": "Cuánto volumen gana el pulmón por cada unidad de presión: **C = ΔV / ΔP**. La **estática** se mide sin flujo, en pausas a dos volúmenes distintos. La de la pared torácica exige músculos totalmente relajados, porque la presión muscular no se puede medir."
+          },
+          {
+            "type": "formula",
+            "tex": "1/C_total = 1/C_pared + 1/C_pulmón",
+            "note": "Pulmón y pared se suman **como en serie**: con 0,31 y 0,19 L/cmH₂O sale ≈ 0,12 L/cmH₂O, siempre menos que la menor de las dos."
+          },
+          {
+            "type": "p",
+            "text": "La presión pleural no se puede pinchar a diario, así que se estima con un **balón esofágico**: el esófago es flácido y transmite la presión del espacio pleural. Su peor ruido es el latido del corazón, que está justo al lado."
+          },
+          {
+            "type": "tip",
+            "text": "El **neumotacógrafo** mide el flujo por la caída de presión en una resistencia conocida. Se **calienta** para que el vapor no condense (el agua cambia el área y la calibración), y como depende de la **viscosidad**, hay que recalibrarlo si el gas no es aire. Un hilo caliente da la misma señal en ambos sentidos: hacen falta varios sensores para saber la dirección."
+          }
+        ]
+      },
+      {
+        "title": "Volúmenes pulmonares",
+        "source": "§11.4–11.5",
+        "lesson": "u11-l2",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "El clásico es el **espirómetro de campana**: una campana sellada con agua que sube y baja con el gas que se espira. Así se ven el **volumen corriente** (cada respiración tranquila), la capacidad vital y los volúmenes de reserva."
+          },
+          {
+            "type": "key",
+            "term": "Volumen residual",
+            "text": "Lo que queda tras espirar al máximo. **Nunca sale por la boca**, así que el espirómetro no lo ve. Para medirlo (y la FRC, que lo contiene) hacen falta trucos: diluir un gas o usar la ley de Boyle."
+          },
+          {
+            "type": "list",
+            "items": [
+              "**Lavado de N₂:** se respira O₂ puro y se recoge todo el nitrógeno que sale; un balance de masa da el volumen inicial.",
+              "**Dilución de helio:** se reinhala una mezcla con He, que casi no se disuelve en tejidos ni sangre, hasta que la concentración se iguala.",
+              "Ambos solo miden el gas que **comunica** con las vías aéreas: no ven el aire atrapado."
+            ]
+          },
+          {
+            "type": "formula",
+            "tex": "P₁·V₁ = P₂·V₂  (Boyle)",
+            "note": "En el **pletismógrafo corporal** el sujeto, dentro de una caja sellada, jadea contra una boquilla cerrada. Comparando la presión en la boca con la de la caja se obtiene **todo** el gas torácico, incluido el atrapado."
+          },
+          {
+            "type": "tip",
+            "text": "El gas en el pulmón está a 37 °C y saturado: el vapor de agua aporta unos **47 mmHg**. Hay que tenerlo en cuenta al convertir los volúmenes medidos en el espirómetro a condiciones corporales."
+          }
+        ]
+      },
+      {
+        "title": "Pruebas de mecánica respiratoria",
+        "source": "§11.6",
+        "lesson": "u11-l3",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Las enfermedades se agrupan por cómo fallan: en las **obstructivas** el aire cuesta salir por vías estrechas; en las **restrictivas** el pulmón es rígido, con **menor compliancia**, y no se llena bien."
+          },
+          {
+            "type": "key",
+            "term": "Resistencia de las vías aéreas",
+            "text": "Las vías se ensanchan al inflar el pulmón, así que la resistencia baja con el volumen. Por eso se normaliza: la **SRAW** es la resistencia referida al volumen de gas torácico. La **oscilación forzada** superpone con un altavoz ondas pequeñas de presión y separa resistencia y reactancia."
+          },
+          {
+            "type": "list",
+            "items": [
+              "**FVC:** capacidad vital forzada, todo lo que se saca soplando fuerte.",
+              "**FEV₁:** lo que sale en el primer segundo; FEV₁/FVC baja en la obstrucción.",
+              "**FEF25–75 %:** flujo medio en la mitad central; el más sensible para las **vías pequeñas**.",
+              "**MVV:** ventilación voluntaria máxima, habla de las vías grandes."
+            ]
+          },
+          {
+            "type": "tip",
+            "text": "A volúmenes medios y bajos, soplar más fuerte **no** aumenta el flujo: las vías se comprimen y el flujo queda limitado. Esa parte independiente del esfuerzo hace muy reproducible la **curva flujo–volumen** (MEFV), cuyo tramo final baja casi en línea recta. En la obstrucción avanzada, la FVC es incluso menor que la capacidad vital lenta, por el gas atrapado."
+          }
+        ]
+      },
+      {
+        "title": "Análisis de gases y transporte",
+        "source": "§11.7–11.8",
+        "lesson": "u11-l4",
+        "blocks": [
+          {
+            "type": "list",
+            "items": [
+              "**Espectrómetro de masas:** separa por masa, de He (4) a CO₂ (44), y responde en menos de 100 ms.",
+              "**Infrarrojo:** ideal para el CO₂. El **O₂ no absorbe** en el IR.",
+              "**Paramagnético:** el O₂ es atraído por un imán; se mide esa fuerza.",
+              "**Fotoacústico:** el gas absorbe luz modulada y «suena»; muy estable, se calibra cada 1 a 3 meses."
+            ]
+          },
+          {
+            "type": "key",
+            "term": "Lavado de N₂ en una respiración",
+            "text": "Tras inspirar O₂ puro, lo primero que sale no tiene nitrógeno: es el **espacio muerto anatómico** (fases I–II). Al final de la espiración la concentración sube de golpe: es el **volumen de cierre**, cuando las zonas bajas dejan de vaciarse. Aumenta con la edad y en la enfermedad inicial de las vías pequeñas."
+          },
+          {
+            "type": "formula",
+            "tex": "VD/VT = (PaCO₂ − PECO₂) / PaCO₂",
+            "note": "**Espacio muerto fisiológico**, con el CO₂ arterial y el espirado mixto. Incluye las zonas ventiladas pero mal perfundidas."
+          },
+          {
+            "type": "p",
+            "text": "La **difusión** se prueba con **monóxido de carbono**: se une tan fuerte a la hemoglobina que su paso queda limitado solo por la membrana alveolar. Como el CO₂ difunde mucho más fácil que el O₂, un defecto de difusión afecta **primero al oxígeno**."
+          }
+        ]
+      }
+    ],
+    "takeaways": [
+      "Pulmón como circuito: presión = voltaje, flujo = corriente.",
+      "Compliancia C = ΔV/ΔP; pared y pulmón se suman como en serie.",
+      "El volumen residual no sale: N₂, helio o pletismógrafo (Boyle).",
+      "FEV₁/FVC baja en la obstrucción; FEF25–75 % para vías pequeñas.",
+      "El O₂ no absorbe en el IR: paramagnético o espectrómetro de masas.",
+      "Difusión con CO; VD/VT con la fórmula del CO₂."
+    ],
+    "map": {
+      "center": "Respiración",
+      "branches": [
+        {
+          "label": "Mecánica y flujo",
+          "lesson": "u11-l1",
+          "items": [
+            "Modelo eléctrico R · C · L",
+            "C = ΔV/ΔP, en serie",
+            "Balón esofágico",
+            "Neumotacógrafo caliente"
+          ]
+        },
+        {
+          "label": "Volúmenes",
+          "lesson": "u11-l2",
+          "items": [
+            "Espirómetro de campana",
+            "Residual: no sale",
+            "Lavado de N₂ · helio",
+            "Pletismógrafo: Boyle"
+          ]
+        },
+        {
+          "label": "Pruebas",
+          "lesson": "u11-l3",
+          "items": [
+            "Obstructivo vs. restrictivo",
+            "SRAW · oscilación forzada",
+            "FVC · FEV₁ · FEF25–75 %",
+            "Flujo limitado, curva MEFV"
+          ]
+        },
+        {
+          "label": "Gases",
+          "lesson": "u11-l4",
+          "items": [
+            "Masas · IR · paramagnético",
+            "Espacio muerto y cierre",
+            "VD/VT con CO₂",
+            "Difusión con CO"
+          ]
+        }
+      ]
+    }
+  },
   "lessons": [
     {
       "id": "u11-l1",
@@ -341,7 +521,7 @@
               "Volumen espirado en el primer segundo"
             ],
             [
-              "FEF25–75 %",
+              "FEF25–75 %",
               "Flujo medio en la mitad central de la FVC"
             ],
             [
@@ -358,13 +538,13 @@
           "source": "§11.6",
           "prompt": "¿Qué índice se considera más sensible a la enfermedad de las vías aéreas pequeñas?",
           "options": [
-            "FEF25–75 %",
+            "FEF25–75 %",
             "FEV₁",
             "PEF",
             "Capacidad pulmonar total"
           ],
           "answer": 0,
-          "explain": "FEV₁ depende en parte de la zona dependiente del esfuerzo; el FEF25–75 % refleja la zona independiente."
+          "explain": "FEV₁ depende en parte de la zona dependiente del esfuerzo; el FEF25–75 % refleja la zona independiente."
         },
         {
           "id": "u11-l3-e7",

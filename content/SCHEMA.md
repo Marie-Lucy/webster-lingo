@@ -90,3 +90,50 @@ Una lección puede abrir con una figura interactiva antes de los ejercicios:
 
 Las láminas se generan con el kit isométrico de `tools/anatomy/`
 (`node tools/anatomy/fig-1-1.mjs`) y son páginas HTML autónomas.
+
+
+## Apuntes (opcional, por unidad)
+
+Un resumen del capítulo, escrito con palabras propias (no se copia el libro).
+Se muestra la primera vez que se abre la lección I de la unidad y siempre desde
+el botón «Apuntes» de la tarjeta de unidad. Va en `unit-XX.json`, junto a `id`:
+
+```json
+"notes": {
+  "title": "Conceptos básicos",
+  "intro": "Una o dos frases que sitúan el capítulo.",
+  "sections": [
+    {
+      "title": "El esqueleto de todo instrumento",
+      "source": "§1.1–1.3",
+      "lesson": "u1-l1",
+      "blocks": [
+        { "type": "p", "text": "Párrafo. Admite **negrita** y *cursiva*." },
+        { "type": "list", "items": ["…", "…"] },
+        { "type": "key", "term": "Término", "text": "Definición corta." },
+        { "type": "tip", "text": "La confusión típica (recuadro «Ojo»)." },
+        { "type": "formula", "tex": "y = Gd·xd / (1 + Hf·Gd)", "note": "Qué significa." }
+      ]
+    }
+  ],
+  "takeaways": ["Ideas para recordar, una por línea."]
+}
+```
+
+### Mapa del capítulo (opcional, dentro de `notes`)
+
+Repaso visual al final de los apuntes: un medallón central y una rama por
+lección, con 3–4 ideas muy cortas cada una.
+
+```json
+"map": {
+  "center": "Conceptos básicos",
+  "branches": [
+    { "label": "Sistema y modos", "lesson": "u1-l1",
+      "items": ["Mensurando → sensor → acondicionamiento → salida", "…"] }
+  ]
+}
+```
+
+Una sección por lección, en el mismo orden; `lesson` enlaza la sección con su
+lección («Se practica en la lección II»).

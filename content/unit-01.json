@@ -1,5 +1,308 @@
 {
   "id": "u1",
+  "notes": {
+    "title": "Conceptos básicos",
+    "intro": "Antes de diseñar o usar cualquier aparato médico conviene tener un mapa común: de qué piezas está hecho un instrumento, qué lo engaña, cómo se describe su comportamiento con números y qué reglas lo dejan llegar al hospital. Este capítulo es ese mapa; los demás lo irán rellenando.",
+    "sections": [
+      {
+        "title": "El esqueleto de todo instrumento",
+        "source": "§1.1–1.3",
+        "lesson": "u1-l1",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Piensa en un instrumento como una cadena de relevos. La **magnitud que quieres conocer** (el *mensurando*: una presión, un potencial, un flujo) le pasa el testigo al **sensor**, que la convierte en una señal eléctrica. Esa señal casi nunca sirve tal cual: el **acondicionamiento** la amplifica, la filtra y la digitaliza. Al final, la **salida** la muestra a una persona: una pantalla, un trazo en papel, un sonido."
+          },
+          {
+            "type": "list",
+            "items": [
+              "**Elementos auxiliares:** una señal de calibración conocida, un lazo de control que actúa de vuelta sobre el sistema, almacenamiento de datos y transmisión a otro lugar.",
+              "**El mensurando puede estar** dentro del cuerpo (presión arterial), en la superficie (ECG), salir de él (calor infrarrojo) o venir en una muestra (sangre, biopsia)."
+            ]
+          },
+          {
+            "type": "key",
+            "term": "El sensor ideal",
+            "text": "Responde solo a la forma de energía del mensurando, le roba al cuerpo la mínima energía posible y molesta lo menos posible. Como un buen espía: ve todo, no toca nada y nadie nota que está ahí."
+          },
+          {
+            "type": "p",
+            "text": "Un mismo esqueleto admite **modos de operación** distintos, que se describen por parejas:"
+          },
+          {
+            "type": "list",
+            "items": [
+              "**Directo / indirecto:** medir la cosa misma (un catéter dentro de la arteria) o medir otra con relación conocida (el manguito que deduce la presión desde fuera).",
+              "**Generador / modulador:** el sensor generador saca la energía del propio mensurando (un termopar); el modulador usa el mensurando para *controlar* la energía de una fuente externa (una fotorresistencia alimentada por una batería).",
+              "**Muestreo / continuo**, **analógico / digital** y **tiempo real / diferido**."
+            ]
+          },
+          {
+            "type": "tip",
+            "text": "Casi todos los sensores son analógicos. Si el procesamiento es digital, hacen falta convertidores A/D (y a veces D/A): lo digital no elimina lo analógico, lo envuelve."
+          }
+        ]
+      },
+      {
+        "title": "Lo que complica medir en un cuerpo",
+        "source": "§1.4–1.7",
+        "lesson": "u1-l2",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Medir en un paciente no es medir en un banco de pruebas. Las señales son **diminutas** (muchos biopotenciales están en microvoltios o pocos milivoltios), los órganos a menudo son **inaccesibles**, los sistemas fisiológicos **se influyen entre sí** y los valores **varían** de una persona a otra y de un momento a otro. Encima, la energía que el instrumento aplica debe ser **segura**, el aparato debe ser **fiable** y lo usará personal que no es ingeniero."
+          },
+          {
+            "type": "p",
+            "text": "Los instrumentos pueden ordenarse de cuatro maneras: por la **magnitud** que miden, por su **principio de transducción**, por el **sistema del organismo** al que se dedican o por la **especialidad clínica** que los usa."
+          },
+          {
+            "type": "key",
+            "term": "Entrada interferente",
+            "text": "Se cuela *junto* a la señal y se suma a la salida. Ejemplo: el zumbido de la red eléctrica que aparece encima del ECG."
+          },
+          {
+            "type": "key",
+            "term": "Entrada modificadora",
+            "text": "No aporta señal propia: cambia *cómo responde* el instrumento a las demás entradas. Ejemplo: la orientación de los cables, que hace que ese zumbido entre más o menos."
+          },
+          {
+            "type": "tip",
+            "text": "Pregúntate: ¿esta magnitud produce salida por sí sola (interferente) o altera la ganancia o la forma en que entra otra cosa (modificadora)? Una misma magnitud puede ser de los dos tipos a la vez."
+          },
+          {
+            "type": "p",
+            "text": "Para defenderse hay varias **técnicas de compensación**, de la más elegante a la más añadida:"
+          },
+          {
+            "type": "list",
+            "items": [
+              "**Insensibilidad inherente:** diseñar para que la perturbación no afecte. Si se puede, es la preferida.",
+              "**Realimentación negativa:** la salida corrige la entrada.",
+              "**Filtrado de la señal**, en la entrada, en la salida o dentro del instrumento.",
+              "**Entradas opuestas:** introducir a propósito una perturbación igual y contraria para que se anulen."
+            ]
+          },
+          {
+            "type": "formula",
+            "tex": "y = Gd·xd / (1 + Hf·Gd) ≈ xd / Hf",
+            "note": "Con mucha ganancia, la salida depende de la realimentación Hf y ya no de Gd, que es lo que las entradas modificadoras alteran. El precio: el sistema puede volverse inestable, y si las modificadoras afectan también a Hf, la técnica deja de servir."
+          }
+        ]
+      },
+      {
+        "title": "Números que deciden: bioestadística y ROC",
+        "source": "§1.8–1.9",
+        "lesson": "u1-l3",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Un instrumento no solo mide: ayuda a decidir si alguien está sano o enfermo. Para eso hace falta resumir muchos datos y saber cuánto fiarse de una prueba."
+          },
+          {
+            "type": "list",
+            "items": [
+              "**Media:** el centro de gravedad de los datos. Se deja arrastrar por los valores extremos.",
+              "**Mediana:** el valor del medio. Con datos sesgados describe mejor lo típico.",
+              "**Desviación estándar (s):** cuánto se dispersan los datos alrededor de la media.",
+              "**Coeficiente de variación:** la dispersión sin unidades, para comparar escalas distintas.",
+              "**Correlación:** cuánto se parecen dos variables a una recta. No prueba causa y efecto, y puede salir baja aunque haya una relación curva fuerte."
+            ]
+          },
+          {
+            "type": "formula",
+            "tex": "s = √( Σ(x − x̄)² / (n − 1) )      CV = (s / x̄) × 100 %",
+            "note": "Ejemplo: 1, 2, 3, 4, 5 → x̄ = 3, Σ(x − x̄)² = 10, s = √(10/4) ≈ 1.58."
+          },
+          {
+            "type": "p",
+            "text": "Una prueba diagnóstica reparte a la gente en cuatro casillas: verdaderos positivos (TP), falsos positivos (FP), verdaderos negativos (TN) y falsos negativos (FN)."
+          },
+          {
+            "type": "key",
+            "term": "Sensibilidad = TP / (TP + FN)",
+            "text": "De los que *sí* están enfermos, qué fracción detecta la prueba. Alta sensibilidad = pocos enfermos se escapan."
+          },
+          {
+            "type": "key",
+            "term": "Especificidad = TN / (TN + FP)",
+            "text": "De los que *no* están enfermos, qué fracción descarta bien. Alta especificidad = pocas falsas alarmas."
+          },
+          {
+            "type": "tip",
+            "text": "No confundas con la **prevalencia**, (TP + FN) / total: cuánta gente de la población tiene la enfermedad, sea cual sea la prueba."
+          },
+          {
+            "type": "p",
+            "text": "Mover el umbral de una prueba gana sensibilidad a costa de especificidad, o al revés. La **curva ROC** dibuja ese tira y afloja: en el eje vertical, la tasa de verdaderos positivos; en el horizontal, la de falsos positivos. Nació con los operadores de radar, que debían distinguir aviones de ruido. Cuanto más se acerca la curva a la esquina superior izquierda, mejor discrimina; el área bajo la curva va de 0.5 (lanzar una moneda) a 1 (prueba perfecta)."
+          }
+        ]
+      },
+      {
+        "title": "Cómo se comporta un instrumento",
+        "source": "§1.10–1.11",
+        "lesson": "u1-l4",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Las **características estáticas** describen al instrumento cuando la entrada no cambia o cambia muy despacio; las **dinámicas**, cuando la entrada se mueve rápido."
+          },
+          {
+            "type": "key",
+            "term": "Exactitud",
+            "text": "Cuánto se acerca la lectura al valor verdadero."
+          },
+          {
+            "type": "key",
+            "term": "Precisión",
+            "text": "En el vocabulario de Webster, cuántas alternativas distingue el instrumento: cuántos dígitos te da. Un multímetro de seis dígitos es más preciso que uno de tres, pero puede estar peor calibrado."
+          },
+          {
+            "type": "key",
+            "term": "Reproducibilidad",
+            "text": "Dar la misma salida ante la misma entrada, una y otra vez. Un reloj parado es perfectamente reproducible… y exacto solo dos veces al día."
+          },
+          {
+            "type": "list",
+            "items": [
+              "**Resolución:** el cambio más pequeño que el instrumento detecta con certeza.",
+              "**Sensibilidad estática:** la pendiente de la curva de calibración.",
+              "**Deriva del cero:** toda la curva se desplaza igual; cambia la ordenada al origen, no la pendiente.",
+              "**Deriva de sensibilidad:** cambia la pendiente, así que el error crece con la entrada (por ejemplo, una ganancia que varía con la alimentación).",
+              "**Linealidad:** que la salida sea proporcional a la entrada. Ser exacto no implica ser lineal.",
+              "**Control estadístico:** la calibración quita los errores sistemáticos; los aleatorios se reducen promediando varias medidas."
+            ]
+          },
+          {
+            "type": "key",
+            "term": "Impedancia de entrada",
+            "text": "Cuánta energía le quita el instrumento a lo que mide. Para variables de esfuerzo (voltaje, presión) se quiere impedancia alta, porque la potencia extraída es P = X²/Z; para variables de flujo, al revés."
+          },
+          {
+            "type": "p",
+            "text": "Dinámicamente, el **orden** de un instrumento lo marca cuántos elementos almacenan energía:"
+          },
+          {
+            "type": "list",
+            "items": [
+              "**Orden cero:** nada almacena energía (un potenciómetro). La salida copia la entrada sin retraso.",
+              "**Primer orden:** un almacén (un termómetro que tarda en calentarse). Tiene una constante de tiempo τ: tras una entrada escalón llega al 63 % en τ segundos.",
+              "**Segundo orden:** dos almacenes (una masa con un muelle). Puede oscilar; lo describe su frecuencia natural y su amortiguamiento ζ."
+            ]
+          },
+          {
+            "type": "formula",
+            "tex": "Primer orden:  |K / (1 + jωτ)| = K/√2 ≈ 0.707 K  cuando ωτ = 1",
+            "note": "Esa es la frecuencia de corte. En segundo orden, solo hay sobreimpulso si ζ < 1; con ζ ≈ 0.7 la respuesta es rápida sin oscilar demasiado."
+          }
+        ]
+      },
+      {
+        "title": "Del diseño al hospital",
+        "source": "§1.12–1.15",
+        "lesson": "u1-l5",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Al diseñar se pesan a la vez factores de **señal** (rango, exactitud, respuesta en frecuencia), del **entorno** (ruido, estabilidad, alimentación), **médicos** (invasividad, seguridad eléctrica, comodidad, toxicidad de materiales) y **económicos** (coste, consumibles, compatibilidad)."
+          },
+          {
+            "type": "key",
+            "term": "Evolutivo o revolucionario",
+            "text": "Un producto evolutivo mejora uno que ya existe, y los estudios de mercado ayudan a orientarlo. Uno revolucionario resuelve un problema nuevo, o uno viejo con un principio nuevo."
+          },
+          {
+            "type": "key",
+            "term": "Especificación del producto",
+            "text": "Dice con todo detalle *qué* debe hacer el dispositivo y nada sobre *cómo*, para dejar libertad a los ingenieros."
+          },
+          {
+            "type": "p",
+            "text": "En calidad, el **aseguramiento (QA)** comprueba que algo sea «suficientemente bueno» y puede sentirse como una inspección que castiga. La **mejora continua (QI)** busca hacerlo cada vez mejor; QA es su primer paso. Su motor es el ciclo **PDSA**: planear, hacer, estudiar, actuar. Six Sigma (DMAIC) se construye sobre él."
+          },
+          {
+            "type": "p",
+            "text": "En Estados Unidos, la **FDA** regula como *dispositivo médico* todo lo que sirve para diagnosticar, tratar o prevenir, o para modificar el cuerpo, **sin** lograrlo por acción química (eso sería un fármaco). Lo clasifica por riesgo:"
+          },
+          {
+            "type": "list",
+            "items": [
+              "**Clase I:** riesgo bajo; bastan los controles generales (un depresor de lengua).",
+              "**Clase II:** controles generales más especiales; la mayoría entra con una notificación 510(k) que demuestra equivalencia con algo ya aprobado.",
+              "**Clase III:** sostienen la vida, se implantan o tienen riesgo alto (un marcapasos). Necesitan aprobación previa (PMA) con datos clínicos. Un dispositivo nuevo sin equivalente puede pedir la vía *De Novo* para bajar de clase."
+            ]
+          },
+          {
+            "type": "tip",
+            "text": "Los controles generales se aplican a las tres clases: cada clase *suma* requisitos a la anterior, no los sustituye."
+          }
+        ]
+      }
+    ],
+    "takeaways": [
+      "Mensurando → sensor → acondicionamiento → salida, con calibración, control y almacenamiento alrededor.",
+      "Interferente se suma a la señal; modificadora cambia cómo responde el instrumento.",
+      "Sensibilidad mira a los enfermos; especificidad, a los sanos.",
+      "Exactitud compara con la verdad; precisión cuenta dígitos; reproducibilidad repite.",
+      "El orden dinámico es el número de almacenes de energía.",
+      "Clase I, II, III: más riesgo, más requisitos, y cada clase suma a la anterior."
+    ],
+    "map": {
+      "center": "Conceptos básicos",
+      "branches": [
+        {
+          "label": "Sistema y modos",
+          "lesson": "u1-l1",
+          "items": [
+            "Mensurando → sensor → acondicionamiento → salida",
+            "Auxiliares: calibración, control, almacenamiento",
+            "Sensor ideal: no roba energía, no invade",
+            "Directo/indirecto · generador/modulador"
+          ]
+        },
+        {
+          "label": "Restricciones",
+          "lesson": "u1-l2",
+          "items": [
+            "Señales pequeñas, órganos inaccesibles",
+            "Interferente: se suma a la señal",
+            "Modificadora: cambia la respuesta",
+            "Compensar: insensibilidad, realimentación, filtros"
+          ]
+        },
+        {
+          "label": "Bioestadística",
+          "lesson": "u1-l3",
+          "items": [
+            "Media, mediana, s, CV",
+            "Sensibilidad = TP / (TP + FN)",
+            "Especificidad = TN / (TN + FP)",
+            "ROC: arriba a la izquierda; AUC 0.5 → 1"
+          ]
+        },
+        {
+          "label": "Características",
+          "lesson": "u1-l4",
+          "items": [
+            "Exactitud ≠ precisión ≠ reproducibilidad",
+            "Deriva del cero vs. de sensibilidad",
+            "Impedancia de entrada alta para esfuerzos",
+            "Orden 0 · 1 (τ) · 2 (ζ)"
+          ]
+        },
+        {
+          "label": "Diseño y regulación",
+          "lesson": "u1-l5",
+          "items": [
+            "Factores: señal, entorno, médicos, económicos",
+            "QA → QI con el ciclo PDSA",
+            "FDA: clases I, II, III",
+            "510(k) · PMA · De Novo"
+          ]
+        }
+      ]
+    }
+  },
   "lessons": [
     {
       "id": "u1-l1",

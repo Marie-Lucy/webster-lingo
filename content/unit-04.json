@@ -1,5 +1,209 @@
 {
   "id": "u4",
+  "notes": {
+    "title": "Microcontroladores en instrumentación médica",
+    "intro": "Detrás de casi todo aparato médico moderno hay un pequeño ordenador escondido: el microcontrolador. La etapa analógica entrega una señal limpia; él la convierte en números, decide, guarda, muestra y, cada vez más, la envía al teléfono o a la nube. Este capítulo sigue un ejemplo de ECG de principio a fin.",
+    "sections": [
+      {
+        "title": "El cerebro del aparato y el ECG de ejemplo",
+        "source": "§4.1–4.3",
+        "lesson": "u4-l1",
+        "blocks": [
+          {
+            "type": "key",
+            "term": "Microcontrolador",
+            "text": "Una computadora completa en un solo chip (CPU, memorias, temporizadores, convertidores y puertos), diseñada para **una** aplicación concreta, casi siempre con alguna interacción humana. Por eso también se le llama SoC, *system on a chip*."
+          },
+          {
+            "type": "p",
+            "text": "En un **sistema médico embebido**, el sensor y la etapa analógica amplifican y filtran; el **ADC** convierte esa señal en números; el microcontrolador la procesa, la guarda, la muestra o la transmite; y un **DAC** puede devolverla al mundo analógico. El sistema embebido se considera el **corazón** del dispositivo."
+          },
+          {
+            "type": "formula",
+            "tex": "Ganancia necesaria ≈ rango del ADC / señal máxima = 5 V / 4 mV ≈ 1250",
+            "note": "Las ganancias en cascada se multiplican: instrumentación ×100, pasabanda ×17,6 y desplazador ×0,5 dan 880. Se reparten en etapas para no saturar ninguna."
+          },
+          {
+            "type": "list",
+            "items": [
+              "**Amplificador de instrumentación:** primera ganancia, con alta CMRR.",
+              "**Pasabanda:** el corte inferior quita la deriva de la línea base (respiración, movimiento); el superior, el ruido de alta frecuencia y la actividad muscular.",
+              "**Desplazador de nivel:** el microcontrolador solo lee voltajes positivos (por ejemplo 0 a 3,3 V), así que se centra la señal en la mitad del rango."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Elegir y programar el microcontrolador",
+        "source": "§4.4",
+        "lesson": "u4-l2",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Los fabricantes ofrecen **familias**: chips que comparten núcleo y herramientas pero difieren en memoria, periféricos, encapsulado y consumo. Se elige el miembro justo para la tarea. Al empezar un proyecto, una **placa de evaluación** (tipo Arduino o Nucleo) trae el chip y sus periféricos listos para probar ideas."
+          },
+          {
+            "type": "list",
+            "items": [
+              "**IDE:** junta editor, compilador, ensamblador, enlazador y bibliotecas en un solo programa.",
+              "**Lenguajes:** casi nadie escribe código máquina; se usa C/C++ y, donde hace falta afinar, ensamblador.",
+              "**Emulador en circuito:** sustituye al chip por uno especial que deja ver registros y memoria mientras corre. Muy útil para depurar, pero caro."
+            ]
+          },
+          {
+            "type": "key",
+            "term": "Memorias",
+            "text": "La **RAM** guarda datos temporales y se borra al apagar (volátil). La **flash**, un tipo de EEPROM que se borra por bloques, suele guardar el programa; aguanta un número limitado de escrituras. La **EEPROM** guarda pequeños ajustes. La **FRAM** soporta muchísimas más escrituras y consume poco."
+          }
+        ]
+      },
+      {
+        "title": "Del mundo analógico al digital",
+        "source": "§4.4",
+        "lesson": "u4-l3",
+        "blocks": [
+          {
+            "type": "formula",
+            "tex": "Resolución = Vref / 2ⁿ",
+            "note": "12 bits con 3,3 V → 3,3/4096 ≈ 0,806 mV por paso. Un Arduino Uno (10 bits, 5 V) → ≈ 4,88 mV. Un ADC de 12 bits entrega enteros de 0 a 4095; lo que baje de 0 V sale como 0 y lo que supere la referencia, como 4095."
+          },
+          {
+            "type": "formula",
+            "tex": "Nyquist:  fs ≥ 2·fmax",
+            "note": "Para un EEG con componentes hasta 150 Hz hacen falta al menos 300 muestras por segundo; en la práctica se usa más, por ejemplo 500 Hz."
+          },
+          {
+            "type": "tip",
+            "text": "Si se muestrea demasiado lento aparecen frecuencias falsas, más bajas: **aliasing**. Una vez dentro no se pueden separar de las reales, así que se pone un **filtro antialiasing** antes del ADC."
+          },
+          {
+            "type": "list",
+            "items": [
+              "**Filtro de reconstrucción:** a la salida del DAC suaviza los escalones y devuelve una señal analógica continua.",
+              "**PWM:** una onda cuadrada cuyo promedio es proporcional al ciclo de trabajo; una forma barata de obtener un voltaje variable, por ejemplo para controlar un motor.",
+              "**Offset de continua:** se suma a una senoide antes del ADC para que su mitad negativa no se lea como cero."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Interrupciones y comunicación",
+        "source": "§4.4",
+        "lesson": "u4-l4",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Muestrear con una pausa tipo `wait()` es mala idea: la CPU no hace nada útil mientras espera y el tiempo entre muestras se vuelve impreciso cuando el programa crece. Lo correcto es un **temporizador** que dispare una **interrupción** a intervalos fijos: interrumpe lo que esté haciendo la CPU, toma la muestra y vuelve."
+          },
+          {
+            "type": "key",
+            "term": "Temporizador de n bits",
+            "text": "Cuenta de 0 a 2ⁿ − 1 (uno de 16 bits llega a 65 535). Al llegar al máximo se desborda a cero y puede generar la interrupción."
+          },
+          {
+            "type": "list",
+            "items": [
+              "**UART:** asíncrona. Cada trama empieza con un bit de **inicio**, siguen 8 bits de datos, una paridad opcional y un bit de parada.",
+              "**SPI:** síncrona, con una línea de reloj aparte. El maestro (el microcontrolador) genera el reloj y elige el periférico con la selección de chip. En el ejemplo, guarda el ECG en una microSD.",
+              "**I²C:** dos hilos compartidos por varios periféricos, cada uno con su dirección.",
+              "**Bluetooth:** radio de corto alcance en 2,4 GHz (la misma banda que Wi-Fi y ZigBee), útil para monitoreo ambulatorio."
+            ]
+          },
+          {
+            "type": "tip",
+            "text": "Detectar latidos con un **umbral fijo** funciona con el paciente en reposo y la línea base estable. Si se mueve, la línea base deriva y el umbral fijo falla."
+          }
+        ]
+      },
+      {
+        "title": "Dispositivos médicos conectados",
+        "source": "§4.5",
+        "lesson": "u4-l5",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "El **Internet de las cosas médico** cambia el paradigma: de atender cuando el problema ya llegó a vigilar a corto y largo plazo y actuar antes de que se agrave. Los datos van del sensor al teléfono y del teléfono a la nube."
+          },
+          {
+            "type": "list",
+            "items": [
+              "**Eversense:** un monitor de glucosa implantable; un transmisor sobre la piel envía los valores por Bluetooth al teléfono.",
+              "**OpenAPS:** un páncreas artificial de código abierto; una Raspberry Pi habla con el monitor continuo de glucosa y con la bomba, y ajusta la insulina basal.",
+              "**Bluetooth Low Energy:** diseñado para enviar pocos datos gastando muy poca batería.",
+              "**FRAM:** alternativa a la flash de muy bajo consumo y escrituras rápidas, que ahorra batería."
+            ]
+          },
+          {
+            "type": "tip",
+            "text": "Conectar es exponer. Además del espionaje, la manipulación y los cortes, un ataque puede **agotar la batería** antes de tiempo. La FDA pide considerar la tecnología elegida, la calidad de servicio, la coexistencia con otras radios, la seguridad y la compatibilidad electromagnética."
+          }
+        ]
+      }
+    ],
+    "takeaways": [
+      "Microcontrolador = computadora en un chip para una tarea concreta.",
+      "Ganancia total ≈ rango del ADC / señal; en cascada se multiplica.",
+      "Resolución = Vref / 2ⁿ; Nyquist: fs ≥ 2·fmax, y filtro antialiasing delante.",
+      "Muestrear con interrupciones de temporizador, no con pausas.",
+      "UART asíncrona con bit de inicio; SPI síncrona con reloj del maestro.",
+      "IoT médico: vigilar antes de que empeore, pero cuidando seguridad y batería."
+    ],
+    "map": {
+      "center": "Microcontroladores",
+      "branches": [
+        {
+          "label": "Sistema embebido",
+          "lesson": "u4-l1",
+          "items": [
+            "Computadora en un chip (SoC)",
+            "Sensor → analógico → ADC → MCU",
+            "ECG: ganancia ≈ 5 V / 4 mV",
+            "Desplazador: centrar en el rango del ADC"
+          ]
+        },
+        {
+          "label": "Elegir y programar",
+          "lesson": "u4-l2",
+          "items": [
+            "Familias y placas de evaluación",
+            "IDE · C/C++ · emulador en circuito",
+            "RAM volátil; flash, EEPROM, FRAM no",
+            "Flash: escrituras limitadas"
+          ]
+        },
+        {
+          "label": "Analógico ↔ digital",
+          "lesson": "u4-l3",
+          "items": [
+            "Resolución = Vref / 2ⁿ",
+            "Nyquist fs ≥ 2·fmax; aliasing",
+            "Filtro antialiasing y de reconstrucción",
+            "PWM y offset de continua"
+          ]
+        },
+        {
+          "label": "Tiempo y comunicación",
+          "lesson": "u4-l4",
+          "items": [
+            "Interrupción de temporizador, no wait()",
+            "Contador de n bits: 0 a 2ⁿ − 1",
+            "UART · SPI · I²C · Bluetooth",
+            "Umbral fijo falla si la línea base deriva"
+          ]
+        },
+        {
+          "label": "IoT médico",
+          "lesson": "u4-l5",
+          "items": [
+            "Eversense · OpenAPS",
+            "Bluetooth Low Energy",
+            "Amenazas: espionaje, batería agotada",
+            "Prevenir en vez de reaccionar"
+          ]
+        }
+      ]
+    }
+  },
   "lessons": [
     {
       "id": "u4-l1",

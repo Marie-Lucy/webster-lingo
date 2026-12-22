@@ -1,5 +1,242 @@
 {
   "id": "u5",
+  "notes": {
+    "title": "El origen de los biopotenciales",
+    "intro": "Cada latido, cada pensamiento y cada contracción dejan una huella eléctrica. No viene de electrones en un cable, sino de iones que cruzan membranas. Para medir bien un ECG o un EEG primero hay que entender de dónde sale esa electricidad y por qué llega tan débil a la piel.",
+    "sections": [
+      {
+        "title": "La célula excitable",
+        "source": "§5.1–5.2",
+        "lesson": "u5-l1",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Una célula nerviosa o muscular es una pequeña batería. Su membrana, de apenas 7 a 15 nm, separa dos soluciones con iones distintos: dentro abunda el **K⁺**, fuera el **Na⁺** y el **Cl⁻**. En reposo, el interior queda **negativo**, unos −50 a −100 mV respecto al exterior."
+          },
+          {
+            "type": "formula",
+            "tex": "Nernst:  E = (RT / zF) · ln(Cfuera / Cdentro)  ≈ 61 mV por década a 37 °C",
+            "note": "El potencial de equilibrio de **un solo ion**: el voltaje que frena exactamente su tendencia a difundir."
+          },
+          {
+            "type": "key",
+            "term": "Goldman–Hodgkin–Katz",
+            "text": "Da el potencial de reposo cuando la corriente neta es cero, teniendo en cuenta a la vez K⁺, Na⁺ y Cl⁻, cada uno pesado por su permeabilidad. Como en reposo la membrana deja pasar el K⁺ unas 50 a 100 veces mejor que el Na⁺, el reposo queda cerca del equilibrio del potasio."
+          },
+          {
+            "type": "p",
+            "text": "La **bomba de sodio–potasio** gasta energía (transporte activo) para sacar Na⁺ y meter K⁺, y así mantiene el desequilibrio que hace funcionar la batería."
+          },
+          {
+            "type": "key",
+            "term": "Potencial de acción",
+            "text": "Si un estímulo supera el **umbral**, se abren de golpe los canales de Na⁺ y el interior se vuelve positivo; luego se abren, con retraso, los de K⁺ y la membrana se repolariza. Es **todo o nada**: mientras se supere el umbral, la respuesta tiene siempre la misma forma y amplitud."
+          },
+          {
+            "type": "list",
+            "items": [
+              "En las fibras **mielinizadas**, el impulso salta de un **nodo de Ranvier** al siguiente (conducción saltatoria), mucho más rápido.",
+              "**Conductor de volumen:** la célula activa se comporta como fuente de corriente en un medio conductor. Si el medio es más resistivo, el potencial extracelular medido **crece**."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Nervio y músculo",
+        "source": "§5.3–5.5",
+        "lesson": "u5-l2",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "El **arco reflejo** es el circuito mínimo: un receptor capta, una neurona sensorial lleva el aviso a la médula, otra neurona responde y el músculo actúa. El reflejo rotuliano es el ejemplo de manual: el golpe estira los husos musculares y la pierna se extiende."
+          },
+          {
+            "type": "key",
+            "term": "Velocidad de conducción motora",
+            "text": "Se estimula el nervio en dos puntos y se mide la latencia de la respuesta muscular en cada uno. Distancia entre puntos ÷ diferencia de latencias. Al restar, se elimina el retardo de la unión neuromuscular y del músculo."
+          },
+          {
+            "type": "list",
+            "items": [
+              "El **ENG sensorial** en superficie es de apenas microvoltios: necesita amplificadores de alta CMRR y promediado.",
+              "Para estimular las fibras sensoriales grandes sin activar las de dolor se usa un pulso **breve e intenso**.",
+              "**Onda H** (de Hoffmann): respuesta refleja tardía que aparece con estímulos débiles; con estímulos fuertes desaparece y queda la **onda M** directa."
+            ]
+          },
+          {
+            "type": "key",
+            "term": "Unidad motora",
+            "text": "Una motoneurona y todas las fibras musculares que inerva. Es lo mínimo que se puede activar voluntariamente: sus fibras se contraen todas a la vez."
+          },
+          {
+            "type": "tip",
+            "text": "El **EMG** de superficie solo ve músculos superficiales y promedia un área grande; para unidades motoras sueltas o músculos profundos se usan electrodos de **inserción**. Los potenciales del músculo son mayores que los del nervio porque sus fibras son mucho más gruesas."
+          }
+        ]
+      },
+      {
+        "title": "El corazón y el ECG",
+        "source": "§5.6",
+        "lesson": "u5-l3",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Cada latido normal nace en el **nodo sinoauricular**, el marcapasos natural, a unos 70 por minuto. Por debajo de 60 es **bradicardia**; si sube por ejercicio o fiebre, **taquicardia**. El impulso recorre las aurículas, se frena en el nodo auriculoventricular y se reparte por los ventrículos."
+          },
+          {
+            "type": "list",
+            "items": [
+              "**Onda P:** despolarización de las aurículas.",
+              "**Complejo QRS:** despolarización de los ventrículos (tapa la repolarización auricular).",
+              "**Onda T:** repolarización de los ventrículos."
+            ]
+          },
+          {
+            "type": "key",
+            "term": "Potencial de acción ventricular",
+            "text": "Reposo cerca de −85 mV, subida muy rápida y, a diferencia del nervio, una **meseta** larga antes de repolarizar. Esa meseta evita que el músculo cardíaco se tetanice."
+          },
+          {
+            "type": "p",
+            "text": "El modelo clásico resume en cada instante toda la actividad del corazón como un **dipolo equivalente**: una flecha que cambia de tamaño y dirección. Cada derivación del ECG mide su proyección como la diferencia de potencial entre dos puntos del cuerpo. La pared del ventrículo izquierdo es 2,5 a 3 veces más gruesa que la del derecho, así que domina la señal. La activación ventricular avanza del **endocardio** hacia fuera."
+          },
+          {
+            "type": "tip",
+            "text": "En la **isquemia**, la célula **pierde K⁺** y gana Na⁺, Ca²⁺ y H⁺. La membrana se despolariza y el potencial de acción se achica. Es fácil recordarlo al revés."
+          }
+        ]
+      },
+      {
+        "title": "Arritmias, retina y ojo",
+        "source": "§5.6–5.7",
+        "lesson": "u5-l4",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Cuando la conducción falla aparecen los **bloqueos**. En el bloqueo completo, aurículas y ventrículos se desconectan: las aurículas siguen el ritmo sinusal y los ventrículos laten por su cuenta, a un ritmo **idioventricular** lento."
+          },
+          {
+            "type": "key",
+            "term": "Foco ectópico",
+            "text": "Una zona irritable del miocardio que dispara por su cuenta. Una vez da un latido prematuro; rápido y seguido, una taquicardia."
+          },
+          {
+            "type": "list",
+            "items": [
+              "**Extrasístole ventricular (PVC):** llega antes de tiempo, con un QRS ancho y deformado, y suele seguirla una pausa compensatoria. Un algoritmo la detecta comparando el ancho del QRS y el intervalo R–R con sus promedios.",
+              "**Reentrada:** una zona de conducción lenta deja que el tejido vecino se recupere y vuelva a excitarse, como una ola que da la vuelta. Intermitente da extrasístoles; continua, taquicardia o fibrilación."
+            ]
+          },
+          {
+            "type": "key",
+            "term": "Electrorretinograma (ERG)",
+            "text": "La respuesta eléctrica de la retina a un destello. Evalúa la retina de forma objetiva, sin depender del nervio óptico."
+          },
+          {
+            "type": "key",
+            "term": "Electrooculograma (EOG)",
+            "text": "El ojo es un dipolo fijo (córnea positiva respecto a la retina). Al mirar a un lado, el voltaje entre electrodos junto al ojo cambia. Como es casi continuo, necesita un **amplificador de continua** y electrodos Ag/AgCl que no deriven. Sirve para registrar movimientos oculares, también en niños, y para estudiar la lectura y la fatiga visual."
+          }
+        ]
+      },
+      {
+        "title": "El cerebro: EEG y MEG",
+        "source": "§5.8–5.9",
+        "lesson": "u5-l5",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "El **EEG** de superficie lo generan sobre todo las **neuronas piramidales** de la corteza: están alineadas en paralelo, así que sus potenciales postsinápticos se suman. En el cuero cabelludo llega a unos 100 μV (en la propia corteza, hasta unos 10 mV), entre 0,5 y 100 Hz. Los electrodos se colocan con el **sistema 10–20**, basado en referencias anatómicas."
+          },
+          {
+            "type": "list",
+            "items": [
+              "**Delta** (< 4 Hz): sueño profundo.",
+              "**Theta** (4–8 Hz).",
+              "**Alfa** (8–13 Hz): despierto, relajado y con los ojos cerrados, sobre todo en la zona occipital. Desaparece al abrir los ojos o concentrarse.",
+              "**Beta** (> 13 Hz): actividad mental."
+            ]
+          },
+          {
+            "type": "tip",
+            "text": "En el sueño **REM** (paradójico), el EEG se parece al de alguien despierto, aunque cuesta más despertarle. El sueño de ondas lentas muestra ondas delta grandes y husos de sueño."
+          },
+          {
+            "type": "p",
+            "text": "Localizar la fuente desde el cuero cabelludo es un **problema inverso** sin solución única: muchas combinaciones de fuentes producen el mismo mapa. Se ajusta un modelo de dipolo por mínimos cuadrados. En la **epilepsia**, el EEG ayuda a localizar el foco de las crisis."
+          },
+          {
+            "type": "key",
+            "term": "Magnetoencefalograma (MEG)",
+            "text": "Mide el campo **magnético** del cerebro, que casi no se distorsiona al atravesar cráneo y cuero cabelludo, porque todos los tejidos tienen la misma permeabilidad magnética. Es diminuto (del orden de 0,1 pT) y se mide con sensores **SQUID**."
+          }
+        ]
+      }
+    ],
+    "takeaways": [
+      "Reposo negativo dentro; Nernst para un ion, Goldman para varios.",
+      "Potencial de acción: umbral, entra Na⁺, sale K⁺; todo o nada.",
+      "Unidad motora = motoneurona + sus fibras; EMG de superficie solo ve lo superficial.",
+      "P aurículas, QRS ventrículos, T repolarización ventricular.",
+      "Reentrada: conducción lenta que deja volver a excitar.",
+      "EEG de piramidales alineadas; alfa con ojos cerrados; MEG con SQUID."
+    ],
+    "map": {
+      "center": "Biopotenciales",
+      "branches": [
+        {
+          "label": "Célula excitable",
+          "lesson": "u5-l1",
+          "items": [
+            "Reposo −50 a −100 mV; PK ≫ PNa",
+            "Nernst (un ion) · Goldman (varios)",
+            "Bomba Na⁺/K⁺",
+            "Potencial de acción todo o nada"
+          ]
+        },
+        {
+          "label": "Nervio y músculo",
+          "lesson": "u5-l2",
+          "items": [
+            "Arco reflejo",
+            "Velocidad: distancia / Δlatencia",
+            "Onda H vs. onda M",
+            "Unidad motora · EMG"
+          ]
+        },
+        {
+          "label": "Corazón y ECG",
+          "lesson": "u5-l3",
+          "items": [
+            "Nodo SA, ≈ 70 lpm",
+            "P · QRS · T",
+            "Meseta del potencial ventricular",
+            "Dipolo equivalente; isquemia pierde K⁺"
+          ]
+        },
+        {
+          "label": "Arritmias y ojo",
+          "lesson": "u5-l4",
+          "items": [
+            "Bloqueo completo: ritmo idioventricular",
+            "Foco ectópico · PVC",
+            "Reentrada",
+            "ERG retina · EOG mirada (continua)"
+          ]
+        },
+        {
+          "label": "Cerebro",
+          "lesson": "u5-l5",
+          "items": [
+            "Piramidales alineadas; ≈ 100 μV",
+            "Delta · theta · alfa · beta",
+            "Sistema 10–20 · problema inverso",
+            "MEG con SQUID"
+          ]
+        }
+      ]
+    }
+  },
   "lessons": [
     {
       "id": "u5-l1",

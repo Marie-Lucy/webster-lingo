@@ -1,5 +1,188 @@
 {
   "id": "u8",
+  "notes": {
+    "title": "Biosensores químicos",
+    "intro": "La sangre cuenta en química lo que el ECG cuenta en voltios: cuánto oxígeno lleva, cuánto ácido, cuánta glucosa. Esperar media hora a un laboratorio central puede ser demasiado en un quirófano o una UCI, así que la medición se acerca a la cama del paciente, y a veces entra en su cuerpo o lo atraviesa con luz.",
+    "sections": [
+      {
+        "title": "Gases en sangre y equilibrio ácido–base",
+        "source": "§8.1–8.2",
+        "lesson": "u8-l1",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "El análisis central tarda: pueden pasar 30 minutos o más entre la toma y el resultado. Por eso se lleva el análisis al **punto de atención**: quirófano, UCI, diálisis."
+          },
+          {
+            "type": "p",
+            "text": "Casi todo el oxígeno (alrededor del 98 %) viaja unido a la **hemoglobina**; el resto va disuelto en el plasma. La **saturación** (So₂) es la fracción de hemoglobina que lleva O₂. Por la forma en S de la curva de disociación, con una Po₂ de 60 mmHg la saturación todavía ronda el 85 %."
+          },
+          {
+            "type": "formula",
+            "tex": "pH = 6,1 + log( [HCO₃⁻] / (0,03 · Pco₂) )",
+            "note": "Henderson–Hasselbalch: si sube el bicarbonato, sube el pH; si sube la Pco₂, baja. En los trastornos **respiratorios** lo primero que cambia es la Pco₂; en los **metabólicos**, el bicarbonato."
+          },
+          {
+            "type": "key",
+            "term": "Electrodo de vidrio para pH",
+            "text": "Una membrana de vidrio especial cuyo voltaje sigue a la ecuación de Nernst: unos **59 mV por unidad de pH** a 25 °C (algo más a 37 °C). Su impedancia es enorme, de 10 a 100 MΩ, así que necesita un amplificador con entrada FET. Como la temperatura está en la ecuación, los equipos la compensan y se calibran con soluciones tampón."
+          },
+          {
+            "type": "key",
+            "term": "Electrodo de Pco₂ (Severinghaus)",
+            "text": "Un electrodo de pH dentro de una solución de bicarbonato, detrás de una membrana que deja pasar el CO₂. El CO₂ que entra cambia el pH, que resulta lineal con −log Pco₂."
+          }
+        ]
+      },
+      {
+        "title": "Electrodo de Clark y sensores ópticos",
+        "source": "§8.2–8.3",
+        "lesson": "u8-l2",
+        "blocks": [
+          {
+            "type": "key",
+            "term": "Electrodo de Clark (Po₂)",
+            "text": "Un cátodo polarizado reduce el oxígeno que atraviesa una membrana; la **corriente** es proporcional a la Po₂. Necesita una polarización de unos 600–800 mV."
+          },
+          {
+            "type": "tip",
+            "text": "El electrodo **consume** oxígeno. Si agitas la muestra llega solución fresca a la membrana y la lectura sube: el **artefacto de agitación**. Además la reacción es muy sensible a la temperatura, que se controla con mucha precisión."
+          },
+          {
+            "type": "p",
+            "text": "La membrana es un compromiso: más fina o más permeable responde rápido y da más corriente, pero es más frágil y sensible a la agitación; más gruesa es lenta y da menos señal."
+          },
+          {
+            "type": "p",
+            "text": "Los sensores químicos ópticos, u **optodos**, llevan la medida por fibra óptica:"
+          },
+          {
+            "type": "list",
+            "items": [
+              "**Oximetría con fibra:** compara 660 nm, donde la hemoglobina con y sin oxígeno absorben muy distinto, con 805 nm, donde absorben igual (punto isosbéstico).",
+              "**pH óptico con rojo fenol:** la luz verde cambia con el pH y la roja no. Dividir una entre otra cancela los cambios del sistema óptico, como una fibra doblada: es el principio **ratiométrico**.",
+              "**Po₂ óptica:** el oxígeno **apaga** (quenching) la fluorescencia de ciertos colorantes: a más O₂, menos luz.",
+              "**Sondas intravasculares:** son de equilibrio, así que un trombo sobre la sonda alarga la respuesta; se recubren con heparina."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "ISFET y monitoreo no invasivo",
+        "source": "§8.4–8.6",
+        "lesson": "u8-l3",
+        "blocks": [
+          {
+            "type": "key",
+            "term": "ISFET",
+            "text": "Un transistor de efecto de campo cuya puerta metálica se sustituye por una membrana sensible a iones en contacto con la solución: la concentración iónica modula la corriente del transistor. Se fabrica como circuito integrado, es barato y admite varios sensores en un chip; su gran reto es **encapsularlo** para que el agua no lo deteriore."
+          },
+          {
+            "type": "p",
+            "text": "El **IMFET** es su primo inmunológico: lleva anticuerpos o antígenos en la superficie. Allí las especies cargadas no cruzan la membrana, a diferencia del ISFET, donde sí hay intercambio de iones."
+          },
+          {
+            "type": "key",
+            "term": "Oxímetro de pulso",
+            "text": "Ilumina un dedo con luz roja e infrarroja y se fija solo en la parte **pulsátil** de la señal. Así separa la sangre arterial, que late, del tejido y la sangre venosa, que no. Exactitud de un 2,5 % para saturaciones entre 50 y 100 %."
+          },
+          {
+            "type": "list",
+            "items": [
+              "**Po₂ transcutánea:** un electrodo de Clark que **calienta** la piel para que su Po₂ se acerque a la arterial. Va mejor en neonatos, de piel fina. Si se rompe el sello, marca la Po₂ del aire (unos 150 mmHg).",
+              "**Pco₂ transcutánea:** depende menos del flujo de sangre y es más fiable en adultos, pero lee **más alto** que la arterial, porque el calor baja la solubilidad del CO₂ y acelera el metabolismo local."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Glucosa, narices electrónicas y chips",
+        "source": "§8.7–8.9",
+        "lesson": "u8-l4",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "La mayoría de tiras de glucosa usan la enzima **glucosa oxidasa**: la reacción consume O₂ y produce peróxido de hidrógeno, que se lee por color o electroquímicamente."
+          },
+          {
+            "type": "tip",
+            "text": "Un electrodo enzimático con un solo sensor de O₂ responde a la glucosa **y** al oxígeno disuelto. Solución: dos sensores de O₂, uno con enzima y otro sin ella, y restar. Y para que la referencia no se polarice, un sistema de **tres electrodos**: de trabajo, de referencia y auxiliar."
+          },
+          {
+            "type": "list",
+            "items": [
+              "**Implantables:** el cuerpo reacciona contra ellos y los recubre, así que la mayoría funcionan bien poco tiempo. Hacen falta membranas más selectivas y biocompatibles.",
+              "**Infrarrojo:** la glucosa absorbe muy poco y el agua mucho; hacen falta fuentes potentes, como el láser de CO₂.",
+              "**Sensores de afinidad:** la glucosa compite con una molécula marcada fluorescente por los sitios de unión; al subir la glucosa, cambia la fluorescencia."
+            ]
+          },
+          {
+            "type": "key",
+            "term": "Nariz electrónica",
+            "text": "Un conjunto de sensores poco específicos, cada uno sensible a varios compuestos. La **huella** combinada de sus respuestas la reconoce un algoritmo de patrones. Un aliento dulce puede delatar diabetes. Un alcoholímetro, en cambio, busca un solo compuesto."
+          },
+          {
+            "type": "key",
+            "term": "Laboratorio en un chip",
+            "text": "Canales microscópicos que mueven, mezclan y analizan volúmenes diminutos de muestra en un solo chip. Se han demostrado PCR en tiempo real, inmunoensayos y la detección de bacterias, virus y cáncer."
+          }
+        ]
+      }
+    ],
+    "takeaways": [
+      "≈ 98 % del O₂ va con la hemoglobina; So₂ es la fracción ocupada.",
+      "Henderson–Hasselbalch: HCO₃⁻ sube el pH, Pco₂ lo baja.",
+      "pH: ≈ 59 mV por unidad; Clark: corriente ∝ Po₂ y consume O₂.",
+      "Optodos ratiométricos; el O₂ apaga la fluorescencia.",
+      "Oxímetro de pulso: solo la parte pulsátil.",
+      "Glucosa oxidasa; implantables limitados por la biocompatibilidad."
+    ],
+    "map": {
+      "center": "Biosensores químicos",
+      "branches": [
+        {
+          "label": "Gases y pH",
+          "lesson": "u8-l1",
+          "items": [
+            "Punto de atención",
+            "Henderson–Hasselbalch",
+            "Vidrio: ≈ 59 mV/pH, Z enorme",
+            "Severinghaus: CO₂ cambia pH"
+          ]
+        },
+        {
+          "label": "Clark y optodos",
+          "lesson": "u8-l2",
+          "items": [
+            "Clark: corriente ∝ Po₂",
+            "Artefacto de agitación",
+            "660 y 805 nm · ratiométrico",
+            "O₂ apaga la fluorescencia"
+          ]
+        },
+        {
+          "label": "ISFET y no invasivo",
+          "lesson": "u8-l3",
+          "items": [
+            "ISFET: membrana en la puerta",
+            "IMFET: anticuerpos",
+            "Oxímetro: parte pulsátil",
+            "Transcutáneo: calentar la piel"
+          ]
+        },
+        {
+          "label": "Glucosa y chips",
+          "lesson": "u8-l4",
+          "items": [
+            "Glucosa oxidasa → H₂O₂",
+            "Dos sensores de O₂ · tres electrodos",
+            "Nariz electrónica: huella",
+            "Laboratorio en un chip"
+          ]
+        }
+      ]
+    }
+  },
   "lessons": [
     {
       "id": "u8-l1",

@@ -1,5 +1,201 @@
 {
   "id": "u9",
+  "notes": {
+    "title": "Presión arterial y sonidos",
+    "intro": "La presión arterial es probablemente la medida más repetida en medicina. Puede tomarse desde dentro, con un catéter lleno de líquido que se comporta como un muelle con masa, o desde fuera, escuchando y palpando una arteria que se abre y se cierra. Y el corazón, además de presión, hace ruido: también eso se mide.",
+    "sections": [
+      {
+        "title": "Medición directa y armónicos",
+        "source": "§9.1–9.2, 9.6",
+        "lesson": "u9-l1",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "La forma clínica más común de medir la presión **directamente** es un **catéter** lleno de suero con heparina, conectado por una llave de tres vías a un sensor fuera del cuerpo; se lava cada pocos minutos para que no coagule. Hoy los sensores suelen ser **desechables**: chips de silicio con galgas en un diafragma, baratos y precisos, que evitan la contaminación cruzada."
+          },
+          {
+            "type": "list",
+            "items": [
+              "**Sensores en la punta del catéter** (galgas o fibra óptica): eliminan la columna de líquido, que es lo que limita la respuesta en frecuencia.",
+              "**Escala French:** el número es unas tres veces el diámetro externo en milímetros; un F5 mide unos 1,67 mm."
+            ]
+          },
+          {
+            "type": "p",
+            "text": "La onda de presión se repite con cada latido, así que puede descomponerse en **armónicos** de la frecuencia cardíaca. Con unos 10 armónicos basta para reproducirla bien."
+          },
+          {
+            "type": "formula",
+            "tex": "Ancho de banda ≈ 10 × frecuencia cardíaca",
+            "note": "A 120 lpm la fundamental es 2 Hz, así que hacen falta unos 20 Hz."
+          },
+          {
+            "type": "tip",
+            "text": "El ancho de banda depende de **qué** quieras medir. Para la presión media casi basta la continua. Para la **derivada** de la presión hace falta más, porque derivar multiplica cada armónico por su frecuencia y los altos pesan más."
+          }
+        ]
+      },
+      {
+        "title": "El catéter como sistema de segundo orden",
+        "source": "§9.3–9.8",
+        "lesson": "u9-l2",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Un catéter lleno de líquido conectado a un diafragma se comporta como una **masa sobre un muelle con rozamiento**: el líquido tiene inercia, el catéter opone resistencia al paso y el diafragma se deforma (compliancia). Su análogo eléctrico es un circuito RLC."
+          },
+          {
+            "type": "formula",
+            "tex": "fn = (1/2π) · √(1 / (Lc·Cd))        ζ = (Rc/2) · √(Cd / Lc)",
+            "note": "Inercia del líquido → inductancia Lc; rozamiento (Poiseuille) → resistencia Rc; compliancia del diafragma → capacitancia Cd."
+          },
+          {
+            "type": "tip",
+            "text": "Una **burbuja de aire** no sube la frecuencia natural: añade compliancia (otro condensador en paralelo), así que la **baja** y aumenta el amortiguamiento. El resultado es una onda deformada y redondeada."
+          },
+          {
+            "type": "list",
+            "items": [
+              "**Técnica del pop:** se presuriza el sistema y se revienta un globo para dar un escalón de presión. La oscilación que sigue revela fn y ζ. Es sencilla; la prueba sinusoidal es más exacta, pero necesita un generador.",
+              "**Materiales:** el teflón, más rígido, responde a frecuencias algo más altas que el polietileno; la silicona, muy compliante, las baja mucho.",
+              "**Distorsiones:** poco amortiguado, la onda se dispara y oscila; sobreamortiguado (coágulo o burbuja grande), se aplana."
+            ]
+          },
+          {
+            "type": "key",
+            "term": "Presión venosa central",
+            "text": "Se vigila en el choque, en los cambios de volumen de sangre y en la insuficiencia circulatoria. Un valor solo se acepta si se ven las oscilaciones de la **respiración**; si no aparecen, el catéter puede estar mal colocado, obstruido o pegado a la pared."
+          }
+        ]
+      },
+      {
+        "title": "Ruidos cardíacos y cateterismo",
+        "source": "§9.9–9.11",
+        "lesson": "u9-l3",
+        "blocks": [
+          {
+            "type": "list",
+            "items": [
+              "**Primer ruido:** cierre de las válvulas auriculoventriculares, al empezar la sístole.",
+              "**Segundo ruido:** cierre de las válvulas aórtica y pulmonar, al terminar la sístole.",
+              "**Tercero:** llenado rápido de los ventrículos; se oye en niños y algunos adultos.",
+              "**Cuarto:** contracción de las aurículas; suele verse solo en el registro gráfico."
+            ]
+          },
+          {
+            "type": "p",
+            "text": "Los **soplos** son turbulencias del flujo. Los anormales vienen de válvulas estrechas (estenosis) o que no cierran (insuficiencia); los sistólicos tempranos son comunes en niños y tras el ejercicio. Ruidos y soplos van de unos pocos hasta cientos de hercios; por debajo de unos 20 Hz el oído no los capta."
+          },
+          {
+            "type": "tip",
+            "text": "Apretar fuerte la campana del **estetoscopio** tensa la piel, que actúa como un diafragma y atenúa las frecuencias bajas. Perder solo 3 dB puede borrar un sonido que estaba cerca del umbral de audición."
+          },
+          {
+            "type": "p",
+            "text": "El **fonocardiograma** registra los ruidos en papel o pantalla: elimina la interpretación subjetiva y los sitúa respecto al ECG y a la presión."
+          },
+          {
+            "type": "key",
+            "term": "Catéter de Swan–Ganz",
+            "text": "Un globo en la punta, arrastrado por la sangre hasta una pequeña arteria pulmonar sin necesidad de fluoroscopia. Al enclavarse mide la **presión capilar pulmonar**, un reflejo de la presión de la aurícula izquierda. También mide el gasto cardíaco por termodilución."
+          },
+          {
+            "type": "list",
+            "items": [
+              "Muestras de sangre de cada cámara detectan **cortocircuitos**: más O₂ del esperado en el lado derecho delata sangre que llega del izquierdo.",
+              "**Área valvular:** se estima con la ecuación de Gorlin, a partir del flujo y el gradiente de presión, corregida con un coeficiente de descarga.",
+              "La **angioplastia** con globo abre arterias estrechas y evita muchas cirugías de bypass."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Medición indirecta y tonometría",
+        "source": "§9.12–9.14",
+        "lesson": "u9-l4",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Medir presión es medir energía, y se cuelan dos términos extra. La **energía potencial**: de pie, la presión en el tobillo es unos 85 mmHg mayor que a la altura del corazón, por eso el sensor se pone a la altura de la fuente. La **cinética** (ρu²/2) importa donde la sangre va rápido: un catéter con la punta contra el flujo mide la presión total; uno con orificio lateral, la estática."
+          },
+          {
+            "type": "key",
+            "term": "Método auscultatorio",
+            "text": "Se infla el manguito por encima de la sistólica y se desinfla a 2–3 mmHg/s escuchando la arteria. El **primer ruido de Korotkoff** marca la **sistólica**; cuando los ruidos se apagan, la **diastólica**. Falla en lactantes, en pacientes con presión baja y en sitios ruidosos, y exige un manguito del tamaño adecuado."
+          },
+          {
+            "type": "tip",
+            "text": "120/80 mmHg no es «lo normal» para todo el mundo: el valor esperado cambia con la edad y el sexo."
+          },
+          {
+            "type": "list",
+            "items": [
+              "**Ultrasonido Doppler:** detecta el movimiento de la pared arterial; sirve con presiones bajas y en ruido, pero el movimiento del cuerpo lo altera.",
+              "**Oscilometría:** la máxima oscilación del manguito ocurre a la presión **media**, su dato más robusto; la sistólica y la diastólica se estiman con algoritmos. Es lo que usan los tensiómetros automáticos."
+            ]
+          },
+          {
+            "type": "key",
+            "term": "Tonometría",
+            "text": "Aplanar una superficie para leer la presión de detrás. En el ojo, el tonómetro de **Goldmann** usa la ley de Imbert–Fick: la fuerza necesaria para aplanar un área conocida da la presión intraocular. En la arteria radial, un arreglo de sensores sobre un hueso que sirve de apoyo sigue la onda latido a latido."
+          }
+        ]
+      }
+    ],
+    "takeaways": [
+      "Catéter con líquido = sistema de segundo orden (RLC).",
+      "Una burbuja baja la frecuencia natural y sobreamortigua.",
+      "Ancho de banda ≈ 10 armónicos; la derivada pide más.",
+      "Primer ruido: válvulas AV; segundo: aórtica y pulmonar.",
+      "Korotkoff: primer ruido sistólica, desaparición diastólica.",
+      "Oscilometría: máxima oscilación = presión media."
+    ],
+    "map": {
+      "center": "Presión y sonidos",
+      "branches": [
+        {
+          "label": "Medición directa",
+          "lesson": "u9-l1",
+          "items": [
+            "Catéter con suero heparinizado",
+            "Sensores desechables o en la punta",
+            "French ≈ 3 × diámetro en mm",
+            "≈ 10 armónicos"
+          ]
+        },
+        {
+          "label": "Segundo orden",
+          "lesson": "u9-l2",
+          "items": [
+            "Inercia L · rozamiento R · compliancia C",
+            "Burbuja: baja fn, sube ζ",
+            "Técnica del pop",
+            "PVC: ver la respiración"
+          ]
+        },
+        {
+          "label": "Ruidos y cateterismo",
+          "lesson": "u9-l3",
+          "items": [
+            "1.º AV · 2.º semilunares",
+            "Soplos: turbulencia",
+            "Fonocardiograma",
+            "Swan–Ganz · Gorlin"
+          ]
+        },
+        {
+          "label": "Indirecta",
+          "lesson": "u9-l4",
+          "items": [
+            "Columna hidrostática: a la altura del corazón",
+            "Korotkoff: sistólica y diastólica",
+            "Oscilometría: presión media",
+            "Tonometría: Imbert–Fick"
+          ]
+        }
+      ]
+    }
+  },
   "lessons": [
     {
       "id": "u9-l1",

@@ -1,5 +1,182 @@
 {
   "id": "u13",
+  "notes": {
+    "title": "Imagen médica",
+    "intro": "Toda imagen médica es una cuenta de partículas: fotones de rayos X que atraviesan, fotones gamma que salen de un trazador, señales de radio de los protones o ecos de sonido. Por eso todas comparten un límite común, el ruido, y una pregunta: cuánta información se puede sacar sin dañar al paciente.",
+    "sections": [
+      {
+        "title": "Información y calidad de la imagen",
+        "source": "§13.1–13.6",
+        "lesson": "u13-l1",
+        "blocks": [
+          {
+            "type": "key",
+            "term": "Ruido de Poisson",
+            "text": "Los fotones llegan al azar. Si en promedio caen N por píxel, la fluctuación típica es **√N**: con 100 fotones, unos 10. Para distinguir un objeto con fiabilidad hace falta que su señal destaque **al menos 4 σ**."
+          },
+          {
+            "type": "formula",
+            "tex": "N necesario ∝ 1 / (C²·d²)",
+            "note": "Un objeto de poco **contraste** C o de poco **tamaño** d exige muchísimos más fotones, es decir, más **dosis**. Por eso los detalles finos y sutiles cuestan caros."
+          },
+          {
+            "type": "list",
+            "items": [
+              "**MTF:** cuánto contraste conserva el sistema a cada frecuencia espacial; se mide con patrones de barras.",
+              "La MTF del sistema completo es el **producto** de las MTF de sus partes: manda el eslabón más débil.",
+              "**Angiografía por sustracción:** se resta una imagen sin contraste de otra con contraste y solo quedan los vasos."
+            ]
+          },
+          {
+            "type": "tip",
+            "text": "Procesar la imagen no añade información, pero ayuda a verla. La **ecualización del histograma** reparte los grises para ganar contraste. En la **corrección gamma**, γ < 1 **aclara**, γ = 1 no cambia y γ > 1 oscurece. Los filtros suavizan el ruido o realzan bordes; el **bilateral** hace lo primero sin borrar lo segundo."
+          }
+        ]
+      },
+      {
+        "title": "Radiografía",
+        "source": "§13.7–13.8",
+        "lesson": "u13-l2",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Los fotones de rayos X diagnósticos son unas **10 000 veces** más energéticos que los de luz visible. Nacen en un tubo donde electrones acelerados chocan contra el ánodo y se frenan (**bremsstrahlung**) o arrancan electrones internos (radiación **característica**)."
+          },
+          {
+            "type": "formula",
+            "tex": "E_máx (keV) = kVp",
+            "note": "Con 80 kVp, los fotones llegan como mucho a 80 keV. La **capa hemirreductora** (HVL), el espesor que reduce el haz a la mitad, resume la calidad del haz."
+          },
+          {
+            "type": "list",
+            "items": [
+              "**Gray (Gy):** energía absorbida por kilo; 1 Gy = 100 rad.",
+              "**Sievert (Sv):** dosis equivalente, pondera el tipo de radiación; 1 Sv = 100 rem.",
+              "Una radiografía de tórax ≈ 4 × 10⁻⁴ Sv, lo que equivale a unos **25 días** de radiación de fondo natural."
+            ]
+          },
+          {
+            "type": "tip",
+            "text": "Las **pantallas intensificadoras** convierten rayos X en luz: más gruesas, más sensibles pero más borrosas. El yoduro de cesio crece en agujas que guían la luz y reducen ese compromiso. En la **radiografía computarizada** una placa de fósforo guarda la imagen y un láser la lee; las imágenes viajan por el **PACS** en formato **DICOM**."
+          }
+        ]
+      },
+      {
+        "title": "Tomografía y resonancia",
+        "source": "§13.9–13.11",
+        "lesson": "u13-l3",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Una radiografía **apila** todo el cuerpo en un plano: lo de delante tapa lo de detrás. La **tomografía computarizada** toma proyecciones desde muchos ángulos y reconstruye un **corte**, porque una función 2D queda determinada por todas sus proyecciones."
+          },
+          {
+            "type": "list",
+            "items": [
+              "**Retroproyección filtrada:** se «devuelve» cada proyección filtrada sobre el plano.",
+              "**Métodos iterativos y de Fourier:** otras rutas al mismo corte.",
+              "**Helicoidal:** la mesa avanza sin parar mientras el tubo gira; mucho más rápido."
+            ]
+          },
+          {
+            "type": "key",
+            "term": "Unidades Hounsfield",
+            "text": "Escala de la TC anclada en el **agua = 0** y el **aire = −1000**. El hueso tiene valores positivos altos."
+          },
+          {
+            "type": "p",
+            "text": "La **resonancia magnética** no usa radiación ionizante. Los protones en un campo intenso se excitan con radio y, al relajarse (tiempos **T1** y **T2**), emiten una señal. Gradientes de campo codifican la posición en el **espacio k**: su **centro** guarda el contraste general y su periferia los detalles finos. La imagen sale con la transformada de Fourier inversa."
+          },
+          {
+            "type": "tip",
+            "text": "Para campos de 2 T o más se usan bobinas **superconductoras**: los materiales ferromagnéticos se saturan cerca de ese nivel. La resonancia funcional muestra, por ejemplo, la actividad cerebral."
+          }
+        ]
+      },
+      {
+        "title": "Medicina nuclear y ultrasonido",
+        "source": "§13.12–13.17",
+        "lesson": "u13-l4",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "La **medicina nuclear** invierte la radiografía: el emisor está **dentro** del paciente, en un trazador que se acumula según la **función** del órgano. El más usado es el **tecnecio-99m**; unido a difosfonatos, se concentra en el hueso en 2 a 4 horas."
+          },
+          {
+            "type": "key",
+            "term": "Cámara gamma",
+            "text": "Un **colimador** deja pasar solo los fotones que llegan rectos, un cristal centelleador los convierte en luz y una matriz de **fotomultiplicadores** calcula la posición según cuánta luz ve cada uno (cámara de Anger). Con solo 10⁵ a 10⁶ fotones, las imágenes son ruidosas."
+          },
+          {
+            "type": "tip",
+            "text": "La **PET** no necesita colimador: el positrón se aniquila y lanza **dos fotones opuestos**; la línea entre los dos detectores marca dónde ocurrió. Su límite de resolución es el par de milímetros que recorre el positrón antes de aniquilarse."
+          },
+          {
+            "type": "formula",
+            "tex": "t = 2·d / c   (c ≈ 1540 m/s)",
+            "note": "**Ultrasonido**: un eco desde 15,4 cm tarda 200 μs en ir y volver, así que caben 5000 pulsos por segundo. Más frecuencia da mejor resolución pero menos penetración; se usan de 1 a 15 MHz."
+          },
+          {
+            "type": "p",
+            "text": "Cada técnica tiene su **medio de contraste**: yodo o bario para los rayos X, gadolinio para la resonancia, microburbujas para el ultrasonido. Un buen contraste difiere mucho del tejido y el cuerpo lo tolera bien."
+          }
+        ]
+      }
+    ],
+    "takeaways": [
+      "Ruido de Poisson: σ = √N; hace falta ≥ 4 σ.",
+      "Menos contraste o tamaño exige más fotones (más dosis).",
+      "E_máx en keV = kVp; Gy y Sv valen 100 rad y 100 rem.",
+      "Hounsfield: agua 0, aire −1000.",
+      "Resonancia: sin radiación; centro del espacio k = contraste.",
+      "PET sin colimador: dos fotones opuestos."
+    ],
+    "map": {
+      "center": "Imagen médica",
+      "branches": [
+        {
+          "label": "Calidad",
+          "lesson": "u13-l1",
+          "items": [
+            "Poisson: σ = √N",
+            "N ∝ 1/(C²·d²)",
+            "MTF: producto de partes",
+            "Histograma · gamma · filtros"
+          ]
+        },
+        {
+          "label": "Rayos X",
+          "lesson": "u13-l2",
+          "items": [
+            "E_máx = kVp",
+            "Gy · Sv",
+            "Pantallas: sensibilidad vs. detalle",
+            "Placa de fósforo · DICOM"
+          ]
+        },
+        {
+          "label": "TC y resonancia",
+          "lesson": "u13-l3",
+          "items": [
+            "Proyecciones → corte",
+            "Helicoidal",
+            "Hounsfield: agua = 0",
+            "Espacio k · T1 · T2"
+          ]
+        },
+        {
+          "label": "Nuclear y ultrasonido",
+          "lesson": "u13-l4",
+          "items": [
+            "Tecnecio-99m",
+            "Cámara de Anger",
+            "PET: dos fotones",
+            "Eco: t = 2d/c"
+          ]
+        }
+      ]
+    }
+  },
   "lessons": [
     {
       "id": "u13-l1",
